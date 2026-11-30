@@ -1,0 +1,1 @@
+{"name":"@3d-layout/observation-mcp","version":"0.1.0","type":"module","bin":{"layout-observation-mcp":"./index.mjs"},"dependencies":{"@modelcontextprotocol/sdk":"^1.28.0"}}

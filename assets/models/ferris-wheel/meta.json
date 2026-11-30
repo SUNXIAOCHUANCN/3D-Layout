@@ -1,0 +1,20 @@
+{
+  "id": "ferris-wheel",
+  "name": "ferris wheel",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 14,
+    "d": 38.4774,
+    "h": 41.3926
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

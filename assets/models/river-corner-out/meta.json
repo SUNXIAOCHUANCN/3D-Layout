@@ -1,0 +1,20 @@
+{
+  "id": "river-corner-out",
+  "name": "river corner out",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 5,
+    "d": 5.0009,
+    "h": 7.1056
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -65,6 +65,7 @@ export interface ViewportPose {
 }
 
 export interface EngineApi {
+  observationBounds(): { center: [number, number, number]; radius: number; count: number } | null
   readViewport(): ViewportPose | null
   /** 屏幕坐标拾取：返回资产 id 或 null */
   pick(clientX: number, clientY: number): string | null
@@ -120,6 +121,18 @@ function isEditorHelper(obj: Object3D | null): boolean {
 }
 
 export const engine: EngineApi = {
+  observationBounds() {
+    if (!bridge) return null
+    const bounds = new Box3(), seen = new Set<string>()
+    bridge.scene.updateMatrixWorld(true)
+    bridge.scene.traverse(object => {
+      const assetId = object.userData.assetId
+      if (typeof assetId === 'string' && !seen.has(assetId) && !isEditorHelper(object)) {
+        seen.add(assetId);bounds.union(new Box3().setFromObject(object))
+      }
+    })
+    return { center: bounds.isEmpty() ? [0,0,0] : bounds.getCenter(new Vector3()).toArray(), radius: bounds.isEmpty() ? 10 : Math.max(bounds.getSize(new Vector3()).length()/2, 1), count: seen.size }
+  },
   readViewport() {
     if (!bridge) return null
     const { camera, gl } = bridge

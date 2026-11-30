@@ -1,0 +1,20 @@
+{
+  "id": "fence-tile",
+  "name": "fence tile",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 0.5,
+    "d": 5,
+    "h": 2.2
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

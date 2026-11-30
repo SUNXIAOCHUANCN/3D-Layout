@@ -1,0 +1,20 @@
+{
+  "id": "fence-wood-1",
+  "name": "fence wood 1",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 0.2,
+    "d": 4.903,
+    "h": 1.4
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

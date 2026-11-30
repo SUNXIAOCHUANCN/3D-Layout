@@ -1,0 +1,20 @@
+{
+  "id": "building-i-5",
+  "name": "building i 5",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 20.4257,
+    "d": 25.0833,
+    "h": 13.3831
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

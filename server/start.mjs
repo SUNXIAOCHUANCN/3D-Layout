@@ -39,4 +39,8 @@ const server = createServer((req, res) => {
   })
 })
 server.listen(Number(process.env.PORT ?? 5173), '127.0.0.1', () => console.log(`3D-Layout http://127.0.0.1:${server.address().port}`))
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close(() => { api.close(); process.exit(0) }))
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+  server.close(() => process.exit(0))
+  // Close observation event streams before waiting for HTTP connections to drain.
+  api.close()
+})

@@ -1,0 +1,20 @@
+{
+  "id": "airp-fuel",
+  "name": "airp fuel",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 4.0084,
+    "d": 9.4278,
+    "h": 3.4177
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

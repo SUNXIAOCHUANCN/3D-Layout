@@ -1,0 +1,20 @@
+{
+  "id": "hospital-w-sign-1212-tris",
+  "name": "hospital w sign 1212 tris",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 80.3958,
+    "d": 72.4396,
+    "h": 21.7546
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

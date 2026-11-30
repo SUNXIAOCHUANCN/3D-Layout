@@ -1,0 +1,21 @@
+theCity backup - 2026-11-28 09:35 (Asia/Shanghai)
+
+source scene   : scenes/thecity/scene.json
+source id/name : thecity / theCity
+source sha256  : eb51391fba8ce2b57bd4ec969dddcfe385bee104d705f0464f88ea138217c420
+source bytes   : 12183275
+assets         : 2443 (328 refs, 1 camera main-camera)
+
+files in this folder
+  scene.json           in-app copy: same content, meta.id / meta.name changed so the
+                       editor can open it (the app rejects a document whose meta.id
+                       differs from its folder name, src/vite.config.ts:58)
+  scene.original.json  byte-exact copy of the source file (sha256 above), for restore
+  threejs/view.json    camera/grid view state of the source scene
+  backup-meta.txt      this note
+
+restore (from the project root):
+  Copy-Item scenes\thecity-backup-20261128\scene.original.json scenes\thecity\scene.json -Force
+
+note: the in-app copy has no edit history of its own (LOG / 00); the history log of a
+scene lives in the app, not in scene.json.

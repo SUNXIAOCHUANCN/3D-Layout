@@ -7,7 +7,8 @@ import { addLight, duplicateSelected, focusSelected, removeSelected } from './op
 import { SNAP, useEditorStore } from './editorStore'
 import { cancelPlacement, rotatePlacement, usePlacement } from './placement'
 import { CreateTerrain } from './terrain'
-import { RecordingsPanel } from './RecordingsPanel'
+import { TransformToolbar } from './TransformToolbar'
+import { InspectorPanel } from './InspectorPanel'
 import { BuildHierarchy, CreateShape } from './BuildHierarchy'
 import { LayoutTools } from './LayoutTools'
 import { BrushControls } from './terrainBrush'
@@ -62,7 +63,7 @@ export function ManualBuildPanel({ openLibrary }: { openLibrary: () => void }) {
       </div>}
       <BrushControls openLibrary={openLibrary} />
       <LayoutTools />
-      <RecordingsPanel />
+      <TransformToolbar inline />
       <div className="btn-grid g2">
         <button onClick={toggleSpace} title="快捷键 X：切换坐标系">
           坐标系：{space === 'world' ? '全局' : '局部'}
@@ -109,6 +110,7 @@ export function ManualBuildPanel({ openLibrary }: { openLibrary: () => void }) {
         <button disabled={!hasDoc} onClick={() => addLight('spot')}>新建聚光灯</button>
       </div>
       <BuildHierarchy />
+      <InspectorPanel />
     </div>
   )
 }

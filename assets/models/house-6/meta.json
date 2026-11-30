@@ -1,0 +1,20 @@
+{
+  "id": "house-6",
+  "name": "house 6",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15.8676,
+    "d": 20.6813,
+    "h": 12.49
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

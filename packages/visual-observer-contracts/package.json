@@ -1,0 +1,1 @@
+{"name":"@3d-layout/visual-observer-contracts","version":"0.1.0","type":"module","exports":{".":{"types":"./index.d.mts","default":"./index.mjs"}},"scripts":{"test":"node --test ../../server/tests/visual-observer.test.mjs"}}

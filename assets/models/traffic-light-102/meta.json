@@ -1,0 +1,20 @@
+{
+  "id": "traffic-light-102",
+  "name": "traffic light 102",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 1.0562,
+    "d": 0.6354,
+    "h": 5.6941
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

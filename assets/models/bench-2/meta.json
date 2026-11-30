@@ -1,0 +1,20 @@
+{
+  "id": "bench-2",
+  "name": "bench 2",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 1.02,
+    "d": 3.0532,
+    "h": 0.7054
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

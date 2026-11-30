@@ -1,0 +1,20 @@
+{
+  "id": "tree-1-street",
+  "name": "tree 1 street",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 3.1654,
+    "d": 2.8983,
+    "h": 4.0174
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

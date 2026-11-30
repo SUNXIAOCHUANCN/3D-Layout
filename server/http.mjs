@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { TaskService } from './tasks.mjs'
 import { createRecordings } from './recordings.mjs'
 import { createBuildLibrary } from './build-library.mjs'
+import { createAgentRecording } from './agent-recording.mjs'
+import { createObservationApi } from './visual-observer/service.mjs'
 
 const MAX_BODY = 32 * 1024 * 1024
 const LOG_NAME = /^log\d{14}-[^<>:"/\\|?*\u0000-\u001f]+\.md$/
@@ -82,7 +84,10 @@ export function createWorkspaceApi(root) {
   const tasks = new TaskService(repository)
   const recordings = createRecordings(root)
   const library = createBuildLibrary(root)
+  const agentRecording = createAgentRecording(root)
+  const observation = createObservationApi(root)
   const handler = (req, res, next) => {
+    if (observation.handle(req, res)) return
     const url = new URL(req.url, 'http://localhost')
     const match = url.pathname.match(/^\/api\/workspaces\/([^/]+)(?:\/(history|restore))?$/)
     const logRoute = ['/api/log', '/api/log/list', '/api/coagent-log'].includes(url.pathname)
@@ -90,7 +95,8 @@ export function createWorkspaceApi(root) {
     const recordingRoute = url.pathname.match(/^\/api\/recordings\/([a-zA-Z0-9_-]{1,100})(?:\/([a-f0-9-]{36})(?:\/(start|batch|finish|visibility))?)?$/)
     const createSceneRoute = url.pathname === '/api/scene' && req.method === 'POST'
     const buildRoute = ['/api/build-models', '/api/build-models/inspect', '/api/build-combinations'].includes(url.pathname)
-    if (!match && !logRoute && !taskRoute && !recordingRoute && !createSceneRoute && !buildRoute && !['/api/health', '/api/scenes'].includes(url.pathname)) return next()
+    const agentRecordingRoute = url.pathname.match(/^\/api\/agent-recording\/(start|stop|tool|status|poll|event|heartbeat|commands\/([\w-]+)|reply\/([\w-]+))$/)
+    if (!match && !logRoute && !taskRoute && !recordingRoute && !createSceneRoute && !buildRoute && !agentRecordingRoute && !['/api/health', '/api/scenes'].includes(url.pathname)) return next()
     const send = (status, data) => {
       res.statusCode = status
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
@@ -98,6 +104,18 @@ export function createWorkspaceApi(root) {
       res.end(JSON.stringify(data))
     }
     void (async () => {
+      if (agentRecordingRoute) {
+        const [, action, commandId, replyId] = agentRecordingRoute
+        if (req.method === 'GET' && action === 'status') return send(200, agentRecording.status())
+        if (req.method === 'GET' && commandId) return send(200, agentRecording.get(commandId))
+        requireWrite(req)
+        const input = await body(req)
+        if (action === 'heartbeat') return send(200, agentRecording.heartbeat(input.owner, input.sceneId))
+        if (action === 'poll') return send(200, agentRecording.poll(input.owner, input.sceneId))
+        if (action === 'event') return send(200, agentRecording.event(input))
+        if (replyId) return send(200, agentRecording.reply(replyId, input))
+        return send(202, agentRecording.submit(action, input))
+      }
       if (buildRoute) {
         if (req.method === 'GET' && url.pathname === '/api/build-models') return send(200, library.models())
         if (req.method === 'GET' && url.pathname === '/api/build-combinations') return send(200, library.combinations())
@@ -167,5 +185,5 @@ export function createWorkspaceApi(root) {
       send(error.status ?? 500, { error: error.status ? error.message : '服务内部错误，请查看日志' })
     })
   }
-  return { handler, close: () => { tasks.close();repository.close() }, repository }
+  return { handler, close: () => { observation.close();agentRecording.close();tasks.close();repository.close() }, repository }
 }

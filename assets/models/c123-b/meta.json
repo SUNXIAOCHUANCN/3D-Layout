@@ -1,0 +1,20 @@
+{
+  "id": "c123-b",
+  "name": "c123 b",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 43.1426,
+    "d": 29.4413,
+    "h": 12.0765
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "road-1-lane-direct-side-2",
+  "name": "road 1 lane direct side 2",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 10,
+    "d": 10,
+    "h": 0.1842
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

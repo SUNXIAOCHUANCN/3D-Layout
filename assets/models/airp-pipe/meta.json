@@ -1,0 +1,20 @@
+{
+  "id": "airp-pipe",
+  "name": "airp pipe",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 63.061,
+    "d": 7.8187,
+    "h": 16.7858
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

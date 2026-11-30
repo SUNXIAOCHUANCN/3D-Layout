@@ -1,0 +1,20 @@
+{
+  "id": "flowerbed-2",
+  "name": "flowerbed 2",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 4.8494,
+    "d": 4.8494,
+    "h": 0.79
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

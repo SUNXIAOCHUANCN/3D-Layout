@@ -1,0 +1,20 @@
+{
+  "id": "plane-8",
+  "name": "plane 8",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 54.5692,
+    "d": 47.0948,
+    "h": 15.8181
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

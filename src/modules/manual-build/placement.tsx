@@ -8,7 +8,7 @@ import { assetHierarchy } from '../../core/assetHierarchy'
 import { useSceneStore } from '../../core/store'
 import type { SceneAsset, Vec3 } from '../../core/types'
 import { effectiveSnap, SNAP, supportsGizmoMode, useEditorStore, type GizmoMode } from './editorStore'
-import { sampleViewport } from './recording'
+export { ViewportRecorder } from '../recording/ViewportRecorder'
 import { cloneCombination, useCombinations } from './buildLibrary'
 import { useBuildTools } from './buildTools'
 
@@ -41,13 +41,6 @@ export function activateGizmoMode(mode: GizmoMode) {
   if (!supportsGizmoMode(mode, light?.type)) return
   finishBuildTool()
   useEditorStore.getState().setMode(mode)
-}
-
-export function ViewportRecorder() {
-  const { width, height } = useThree(state => state.size)
-  useEffect(() => { sampleViewport(performance.now(), true) }, [width, height])
-  useFrame(() => sampleViewport(performance.now()))
-  return null
 }
 
 export function PlacementLayer() {

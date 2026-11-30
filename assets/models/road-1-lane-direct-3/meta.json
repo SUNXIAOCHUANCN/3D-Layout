@@ -1,0 +1,20 @@
+{
+  "id": "road-1-lane-direct-3",
+  "name": "road 1 lane direct 3",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15,
+    "d": 20,
+    "h": 0.1842
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

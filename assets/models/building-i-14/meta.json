@@ -1,0 +1,20 @@
+{
+  "id": "building-i-14",
+  "name": "building i 14",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 20.4504,
+    "d": 38.914,
+    "h": 33.6462
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

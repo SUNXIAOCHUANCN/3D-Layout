@@ -1,0 +1,20 @@
+{
+  "id": "fire-station-w-sign-682-tris",
+  "name": "fire station w sign 682 tris",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 32,
+    "d": 49.9769,
+    "h": 29.6117
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

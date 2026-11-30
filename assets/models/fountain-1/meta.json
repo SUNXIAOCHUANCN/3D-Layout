@@ -1,0 +1,20 @@
+{
+  "id": "fountain-1",
+  "name": "fountain 1",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 10.7765,
+    "d": 10.7765,
+    "h": 3.7079
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

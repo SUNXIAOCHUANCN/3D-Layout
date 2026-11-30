@@ -1,0 +1,20 @@
+{
+  "id": "building-l-12",
+  "name": "building l 12",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 23.3458,
+    "d": 30.6567,
+    "h": 149.9468
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

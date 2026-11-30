@@ -1,3 +1,7 @@
+import { startAgentRecordingBridge } from './modules/agent-recording/bridge'
+import { startVisualObserverBridge } from './modules/visual-observer/bridge'
+import { VisualObserverPanel, ObservationBadge } from './modules/visual-observer/Panel'
+import { useVisualObserver } from './modules/visual-observer/store'
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import { SceneCanvas } from './components/SceneCanvas'
 import { bus } from './core/events'
@@ -10,12 +14,16 @@ import { CoAgentBridge, CoAgentPanel, deriveHostLocks, useCoAgentModule } from '
 import { PartitionAgentPanel, usePartitionAgentModule, usePartitionAgentStore } from './modules/partition-agent'
 import { EditorGizmo, EditorPanel, useEditorModule } from './modules/editor'
 import {
-  BuildInspector, ManualBuildGizmo, ManualBuildPanel, ModelLibrary, PlacementLayer, RecordingAnalysis,
-  ViewportRecorder, stopRecording, useManualBuildModule, usePlacement,
+  BuildInspector, ManualBuildGizmo, ManualBuildPanel, ModelLibrary, PlacementLayer,
+  useManualBuildModule, usePlacement,
 } from './modules/manual-build'
 import { BuildOrthoView, BoxSelectLayer, LayoutPreview } from './modules/manual-build/ViewportTools'
 import { TerrainBrushLayer } from './modules/manual-build/terrainBrush'
 import { useBuildTools } from './modules/manual-build/buildTools'
+import { RecordingsPanel } from './modules/recording/RecordingsPanel'
+import { RecordingAnalysis } from './modules/recording/visibility'
+import { ViewportRecorder } from './modules/recording/ViewportRecorder'
+import { stopRecording } from './modules/recording/recording'
 import { TransformToolbar } from './modules/manual-build/TransformToolbar'
 import { HistorySidebar } from './modules/history/HistorySidebar'
 import { InterchangePanel } from './modules/interchange/InterchangePanel'
@@ -44,6 +52,10 @@ function loadSizes(): { left: number; right: number } {
 }
 
 export default function App() {
+  useEffect(startAgentRecordingBridge, [])
+  useEffect(startVisualObserverBridge, [])
+  const observerFollowing = useVisualObserver(s => s.snapshot.observers.some(o => o.state !== 'removed' && (s.follow === 'lead' ? o.role === 'lead' : o.observerId === s.follow)))
+  const [observerPanelOn, setObserverPanelOn] = useState(true)
   const boot = useSceneStore(s => s.boot)
   const hasScene = useSceneStore(s => s.document !== null)
   const sceneError = useSceneStore(s => s.sceneError)
@@ -52,6 +64,7 @@ export default function App() {
   // 编辑器模块开关：URL ?editor=0/1 > 场景 view.json 的 editor.enabled > 默认开
   const urlEditor = new URLSearchParams(location.search).get('editor')
   const [buildOn, setBuildOn] = useState(() => new URLSearchParams(location.search).get('build') === '1')
+  const [recordingOn, setRecordingOn] = useState(false)
   const [buildTab, setBuildTab] = useState<(typeof BUILD_TABS)[number][0]>('library')
   const placing = usePlacement(state => state.ref !== null)
   const buildInteraction = useBuildTools(state => state.interaction)
@@ -167,6 +180,7 @@ export default function App() {
           collapsed={leftCollapsed}
           onToggle={() => setLeftCollapsed(v => !v)}
           plugins={[
+            { id: 'visual-observer', name: '视觉观察者', description: 'DSH · 独立镜头 · 多视角证据', enabled: observerPanelOn, onToggle: () => setObserverPanelOn(v => !v), panel: <VisualObserverPanel /> },
             {
               id: 'manual-editor',
               name: '人工编辑',
@@ -174,7 +188,6 @@ export default function App() {
               enabled: manualEditing && !buildOn,
               onToggle: () => {
                 if (buildOn) {
-                  stopRecording()
                   setBuildOn(false)
                   setEditorOn(true)
                 } else setEditorOn(v => !v)
@@ -184,11 +197,10 @@ export default function App() {
             {
               id: 'manual-build',
               name: '人工搭建',
-              description: '地形 · 素材放置 · 录制',
+              description: '选择 · 变换 · 地形 · 素材放置',
               enabled: manualEditing && buildOn,
               onToggle: () => {
-                if (buildOn) stopRecording()
-                else {
+                if (!buildOn) {
                   setEditorOn(false)
                   setBuildTab('library')
                   setRightCollapsed(false)
@@ -237,10 +249,16 @@ export default function App() {
               onToggle: () => setCoagentOn(v => !v),
               panel: <CoAgentPanel coagent={coagent} />,
             },
+            { id: 'recording', name: '录制', description: '人工与 AI 编辑 · 视口 · 回放',
+              enabled: recordingOn,
+              onToggle: () => { if (recordingOn) stopRecording(); setRecordingOn(v => !v) },
+              panel: <RecordingsPanel />,
+            },
           ]}
         />
         {!leftCollapsed && <div className="vresize" onMouseDown={startResize('left')} title="拖拽调整宽度" />}
-        <div className="viewport">
+        <div className={`viewport${observerFollowing ? ' visual-follow' : ''}`}>
+          <ObservationBadge />
           {hasScene ? (
             <SceneCanvas showLightHelpers={editorOn || buildOn} honorEditorHidden={buildOn}
               fixedView={buildOn && buildView !== 'perspective'} disableOrbitRotate={buildOn && placing}>
@@ -253,7 +271,7 @@ export default function App() {
                 <TerrainBrushLayer />
               </>}
               {buildOn && <BuildOrthoView />}
-              {buildOn && <ViewportRecorder />}
+              <ViewportRecorder />
               {agentOn && <AgentPickHighlight />}
               {newAgentOn && <NewAgentPickHighlight />}
               {/* W04：CoAgent 渲染端口（独立相机 + 离屏捕获），关插件即卸载并释放离屏资源 */}

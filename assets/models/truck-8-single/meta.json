@@ -1,0 +1,20 @@
+{
+  "id": "truck-8-single",
+  "name": "truck 8 single",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 4.0249,
+    "d": 8.4563,
+    "h": 4.5679
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

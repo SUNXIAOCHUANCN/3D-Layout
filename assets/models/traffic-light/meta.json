@@ -1,0 +1,20 @@
+{
+  "id": "traffic-light",
+  "name": "traffic light",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 417.6103,
+    "d": 513.1199,
+    "h": 8.7987
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

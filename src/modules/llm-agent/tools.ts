@@ -1,3 +1,4 @@
+import { captureTool } from '../agent-recording/capture'
 import { surfaceSummary } from '../terrain/surface'
 import { TERRAIN_SURFACE_TOOLS } from './terrainSurfaceTools'
 import { QUERY_TOOLS } from './queryTools'
@@ -726,7 +727,7 @@ export function isAgentToolName(v: unknown): v is AgentToolName {
 export type AgentToolResult = { ok: true; data: unknown } | { ok: false; error: string }
 
 /** 统一执行入口：白名单校验 + 异常兜底，session 只消费 Result */
-export async function runAgentTool(
+async function executeAgentTool(
   name: unknown,
   args: Record<string, unknown>,
   ctx: AgentToolContext,
@@ -740,4 +741,8 @@ export async function runAgentTool(
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) }
   }
+}
+
+export async function runAgentTool(name: unknown, args: Record<string, unknown>, ctx: AgentToolContext): Promise<AgentToolResult> {
+  return captureTool(name, args, () => executeAgentTool(name, args, ctx))
 }

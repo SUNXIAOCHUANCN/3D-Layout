@@ -1,0 +1,20 @@
+{
+  "id": "building-l-5",
+  "name": "building l 5",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 21.5615,
+    "d": 21.5615,
+    "h": 109.7472
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

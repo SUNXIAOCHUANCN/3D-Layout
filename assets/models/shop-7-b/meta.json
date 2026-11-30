@@ -1,0 +1,20 @@
+{
+  "id": "shop-7-b",
+  "name": "shop 7 B",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 10.974,
+    "d": 10.4342,
+    "h": 10.182
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "river-side-25",
+  "name": "river side 2.5",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 5,
+    "d": 12.5,
+    "h": 7.1056
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

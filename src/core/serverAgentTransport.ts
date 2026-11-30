@@ -46,6 +46,7 @@ interface AgentView {
 }
 interface Adapter {
   channel: 'agent' | 'llm-agent'
+  roundLimit?(): number
   view(): AgentView
   settings(): LlmSettings
   system: string
@@ -178,6 +179,7 @@ export class ServerAgentTransport implements AgentTransport {
     const features = useAgentCapabilities.getState()
     return {
       workflow: 'original', features,
+      roundLimit: this.adapter.roundLimit?.() ?? (this.adapter.channel === 'llm-agent' ? 0 : 24),
       system: agentSystemPrompt(this.adapter.system, features),
       tools: enabledAgentTools(this.adapter.tools, features).filter(t => !t.name.startsWith('log.')).map(t => ({ name: t.name, access: t.access, description: `${t.description}\n参数：${t.argsDoc}`, schema: t.schema })),
     }

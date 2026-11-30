@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { useSceneStore } from '../../core/store'
 import type { AgentToolDef } from './tools'
 
-export const DEFAULT_LIMITS = { requests: 100, minutes: 20, tools: 400 }
+export const DEFAULT_LIMITS = { requests: 0, minutes: 20, tools: 400 }
 export type Limits = typeof DEFAULT_LIMITS
 export type Checkpoint = {
   status: string; requests: number; tools: number; elapsedSeconds: number; reason: string
@@ -35,7 +35,7 @@ function validLimits(value: Partial<Limits> | null = {}): Limits {
   value ??= {}
   const limit = (n: unknown, fallback: number, max: number) =>
     typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= max ? n : fallback
-  return { requests: limit(value.requests, 100, 300), minutes: limit(value.minutes, 20, 120), tools: limit(value.tools, 400, 2000) }
+  return { requests: value.requests === 0 ? 0 : limit(value.requests, 0, 300), minutes: limit(value.minutes, 20, 120), tools: limit(value.tools, 400, 2000) }
 }
 
 function update(patch: Partial<Task>) {
@@ -92,7 +92,7 @@ export class RunGuard {
 
   constructor(readonly limits: Limits) {}
   reason(includeRequests = true) {
-    if (includeRequests && this.requests >= this.limits.requests) return '达到 API 请求预算'
+    if (includeRequests && this.limits.requests > 0 && this.requests >= this.limits.requests) return '达到 API 请求预算'
     if (this.tools >= this.limits.tools) return '达到工具调用预算'
     if (Date.now() - this.started >= this.limits.minutes * 60_000) return '达到运行时间预算'
     if (this.failures >= 8) return '连续 8 次调用失败或未产生效果'

@@ -1,0 +1,20 @@
+{
+  "id": "factory-hangar-2",
+  "name": "factory hangar 2",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15.7195,
+    "d": 28.0217,
+    "h": 6.4928
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

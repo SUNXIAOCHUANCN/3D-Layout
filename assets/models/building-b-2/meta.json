@@ -1,0 +1,20 @@
+{
+  "id": "building-b-2",
+  "name": "building b 2",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 11.2886,
+    "d": 12,
+    "h": 21.423
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

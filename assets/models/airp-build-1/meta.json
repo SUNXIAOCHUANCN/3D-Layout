@@ -1,0 +1,20 @@
+{
+  "id": "airp-build-1",
+  "name": "airp build 1",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 31.8515,
+    "d": 23.3506,
+    "h": 19.7075
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "road-cross3",
+  "name": "road cross3",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 35,
+    "d": 30.0001,
+    "h": 0.1842
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

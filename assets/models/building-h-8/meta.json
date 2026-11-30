@@ -1,0 +1,20 @@
+{
+  "id": "building-h-8",
+  "name": "building h 8",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 21.5901,
+    "d": 21.6335,
+    "h": 40.7511
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

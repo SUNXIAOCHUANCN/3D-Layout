@@ -1,0 +1,20 @@
+{
+  "id": "gas-station-pipe",
+  "name": "gas station pipe",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 35,
+    "d": 13.8947,
+    "h": 9.6918
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

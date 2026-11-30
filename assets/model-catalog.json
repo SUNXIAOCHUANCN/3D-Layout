@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-05T11:08:50.098Z",
+  "generatedAt": "2026-11-25T07:06:10.760Z",
   "models": {
     "models/placeholder-box": {
       "id": "placeholder-box",
@@ -6861,6 +6861,266 @@
       "thumbnail": "/assets/models/agavelow-3/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/agavelow-3/layout_manifest.json"
     },
+    "models/airp-build-1": {
+      "id": "airp-build-1",
+      "name": "airp build 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 31.8515,
+        "d": 23.3506,
+        "h": 19.7075
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-build-2": {
+      "id": "airp-build-2",
+      "name": "airp build 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 46.9185,
+        "d": 23.3506,
+        "h": 19.7075
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-fuel": {
+      "id": "airp-fuel",
+      "name": "airp fuel",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 9.4278,
+        "h": 3.4177
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-hangar": {
+      "id": "airp-hangar",
+      "name": "airp hangar",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 62.6237,
+        "d": 67.0616,
+        "h": 15.5387
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-lights-1": {
+      "id": "airp-lights-1",
+      "name": "airp lights 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.9756,
+        "d": 15.7197,
+        "h": 3.5558
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-lights-2": {
+      "id": "airp-lights-2",
+      "name": "airp lights 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 6.3036,
+        "d": 21.1949,
+        "h": 49.6152
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-lights-3": {
+      "id": "airp-lights-3",
+      "name": "airp lights 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 6.3036,
+        "d": 21.1949,
+        "h": 49.6097
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-pipe": {
+      "id": "airp-pipe",
+      "name": "airp pipe",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 63.061,
+        "d": 7.8187,
+        "h": 16.7858
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-radar": {
+      "id": "airp-radar",
+      "name": "airp radar",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.136,
+        "d": 14.9386,
+        "h": 19.8526
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airp-truck": {
+      "id": "airp-truck",
+      "name": "airp truck",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.7039,
+        "d": 8.8031,
+        "h": 2.51
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/airport-building": {
+      "id": "airport-building",
+      "name": "airport building",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 322.5518,
+        "d": 364.8599,
+        "h": 121.9398
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/ambulance-single": {
+      "id": "ambulance-single",
+      "name": "ambulance single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.2208,
+        "d": 6.4415,
+        "h": 2.9359
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/arch-1": {
+      "id": "arch-1",
+      "name": "arch 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.5956,
+        "d": 9.1471,
+        "h": 8.0102
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/armchair-01": {
       "id": "AF-1792510084029153700",
       "name": "欧式扶手椅",
@@ -7280,6 +7540,46 @@
       "thumbnail": "/assets/models/beachpart-u-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/beachpart-u-2/layout_manifest.json"
     },
+    "models/bench-1": {
+      "id": "bench-1",
+      "name": "bench 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.9157,
+        "d": 2.5033,
+        "h": 1.1807
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/bench-2": {
+      "id": "bench-2",
+      "name": "bench 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 1.02,
+        "d": 3.0532,
+        "h": 0.7054
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/bench1": {
       "id": "AF-1792510213759306200",
       "name": "长椅",
@@ -7544,6 +7844,66 @@
       "thumbnail": "/assets/models/bigcliffwithplants/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/bigcliffwithplants/layout_manifest.json"
     },
+    "models/billboard-1": {
+      "id": "billboard-1",
+      "name": "billboard 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.3236,
+        "d": 10,
+        "h": 10.9511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/billboard-2": {
+      "id": "billboard-2",
+      "name": "billboard 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 1.1446,
+        "d": 10,
+        "h": 8.5
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/bin": {
+      "id": "bin",
+      "name": "bin",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.7027,
+        "d": 0.7027,
+        "h": 0.7027
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/boat1": {
       "id": "AF-1792510281527090200",
       "name": "独木舟",
@@ -7752,6 +8112,1746 @@
       "thumbnail": "/assets/models/boombox/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/boombox/layout_manifest.json"
     },
+    "models/building-a-1": {
+      "id": "building-a-1",
+      "name": "building a 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11,
+        "d": 12,
+        "h": 41.8074
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-a-2": {
+      "id": "building-a-2",
+      "name": "building a 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11,
+        "d": 12,
+        "h": 29.8261
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-a-3": {
+      "id": "building-a-3",
+      "name": "building a 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11,
+        "d": 12,
+        "h": 13.3579
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-b-1": {
+      "id": "building-b-1",
+      "name": "building b 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.3139,
+        "d": 12,
+        "h": 33.7228
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-b-2": {
+      "id": "building-b-2",
+      "name": "building b 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.2886,
+        "d": 12,
+        "h": 21.423
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-b-3": {
+      "id": "building-b-3",
+      "name": "building b 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.2495,
+        "d": 12,
+        "h": 13.3291
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-c-1": {
+      "id": "building-c-1",
+      "name": "building c 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.2319,
+        "d": 20.2245,
+        "h": 32.4
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-c-2": {
+      "id": "building-c-2",
+      "name": "building c 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.2319,
+        "d": 20.2245,
+        "h": 22.7628
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-c-3": {
+      "id": "building-c-3",
+      "name": "building c 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.2319,
+        "d": 20.2245,
+        "h": 32.4
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-c-4": {
+      "id": "building-c-4",
+      "name": "building c 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.2319,
+        "d": 20.2245,
+        "h": 22.7628
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-d-1": {
+      "id": "building-d-1",
+      "name": "building d 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.7071,
+        "d": 15.7071,
+        "h": 22.1638
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-d-2": {
+      "id": "building-d-2",
+      "name": "building d 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.7071,
+        "d": 15.7071,
+        "h": 22.1638
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-d-3": {
+      "id": "building-d-3",
+      "name": "building d 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.7071,
+        "d": 15.7071,
+        "h": 14.611
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-1": {
+      "id": "building-e-1",
+      "name": "building e 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 42.5859
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-2": {
+      "id": "building-e-2",
+      "name": "building e 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 14.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-3": {
+      "id": "building-e-3",
+      "name": "building e 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 29.7076
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-4": {
+      "id": "building-e-4",
+      "name": "building e 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 42.5859
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-5": {
+      "id": "building-e-5",
+      "name": "building e 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 42.5859
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-6": {
+      "id": "building-e-6",
+      "name": "building e 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 14.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-7": {
+      "id": "building-e-7",
+      "name": "building e 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 14.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-e-8": {
+      "id": "building-e-8",
+      "name": "building e 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 15,
+        "h": 29.7076
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-f-1": {
+      "id": "building-f-1",
+      "name": "building f 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.1155,
+        "d": 25.1344,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-f-2": {
+      "id": "building-f-2",
+      "name": "building f 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.1161,
+        "d": 25.1346,
+        "h": 21.6507
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-f-3": {
+      "id": "building-f-3",
+      "name": "building f 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.1155,
+        "d": 25.1344,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-f-4": {
+      "id": "building-f-4",
+      "name": "building f 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.1155,
+        "d": 25.1344,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-f-5": {
+      "id": "building-f-5",
+      "name": "building f 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.1161,
+        "d": 25.1346,
+        "h": 21.6507
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-1": {
+      "id": "building-g-1",
+      "name": "building g 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 72.8662
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-2": {
+      "id": "building-g-2",
+      "name": "building g 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 44.3556
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-3": {
+      "id": "building-g-3",
+      "name": "building g 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 23.2436
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-4": {
+      "id": "building-g-4",
+      "name": "building g 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 72.8662
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-5": {
+      "id": "building-g-5",
+      "name": "building g 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 72.8662
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-6": {
+      "id": "building-g-6",
+      "name": "building g 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 72.8662
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-7": {
+      "id": "building-g-7",
+      "name": "building g 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 44.3556
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-8": {
+      "id": "building-g-8",
+      "name": "building g 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 44.3556
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-g-9": {
+      "id": "building-g-9",
+      "name": "building g 9",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4699,
+        "d": 20.5237,
+        "h": 23.2436
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-1": {
+      "id": "building-h-1",
+      "name": "building h 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5339,
+        "d": 31.5925,
+        "h": 42.6765
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-2": {
+      "id": "building-h-2",
+      "name": "building h 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5901,
+        "d": 21.6335,
+        "h": 40.7511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-3": {
+      "id": "building-h-3",
+      "name": "building h 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5339,
+        "d": 31.5925,
+        "h": 42.6765
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-4": {
+      "id": "building-h-4",
+      "name": "building h 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5339,
+        "d": 31.5925,
+        "h": 42.6765
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-5": {
+      "id": "building-h-5",
+      "name": "building h 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5339,
+        "d": 31.5925,
+        "h": 42.6765
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-6": {
+      "id": "building-h-6",
+      "name": "building h 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5901,
+        "d": 21.6335,
+        "h": 40.7511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-7": {
+      "id": "building-h-7",
+      "name": "building h 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5901,
+        "d": 21.6335,
+        "h": 40.7511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-h-8": {
+      "id": "building-h-8",
+      "name": "building h 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5901,
+        "d": 21.6335,
+        "h": 40.7511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-1": {
+      "id": "building-i-1",
+      "name": "building i 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0833,
+        "h": 13.3831
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-10": {
+      "id": "building-i-10",
+      "name": "building i 10",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 24.9997,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-11": {
+      "id": "building-i-11",
+      "name": "building i 11",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 24.9997,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-12": {
+      "id": "building-i-12",
+      "name": "building i 12",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 24.9997,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-13": {
+      "id": "building-i-13",
+      "name": "building i 13",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 38.914,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-14": {
+      "id": "building-i-14",
+      "name": "building i 14",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 38.914,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-15": {
+      "id": "building-i-15",
+      "name": "building i 15",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 38.914,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-2": {
+      "id": "building-i-2",
+      "name": "building i 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0692,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-3": {
+      "id": "building-i-3",
+      "name": "building i 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 24.9997,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-4": {
+      "id": "building-i-4",
+      "name": "building i 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4504,
+        "d": 38.914,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-5": {
+      "id": "building-i-5",
+      "name": "building i 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0833,
+        "h": 13.3831
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-6": {
+      "id": "building-i-6",
+      "name": "building i 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0833,
+        "h": 13.3831
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-7": {
+      "id": "building-i-7",
+      "name": "building i 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0692,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-8": {
+      "id": "building-i-8",
+      "name": "building i 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0692,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-i-9": {
+      "id": "building-i-9",
+      "name": "building i 9",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.4257,
+        "d": 25.0692,
+        "h": 33.6462
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-1": {
+      "id": "building-j-1",
+      "name": "building j 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 30.9353
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-2": {
+      "id": "building-j-2",
+      "name": "building j 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 18.8113
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-3": {
+      "id": "building-j-3",
+      "name": "building j 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 18.8113
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-4": {
+      "id": "building-j-4",
+      "name": "building j 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 18.8113
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-5": {
+      "id": "building-j-5",
+      "name": "building j 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 18.8113
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-6": {
+      "id": "building-j-6",
+      "name": "building j 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 30.9353
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-7": {
+      "id": "building-j-7",
+      "name": "building j 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 30.9353
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-j-8": {
+      "id": "building-j-8",
+      "name": "building j 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.4451,
+        "d": 72.4396,
+        "h": 30.9353
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-k-1": {
+      "id": "building-k-1",
+      "name": "building k 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 55.0547,
+        "h": 14.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-k-2": {
+      "id": "building-k-2",
+      "name": "building k 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 55.0547,
+        "h": 22.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-k-3": {
+      "id": "building-k-3",
+      "name": "building k 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 55.0547,
+        "h": 22.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-k-4": {
+      "id": "building-k-4",
+      "name": "building k 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 55.0547,
+        "h": 14.6709
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-1": {
+      "id": "building-l-1",
+      "name": "building l 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 17.442,
+        "d": 17.4139,
+        "h": 124.6718
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-10": {
+      "id": "building-l-10",
+      "name": "building l 10",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 30.8239,
+        "d": 30.8239,
+        "h": 122.005
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-11": {
+      "id": "building-l-11",
+      "name": "building l 11",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.3458,
+        "d": 30.6567,
+        "h": 149.9468
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-12": {
+      "id": "building-l-12",
+      "name": "building l 12",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.3458,
+        "d": 30.6567,
+        "h": 149.9468
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-2": {
+      "id": "building-l-2",
+      "name": "building l 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 17.442,
+        "d": 17.4139,
+        "h": 124.6718
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-3": {
+      "id": "building-l-3",
+      "name": "building l 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 30.8239,
+        "d": 30.8239,
+        "h": 161.0682
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-4": {
+      "id": "building-l-4",
+      "name": "building l 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 30.8239,
+        "d": 30.8239,
+        "h": 161.0682
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-5": {
+      "id": "building-l-5",
+      "name": "building l 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5615,
+        "d": 21.5615,
+        "h": 109.7472
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-6": {
+      "id": "building-l-6",
+      "name": "building l 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5615,
+        "d": 21.5615,
+        "h": 109.7472
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-7": {
+      "id": "building-l-7",
+      "name": "building l 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5615,
+        "d": 21.5615,
+        "h": 145.1165
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-8": {
+      "id": "building-l-8",
+      "name": "building l 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 21.5615,
+        "d": 21.5615,
+        "h": 145.1165
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-l-9": {
+      "id": "building-l-9",
+      "name": "building l 9",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 30.8239,
+        "d": 30.8239,
+        "h": 122.005
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/building-sf": {
+      "id": "building-sf",
+      "name": "building sf",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 32.9248,
+        "d": 30.0215,
+        "h": 135.9988
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/bus-1-single": {
+      "id": "bus-1-single",
+      "name": "bus 1 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.1914,
+        "d": 12.1832,
+        "h": 3.7399
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/bus-29-single": {
+      "id": "bus-29-single",
+      "name": "bus 29 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.1914,
+        "d": 12.1832,
+        "h": 3.7399
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/bus-30-single": {
+      "id": "bus-30-single",
+      "name": "bus 30 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.1914,
+        "d": 12.1832,
+        "h": 3.7399
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/bus-stop": {
+      "id": "bus-stop",
+      "name": "bus stop",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.2058,
+        "d": 5.4374,
+        "h": 3.0631
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/bush": {
       "id": "AF-1792510343847035100",
       "name": "普通树",
@@ -7823,6 +9923,26 @@
       },
       "thumbnail": "/assets/models/bush/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/bush/layout_manifest.json"
+    },
+    "models/bush-1": {
+      "id": "bush-1",
+      "name": "bush 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 1,
+        "d": 1,
+        "h": 1
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/bush-2": {
       "id": "AF-1792510366922824000",
@@ -8185,6 +10305,46 @@
       },
       "thumbnail": "/assets/models/bush2-3/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/bush2-3/layout_manifest.json"
+    },
+    "models/c123": {
+      "id": "c123",
+      "name": "c123",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 43.1426,
+        "d": 29.4413,
+        "h": 12.0765
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/c123-b": {
+      "id": "c123-b",
+      "name": "c123 b",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 43.1426,
+        "d": 29.4413,
+        "h": 12.0765
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/cactus": {
       "id": "AF-1792510438697445800",
@@ -8736,6 +10896,406 @@
       },
       "thumbnail": "/assets/models/campfireburning/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/campfireburning/layout_manifest.json"
+    },
+    "models/car-01-single": {
+      "id": "car-01-single",
+      "name": "car 01 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-02-single": {
+      "id": "car-02-single",
+      "name": "car 02 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-03-single": {
+      "id": "car-03-single",
+      "name": "car 03 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-04-single": {
+      "id": "car-04-single",
+      "name": "car 04 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-05-single": {
+      "id": "car-05-single",
+      "name": "car 05 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-06-single": {
+      "id": "car-06-single",
+      "name": "car 06 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-07-single": {
+      "id": "car-07-single",
+      "name": "car 07 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 1.885
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-08-single": {
+      "id": "car-08-single",
+      "name": "car 08 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.7082,
+        "d": 5.0829,
+        "h": 1.9239
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-10-single": {
+      "id": "car-10-single",
+      "name": "car 10 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 1.885
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-11-single": {
+      "id": "car-11-single",
+      "name": "car 11 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 1.885
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-12-single": {
+      "id": "car-12-single",
+      "name": "car 12 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.7082,
+        "d": 5.0829,
+        "h": 1.9239
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-13-single": {
+      "id": "car-13-single",
+      "name": "car 13 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.7082,
+        "d": 5.0829,
+        "h": 1.9239
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-14-single": {
+      "id": "car-14-single",
+      "name": "car 14 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.7082,
+        "d": 5.0829,
+        "h": 1.9239
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-31-single": {
+      "id": "car-31-single",
+      "name": "car 31 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.3758,
+        "h": 2.2636
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-32-single": {
+      "id": "car-32-single",
+      "name": "car 32 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.3758,
+        "h": 2.2636
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-33-single": {
+      "id": "car-33-single",
+      "name": "car 33 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.3758,
+        "h": 2.2636
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-35-single": {
+      "id": "car-35-single",
+      "name": "car 35 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.0829,
+        "h": 2.044
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-36-single": {
+      "id": "car-36-single",
+      "name": "car 36 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 1.885
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-37-single": {
+      "id": "car-37-single",
+      "name": "car 37 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.7082,
+        "d": 5.0829,
+        "h": 1.9239
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/car-9-single": {
+      "id": "car-9-single",
+      "name": "car 9 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 1.885
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/cart": {
       "id": "AF-1792510589553656200",
@@ -10550,6 +13110,606 @@
       "thumbnail": "/assets/models/dunes/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/dunes/layout_manifest.json"
     },
+    "models/electric-pole": {
+      "id": "electric-pole",
+      "name": "electric pole",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 6.268,
+        "d": 17.2754,
+        "h": 37.9659
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-1": {
+      "id": "factory-1",
+      "name": "factory 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 45.2882,
+        "d": 55.4304,
+        "h": 34.3656
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-2": {
+      "id": "factory-2",
+      "name": "factory 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 49.7881,
+        "d": 43.1561,
+        "h": 34.3656
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-3": {
+      "id": "factory-3",
+      "name": "factory 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 45.2882,
+        "d": 55.4304,
+        "h": 46.9842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-4": {
+      "id": "factory-4",
+      "name": "factory 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 45.2882,
+        "d": 43.1561,
+        "h": 30
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-5": {
+      "id": "factory-5",
+      "name": "factory 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 38.3978,
+        "d": 66.792,
+        "h": 41.622
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-6": {
+      "id": "factory-6",
+      "name": "factory 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 38.3978,
+        "d": 66.792,
+        "h": 41.622
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-7": {
+      "id": "factory-7",
+      "name": "factory 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 20.2052,
+        "d": 20,
+        "h": 8.7012
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-8": {
+      "id": "factory-8",
+      "name": "factory 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 35.4916,
+        "d": 23.3506,
+        "h": 21.4076
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-exhaust-pipe-1": {
+      "id": "factory-exhaust-pipe-1",
+      "name": "factory exhaust pipe 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 70,
+        "d": 33,
+        "h": 31.3302
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-exhaust-pipe-2": {
+      "id": "factory-exhaust-pipe-2",
+      "name": "factory exhaust pipe 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 70,
+        "d": 33,
+        "h": 31.3302
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-exhaust-pipe-3": {
+      "id": "factory-exhaust-pipe-3",
+      "name": "factory exhaust pipe 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 31.8533,
+        "d": 34.2326,
+        "h": 29.4522
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-exhaust-pipe-4": {
+      "id": "factory-exhaust-pipe-4",
+      "name": "factory exhaust pipe 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 31.8533,
+        "d": 34.2326,
+        "h": 29.4522
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-exhaust-pipe-5": {
+      "id": "factory-exhaust-pipe-5",
+      "name": "factory exhaust pipe 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 7.8099,
+        "d": 7.1312,
+        "h": 39.7253
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-exhaust-pipe-6": {
+      "id": "factory-exhaust-pipe-6",
+      "name": "factory exhaust pipe 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.9695,
+        "d": 3.6245,
+        "h": 30
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-hangar-1": {
+      "id": "factory-hangar-1",
+      "name": "factory hangar 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.7195,
+        "d": 28.0217,
+        "h": 6.4928
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-hangar-2": {
+      "id": "factory-hangar-2",
+      "name": "factory hangar 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.7195,
+        "d": 28.0217,
+        "h": 6.4928
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-pipe-corner": {
+      "id": "factory-pipe-corner",
+      "name": "factory pipe corner",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 24.0566,
+        "d": 6.2486,
+        "h": 15.7841
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-pipe-direct": {
+      "id": "factory-pipe-direct",
+      "name": "factory pipe direct",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 24,
+        "d": 6.2486,
+        "h": 3.4884
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-tank-1": {
+      "id": "factory-tank-1",
+      "name": "factory tank 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 53.5971,
+        "d": 20.0628,
+        "h": 9.0625
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-tank-2": {
+      "id": "factory-tank-2",
+      "name": "factory tank 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 53.5971,
+        "d": 20.0628,
+        "h": 9.0625
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-tank-3": {
+      "id": "factory-tank-3",
+      "name": "factory tank 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 28.7272,
+        "d": 22.1594,
+        "h": 13.4805
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-tank-4": {
+      "id": "factory-tank-4",
+      "name": "factory tank 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 28.7272,
+        "d": 22.1594,
+        "h": 13.4805
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-tank-5": {
+      "id": "factory-tank-5",
+      "name": "factory tank 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.6684,
+        "d": 20.0628,
+        "h": 15.4744
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/factory-tank-6": {
+      "id": "factory-tank-6",
+      "name": "factory tank 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.6684,
+        "d": 20.0628,
+        "h": 15.4744
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fence-pole": {
+      "id": "fence-pole",
+      "name": "fence pole",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.7,
+        "d": 0.7,
+        "h": 3.0002
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fence-tile": {
+      "id": "fence-tile",
+      "name": "fence tile",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.5,
+        "d": 5,
+        "h": 2.2
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fence-wood-05": {
+      "id": "fence-wood-05",
+      "name": "fence wood 0.5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.2,
+        "d": 2.5283,
+        "h": 1.4
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fence-wood-1": {
+      "id": "fence-wood-1",
+      "name": "fence wood 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.2,
+        "d": 4.903,
+        "h": 1.4
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fence-wood-pole": {
+      "id": "fence-wood-pole",
+      "name": "fence wood pole",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.2,
+        "d": 0.2,
+        "h": 1.4
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/fence1": {
       "id": "AF-1792511124298949500",
       "name": "木栅栏",
@@ -10620,6 +13780,106 @@
       },
       "thumbnail": "/assets/models/fence1/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/fence1/layout_manifest.json"
+    },
+    "models/ferris-wheel": {
+      "id": "ferris-wheel",
+      "name": "ferris wheel",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 14,
+        "d": 38.4774,
+        "h": 41.3926
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fire-dept-2-single": {
+      "id": "fire-dept-2-single",
+      "name": "fire dept 2 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 9.3604,
+        "h": 3.7736
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fire-dept-single": {
+      "id": "fire-dept-single",
+      "name": "fire dept single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 9.5523,
+        "h": 3.7007
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fire-station-w-sign-642-tris": {
+      "id": "fire-station-w-sign-642-tris",
+      "name": "fire station w sign 642 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 32,
+        "d": 49.9769,
+        "h": 25.6115
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/fire-station-w-sign-682-tris": {
+      "id": "fire-station-w-sign-682-tris",
+      "name": "fire station w sign 682 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 32,
+        "d": 49.9769,
+        "h": 29.6117
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/fishgrillstickred": {
       "id": "AF-1792511130960716400",
@@ -11154,6 +14414,46 @@
       },
       "thumbnail": "/assets/models/fishingrod-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/fishingrod-2/layout_manifest.json"
+    },
+    "models/flowerbed-1": {
+      "id": "flowerbed-1",
+      "name": "flowerbed 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.8494,
+        "d": 4.8494,
+        "h": 0.3751
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/flowerbed-2": {
+      "id": "flowerbed-2",
+      "name": "flowerbed 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.8494,
+        "d": 4.8494,
+        "h": 0.79
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/flowerblue": {
       "id": "AF-1792512565964696600",
@@ -20354,6 +23654,26 @@
         "up": "+Y"
       }
     },
+    "models/fountain-1": {
+      "id": "fountain-1",
+      "name": "fountain 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.7765,
+        "d": 10.7765,
+        "h": 3.7079
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/fox": {
       "id": "AF-1792517416554221600",
       "name": "狐狸",
@@ -20417,6 +23737,86 @@
       },
       "thumbnail": "/assets/models/fox/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/fox/layout_manifest.json"
+    },
+    "models/gas-station-building": {
+      "id": "gas-station-building",
+      "name": "gas station building",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.0873,
+        "d": 25.0794,
+        "h": 8.3224
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/gas-station-multi": {
+      "id": "gas-station-multi",
+      "name": "gas station multi",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 65.7585,
+        "d": 50,
+        "h": 9.8758
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/gas-station-pipe": {
+      "id": "gas-station-pipe",
+      "name": "gas station pipe",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 35,
+        "d": 13.8947,
+        "h": 9.6918
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/gas-station-sign": {
+      "id": "gas-station-sign",
+      "name": "gas station sign",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.4654,
+        "d": 2.4641,
+        "h": 9.0755
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/hangingbridge": {
       "id": "AF-1792512721120238800",
@@ -20566,6 +23966,26 @@
       "thumbnail": "/assets/models/hangingbridge-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/hangingbridge-2/layout_manifest.json"
     },
+    "models/helicopter-sign": {
+      "id": "helicopter-sign",
+      "name": "helicopter sign",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12,
+        "d": 12,
+        "h": 0.3343
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/helmet-damaged": {
       "id": "AF-1792512851963411300",
       "name": "科幻头盔",
@@ -20641,6 +24061,526 @@
       },
       "thumbnail": "/assets/models/helmet-damaged/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/helmet-damaged/layout_manifest.json"
+    },
+    "models/hospital-w-sign-1212-tris": {
+      "id": "hospital-w-sign-1212-tris",
+      "name": "hospital w sign 1212 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 80.3958,
+        "d": 72.4396,
+        "h": 21.7546
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/hospital-w-sign-866-tris": {
+      "id": "hospital-w-sign-866-tris",
+      "name": "hospital w sign 866 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 47.823,
+        "d": 72.4396,
+        "h": 21.7546
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-1": {
+      "id": "house-1",
+      "name": "house 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4345,
+        "d": 20.6813,
+        "h": 17.0707
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-10": {
+      "id": "house-10",
+      "name": "house 10",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8702,
+        "d": 15.3878,
+        "h": 10.7161
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-11": {
+      "id": "house-11",
+      "name": "house 11",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 15.2708,
+        "h": 9.5124
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-12": {
+      "id": "house-12",
+      "name": "house 12",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 15.2708,
+        "h": 9.5124
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-13": {
+      "id": "house-13",
+      "name": "house 13",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 15.2708,
+        "h": 9.5124
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-14": {
+      "id": "house-14",
+      "name": "house 14",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 15.2708,
+        "h": 9.5124
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-15": {
+      "id": "house-15",
+      "name": "house 15",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 21.2401,
+        "h": 8.349
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-16": {
+      "id": "house-16",
+      "name": "house 16",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 21.2401,
+        "h": 8.349
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-17": {
+      "id": "house-17",
+      "name": "house 17",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 21.2401,
+        "h": 8.349
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-18": {
+      "id": "house-18",
+      "name": "house 18",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 9.7101,
+        "d": 21.2401,
+        "h": 8.349
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-19": {
+      "id": "house-19",
+      "name": "house 19",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.5233,
+        "d": 15.3049,
+        "h": 9.6511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-2": {
+      "id": "house-2",
+      "name": "house 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4345,
+        "d": 20.6813,
+        "h": 17.0707
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-20": {
+      "id": "house-20",
+      "name": "house 20",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.5233,
+        "d": 15.3049,
+        "h": 9.6511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-21": {
+      "id": "house-21",
+      "name": "house 21",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.5233,
+        "d": 15.3049,
+        "h": 9.6511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-22": {
+      "id": "house-22",
+      "name": "house 22",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.5233,
+        "d": 15.3049,
+        "h": 9.6511
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-3": {
+      "id": "house-3",
+      "name": "house 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 18.4345,
+        "d": 20.6813,
+        "h": 17.0707
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-4": {
+      "id": "house-4",
+      "name": "house 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.8676,
+        "d": 20.6813,
+        "h": 12.49
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-5": {
+      "id": "house-5",
+      "name": "house 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.8676,
+        "d": 20.6813,
+        "h": 12.49
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-6": {
+      "id": "house-6",
+      "name": "house 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15.8676,
+        "d": 20.6813,
+        "h": 12.49
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-7": {
+      "id": "house-7",
+      "name": "house 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8702,
+        "d": 15.3878,
+        "h": 10.7161
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-8": {
+      "id": "house-8",
+      "name": "house 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8702,
+        "d": 15.3878,
+        "h": 10.7161
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-9": {
+      "id": "house-9",
+      "name": "house 9",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8702,
+        "d": 15.3878,
+        "h": 10.7161
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-hangar-1": {
+      "id": "house-hangar-1",
+      "name": "house hangar 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.63,
+        "d": 7.597,
+        "h": 5.5247
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/house-hangar-2": {
+      "id": "house-hangar-2",
+      "name": "house hangar 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.63,
+        "d": 7.597,
+        "h": 5.5247
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/house1": {
       "id": "AF-1792512846584821200",
@@ -20919,6 +24859,26 @@
       },
       "thumbnail": "/assets/models/house2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/house2/layout_manifest.json"
+    },
+    "models/hydrant": {
+      "id": "hydrant",
+      "name": "hydrant",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.7496,
+        "d": 0.6492,
+        "h": 1.1862
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/iceberg": {
       "id": "AF-1792513003051034000",
@@ -21754,6 +25714,46 @@
       "thumbnail": "/assets/models/main-3/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/main-3/layout_manifest.json"
     },
+    "models/mall-c": {
+      "id": "mall-c",
+      "name": "mall c",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 30,
+        "d": 55,
+        "h": 25.8547
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/mall-e": {
+      "id": "mall-e",
+      "name": "mall e",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 55.2634,
+        "d": 55,
+        "h": 25.8547
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/marketstand": {
       "id": "AF-1792513316285739000",
       "name": "矿车",
@@ -22175,6 +26175,26 @@
       },
       "thumbnail": "/assets/models/marketstandsmall-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/marketstandsmall-2/layout_manifest.json"
+    },
+    "models/memorial": {
+      "id": "memorial",
+      "name": "memorial",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5.8651,
+        "d": 5.8651,
+        "h": 8.7358
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/mountains": {
       "id": "AF-1792513487189335600",
@@ -22605,6 +26625,146 @@
       },
       "thumbnail": "/assets/models/oil-lamp/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/oil-lamp/layout_manifest.json"
+    },
+    "models/old-antenna": {
+      "id": "old-antenna",
+      "name": "old antenna",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.4391,
+        "d": 3,
+        "h": 3.8682
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/old-building-1": {
+      "id": "old-building-1",
+      "name": "old building 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25.8927,
+        "d": 87.3397,
+        "h": 18.6817
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/old-building-2": {
+      "id": "old-building-2",
+      "name": "old building 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25.8927,
+        "d": 35.8015,
+        "h": 18.6817
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/old-building-3": {
+      "id": "old-building-3",
+      "name": "old building 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 40.4371,
+        "d": 60.6492,
+        "h": 29.3878
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/old-building-4": {
+      "id": "old-building-4",
+      "name": "old building 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 40.4371,
+        "d": 60.6492,
+        "h": 29.3878
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/old-building-5": {
+      "id": "old-building-5",
+      "name": "old building 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25.8927,
+        "d": 35.8015,
+        "h": 18.6817
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/old-building-6": {
+      "id": "old-building-6",
+      "name": "old building 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25.8927,
+        "d": 87.3397,
+        "h": 18.6817
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/oldwall1": {
       "id": "AF-1792513616289847300",
@@ -24505,6 +28665,206 @@
       "thumbnail": "/assets/models/palmtree1-low-3/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/palmtree1-low-3/layout_manifest.json"
     },
+    "models/park-corner-in": {
+      "id": "park-corner-in",
+      "name": "park corner in",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.3
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-in-smot": {
+      "id": "park-corner-in-smot",
+      "name": "park corner in smot",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.3
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-in-water": {
+      "id": "park-corner-in-water",
+      "name": "park corner in water",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.5
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-in-water-smot": {
+      "id": "park-corner-in-water-smot",
+      "name": "park corner in water smot",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.5
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-out": {
+      "id": "park-corner-out",
+      "name": "park corner out",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.3
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-out-smot": {
+      "id": "park-corner-out-smot",
+      "name": "park corner out smot",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.3
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-out-water": {
+      "id": "park-corner-out-water",
+      "name": "park corner out water",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.5
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-corner-out-water-smot": {
+      "id": "park-corner-out-water-smot",
+      "name": "park corner out water smot",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.5
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-direct": {
+      "id": "park-direct",
+      "name": "park direct",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.3
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/park-direct-water": {
+      "id": "park-direct-water",
+      "name": "park direct water",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0.5
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/pierpole": {
       "id": "AF-1792514040552893400",
       "name": "木椅",
@@ -25138,6 +29498,246 @@
       "thumbnail": "/assets/models/piertile-3/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/piertile-3/layout_manifest.json"
     },
+    "models/plane-1": {
+      "id": "plane-1",
+      "name": "plane 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.1624,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-2": {
+      "id": "plane-2",
+      "name": "plane 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.1624,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-3": {
+      "id": "plane-3",
+      "name": "plane 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.1624,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-4": {
+      "id": "plane-4",
+      "name": "plane 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.1624,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-5": {
+      "id": "plane-5",
+      "name": "plane 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.1624,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-6": {
+      "id": "plane-6",
+      "name": "plane 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.0948,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-7": {
+      "id": "plane-7",
+      "name": "plane 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.0948,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/plane-8": {
+      "id": "plane-8",
+      "name": "plane 8",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 54.5692,
+        "d": 47.0948,
+        "h": 15.8181
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/police-2-single": {
+      "id": "police-2-single",
+      "name": "police 2 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 5.3758,
+        "h": 2.4361
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/police-dept-w-sign-407-tris": {
+      "id": "police-dept-w-sign-407-tris",
+      "name": "police dept w sign 407 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.3355,
+        "d": 20.168,
+        "h": 20.7377
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/police-dept-w-sign-695-tris": {
+      "id": "police-dept-w-sign-695-tris",
+      "name": "police dept w sign 695 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 32,
+        "d": 41.9279,
+        "h": 25.5119
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/police-single": {
+      "id": "police-single",
+      "name": "police single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 2.0526
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/potted-plant": {
       "id": "AF-1792514491616040700",
       "name": "灌木",
@@ -25566,6 +30166,766 @@
       },
       "thumbnail": "/assets/models/reedbig-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/reedbig-2/layout_manifest.json"
+    },
+    "models/river-corner-in": {
+      "id": "river-corner-in",
+      "name": "river corner in",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5001,
+        "d": 12.5,
+        "h": 7.1056
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/river-corner-out": {
+      "id": "river-corner-out",
+      "name": "river corner out",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5.0009,
+        "h": 7.1056
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/river-pipe": {
+      "id": "river-pipe",
+      "name": "river pipe",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2,
+        "d": 1.6,
+        "h": 1.6
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/river-side-1": {
+      "id": "river-side-1",
+      "name": "river side 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5.0001,
+        "h": 7.1056
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/river-side-25": {
+      "id": "river-side-25",
+      "name": "river side 2.5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 12.5,
+        "h": 7.1056
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/river-side-6": {
+      "id": "river-side-6",
+      "name": "river side 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5.0003,
+        "d": 30,
+        "h": 7.1056
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1": {
+      "id": "road-1",
+      "name": "road 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25,
+        "d": 5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-branch-bk": {
+      "id": "road-1-lane-branch-bk",
+      "name": "road 1 lane branch bk",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.2,
+        "d": 20,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-branch-mark": {
+      "id": "road-1-lane-branch-mark",
+      "name": "road 1 lane branch mark",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.8,
+        "d": 20,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-corner-in": {
+      "id": "road-1-lane-corner-in",
+      "name": "road 1 lane corner in",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10,
+        "d": 10,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-corner-out": {
+      "id": "road-1-lane-corner-out",
+      "name": "road 1 lane corner out",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10,
+        "d": 10,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-direct-1": {
+      "id": "road-1-lane-direct-1",
+      "name": "road 1 lane direct 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 20,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-direct-3": {
+      "id": "road-1-lane-direct-3",
+      "name": "road 1 lane direct 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 15,
+        "d": 20,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-direct-side-1": {
+      "id": "road-1-lane-direct-side-1",
+      "name": "road 1 lane direct side 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10,
+        "d": 5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-lane-direct-side-2": {
+      "id": "road-1-lane-direct-side-2",
+      "name": "road 1 lane direct side 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10,
+        "d": 10,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-parking": {
+      "id": "road-1-parking",
+      "name": "road 1 parking",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 40,
+        "d": 70,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-1-side-l": {
+      "id": "road-1-side-l",
+      "name": "road 1 side L",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.8,
+        "d": 5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-2": {
+      "id": "road-2",
+      "name": "road 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25,
+        "d": 10,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-3": {
+      "id": "road-3",
+      "name": "road 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25,
+        "d": 15,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-6": {
+      "id": "road-6",
+      "name": "road 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25,
+        "d": 30,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-branch-corner-in-22-tris": {
+      "id": "road-branch-corner-in-22-tris",
+      "name": "road branch corner in 22 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5,
+        "d": 12.5001,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-branch-corner-in-26-tris": {
+      "id": "road-branch-corner-in-26-tris",
+      "name": "road branch corner in 26 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5,
+        "d": 12.5001,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-branch-corner-out-18-tris": {
+      "id": "road-branch-corner-out-18-tris",
+      "name": "road branch corner out 18 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5,
+        "d": 12.5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-branch-corner-out-26-tris": {
+      "id": "road-branch-corner-out-26-tris",
+      "name": "road branch corner out 26 tris",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5,
+        "d": 12.5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-branch-long": {
+      "id": "road-branch-long",
+      "name": "road branch long",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5,
+        "d": 25,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-branch-short": {
+      "id": "road-branch-short",
+      "name": "road branch short",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.5,
+        "d": 12.5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-bridge-end": {
+      "id": "road-bridge-end",
+      "name": "road bridge end",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5.7504,
+        "d": 25,
+        "h": 8.8297
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-bridge-tile": {
+      "id": "road-bridge-tile",
+      "name": "road bridge tile",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5.0001,
+        "d": 25,
+        "h": 2.8886
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-cross": {
+      "id": "road-cross",
+      "name": "road cross",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25,
+        "d": 5,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-cross3": {
+      "id": "road-cross3",
+      "name": "road cross3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 35,
+        "d": 30.0001,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-cross4": {
+      "id": "road-cross4",
+      "name": "road cross4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 35,
+        "d": 35,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-s": {
+      "id": "road-s",
+      "name": "road s",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 0.9666,
+        "d": 0.9666,
+        "h": 0.7131
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-turn": {
+      "id": "road-turn",
+      "name": "road turn",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 25,
+        "d": 25,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-up": {
+      "id": "road-up",
+      "name": "road up",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 251.0085,
+        "d": 98.5087,
+        "h": 20.7152
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-up-corner-in": {
+      "id": "road-up-corner-in",
+      "name": "road up corner in",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 13.5077,
+        "d": 13.5086,
+        "h": 3.9395
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-up-direct-6": {
+      "id": "road-up-direct-6",
+      "name": "road up direct 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 27.017,
+        "d": 30,
+        "h": 3.9395
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-up-holder": {
+      "id": "road-up-holder",
+      "name": "road up holder",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 23.199,
+        "d": 8.4879,
+        "h": 17.9248
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/road-up-upper": {
+      "id": "road-up-upper",
+      "name": "road up upper",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 27.017,
+        "d": 80,
+        "h": 13.9398
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/rock": {
       "id": "AF-1792514528624740200",
@@ -26272,6 +31632,106 @@
       "thumbnail": "/assets/models/round-table/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/round-table/layout_manifest.json"
     },
+    "models/runway-1": {
+      "id": "runway-1",
+      "name": "runway 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 50,
+        "d": 15,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/runway-1b": {
+      "id": "runway-1b",
+      "name": "runway 1b",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 50,
+        "d": 15,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/runway-1c": {
+      "id": "runway-1c",
+      "name": "runway 1c",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 50,
+        "d": 15,
+        "h": 0.1842
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/runway-2": {
+      "id": "runway-2",
+      "name": "runway 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 50,
+        "d": 30,
+        "h": 0.8371
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/runway-6": {
+      "id": "runway-6",
+      "name": "runway 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 50,
+        "d": 90,
+        "h": 0.8371
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/scene": {
       "id": "AF-1792514704573193800",
       "name": "地垫",
@@ -26334,6 +31794,26 @@
       },
       "thumbnail": "/assets/models/scene/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/scene/layout_manifest.json"
+    },
+    "models/service-single": {
+      "id": "service-single",
+      "name": "service single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.2208,
+        "d": 6.4415,
+        "h": 2.9359
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/sharprock1": {
       "id": "AF-1792514738412774700",
@@ -26604,6 +32084,286 @@
       },
       "thumbnail": "/assets/models/shield-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/shield-2/layout_manifest.json"
+    },
+    "models/shop-1": {
+      "id": "shop-1",
+      "name": "shop 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.0185,
+        "d": 15.8,
+        "h": 14.2564
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-1-b": {
+      "id": "shop-1-b",
+      "name": "shop 1 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8,
+        "d": 15.8,
+        "h": 14.2564
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-2": {
+      "id": "shop-2",
+      "name": "shop 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.0185,
+        "d": 15.8,
+        "h": 14.2568
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-2-b": {
+      "id": "shop-2-b",
+      "name": "shop 2 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8,
+        "d": 15.8,
+        "h": 14.2568
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-3": {
+      "id": "shop-3",
+      "name": "shop 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.0607,
+        "d": 15.8,
+        "h": 11.3367
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-3-b": {
+      "id": "shop-3-b",
+      "name": "shop 3 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8,
+        "d": 15.8,
+        "h": 11.3367
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-4": {
+      "id": "shop-4",
+      "name": "shop 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.0607,
+        "d": 11.0914,
+        "h": 11.3367
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-4-b": {
+      "id": "shop-4-b",
+      "name": "shop 4 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8,
+        "d": 11.118,
+        "h": 11.3367
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-5": {
+      "id": "shop-5",
+      "name": "shop 5",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 12.0607,
+        "d": 11.118,
+        "h": 18.2945
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-5-b": {
+      "id": "shop-5-b",
+      "name": "shop 5 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.8,
+        "d": 11.0718,
+        "h": 18.2945
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-6": {
+      "id": "shop-6",
+      "name": "shop 6",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.9674,
+        "d": 15.8,
+        "h": 14.2568
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-6-b": {
+      "id": "shop-6-b",
+      "name": "shop 6 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.9674,
+        "d": 15.8,
+        "h": 14.2568
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-7": {
+      "id": "shop-7",
+      "name": "shop 7",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 11.5427,
+        "d": 11.0399,
+        "h": 10.182
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/shop-7-b": {
+      "id": "shop-7-b",
+      "name": "shop 7 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 10.974,
+        "d": 10.4342,
+        "h": 10.182
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/signpost1": {
       "id": "AF-1792514818468780700",
@@ -29721,6 +35481,126 @@
       "thumbnail": "/assets/models/sphere/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/sphere/layout_manifest.json"
     },
+    "models/square-asphalt-1x1": {
+      "id": "square-asphalt-1x1",
+      "name": "square asphalt 1x1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/square-park-grass-1x1": {
+      "id": "square-park-grass-1x1",
+      "name": "square park grass 1x1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/square-park-grass-1x1-b": {
+      "id": "square-park-grass-1x1-b",
+      "name": "square park grass 1x1 B",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/square-park-water-1x1": {
+      "id": "square-park-water-1x1",
+      "name": "square park water 1x1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/square-sidewalk-1x1": {
+      "id": "square-sidewalk-1x1",
+      "name": "square sidewalk 1x1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/square-water-river-1x1": {
+      "id": "square-water-river-1x1",
+      "name": "square water river 1x1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 5,
+        "d": 5,
+        "h": 0
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/street": {
       "id": "AF-1792515816027853600",
       "name": "砖墙",
@@ -29791,6 +35671,86 @@
       },
       "thumbnail": "/assets/models/street/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/street/layout_manifest.json"
+    },
+    "models/street-lamp-1": {
+      "id": "street-lamp-1",
+      "name": "street lamp 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.4509,
+        "d": 0.6349,
+        "h": 8.5102
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/street-lamp-2": {
+      "id": "street-lamp-2",
+      "name": "street lamp 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 6.2645,
+        "d": 0.6349,
+        "h": 8.5102
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/street-misc": {
+      "id": "street-misc",
+      "name": "street misc",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 83.0429,
+        "d": 430.8326,
+        "h": 38.0718
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/taxi-single": {
+      "id": "taxi-single",
+      "name": "taxi single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.0833,
+        "d": 6.2299,
+        "h": 2.0522
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/tent1": {
       "id": "AF-1792515840864192900",
@@ -30455,6 +36415,226 @@
       },
       "thumbnail": "/assets/models/toy-car/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/toy-car/layout_manifest.json"
+    },
+    "models/traffic-light": {
+      "id": "traffic-light",
+      "name": "traffic light",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 417.6103,
+        "d": 513.1199,
+        "h": 8.7987
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/traffic-light-102": {
+      "id": "traffic-light-102",
+      "name": "traffic light 102",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 1.0562,
+        "d": 0.6354,
+        "h": 5.6941
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/traffic-light-306": {
+      "id": "traffic-light-306",
+      "name": "traffic light 306",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 7.8598,
+        "d": 7.8702,
+        "h": 8.7485
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-1": {
+      "id": "tree-1",
+      "name": "tree 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.1654,
+        "d": 2.8983,
+        "h": 4.0174
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-1-street": {
+      "id": "tree-1-street",
+      "name": "tree 1 street",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 3.1654,
+        "d": 2.8983,
+        "h": 4.0174
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-2": {
+      "id": "tree-2",
+      "name": "tree 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.3899,
+        "d": 2.6329,
+        "h": 3.3542
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-2-street": {
+      "id": "tree-2-street",
+      "name": "tree 2 street",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.3899,
+        "d": 2.6329,
+        "h": 3.3542
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-3": {
+      "id": "tree-3",
+      "name": "tree 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 1.4843,
+        "d": 1.4117,
+        "h": 3.7249
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-3-street": {
+      "id": "tree-3-street",
+      "name": "tree 3 street",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 1.4843,
+        "d": 1.4117,
+        "h": 3.7249
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-4": {
+      "id": "tree-4",
+      "name": "tree 4",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.4481,
+        "d": 2.574,
+        "h": 5.8537
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/tree-4-street": {
+      "id": "tree-4-street",
+      "name": "tree 4 street",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 2.4481,
+        "d": 2.574,
+        "h": 5.8537
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/tree1": {
       "id": "AF-1792515991120754000",
@@ -32013,6 +38193,286 @@
       "thumbnail": "/assets/models/tropicalpalmpc-2/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/tropicalpalmpc-2/layout_manifest.json"
     },
+    "models/truck-1-single": {
+      "id": "truck-1-single",
+      "name": "truck 1 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 7.8966,
+        "h": 3.1909
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-10-single": {
+      "id": "truck-10-single",
+      "name": "truck 10 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0249,
+        "d": 8.4563,
+        "h": 4.5679
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-11-single": {
+      "id": "truck-11-single",
+      "name": "truck 11 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 8.8087,
+        "h": 3.8326
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-2-single": {
+      "id": "truck-2-single",
+      "name": "truck 2 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 8.8087,
+        "h": 3.8326
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-3-single": {
+      "id": "truck-3-single",
+      "name": "truck 3 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0249,
+        "d": 8.4563,
+        "h": 4.5679
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-4-single": {
+      "id": "truck-4-single",
+      "name": "truck 4 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 8.6067,
+        "h": 3.1909
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-5-single": {
+      "id": "truck-5-single",
+      "name": "truck 5 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 8.8087,
+        "h": 3.8326
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-6-single": {
+      "id": "truck-6-single",
+      "name": "truck 6 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 8.8087,
+        "h": 3.8326
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-7-single": {
+      "id": "truck-7-single",
+      "name": "truck 7 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0249,
+        "d": 8.4563,
+        "h": 4.5679
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-8-single": {
+      "id": "truck-8-single",
+      "name": "truck 8 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0249,
+        "d": 8.4563,
+        "h": 4.5679
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/truck-9-single": {
+      "id": "truck-9-single",
+      "name": "truck 9 single",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.0084,
+        "d": 8.6067,
+        "h": 3.1909
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/umbrella-1": {
+      "id": "umbrella-1",
+      "name": "umbrella 1",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.6,
+        "d": 4.3749,
+        "h": 3.8054
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/umbrella-2": {
+      "id": "umbrella-2",
+      "name": "umbrella 2",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.6,
+        "d": 4.3749,
+        "h": 3.8054
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
+    "models/umbrella-3": {
+      "id": "umbrella-3",
+      "name": "umbrella 3",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.6,
+        "d": 4.3749,
+        "h": 3.8054
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
+    },
     "models/water-bottle": {
       "id": "AF-1792516476484509200",
       "name": "水壶",
@@ -32153,6 +38613,26 @@
       },
       "thumbnail": "/assets/models/water-forest/thumbnail/rgb.png",
       "manifestUrl": "/assets/models/water-forest/layout_manifest.json"
+    },
+    "models/water-tank": {
+      "id": "water-tank",
+      "name": "water tank",
+      "category": "imported",
+      "tags": [],
+      "dimensions": {
+        "w": 4.8514,
+        "d": 4.614,
+        "h": 7.052
+      },
+      "source": {
+        "type": "glb",
+        "file": "model.glb"
+      },
+      "normalized": {
+        "unitScale": 1,
+        "origin": "base-center",
+        "up": "+Y"
+      }
     },
     "models/water-top-forest": {
       "id": "AF-1792516499512517700",

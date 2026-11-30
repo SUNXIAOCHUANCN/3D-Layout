@@ -123,6 +123,7 @@ export class TaskService {
       : initialTurns(previous?.chat ?? [], input.text, base.revision, base.workspace.document.assets.length)
     const task = {
       id: randomUUID(), sceneId: input.sceneId, channel: input.channel, status: 'running',
+      roundLimit: input.channel === 'llm-agent' ? (Number.isInteger(input.roundLimit) && input.roundLimit >= 0 && input.roundLimit <= 300 ? input.roundLimit : 0) : 24,
       text: input.text, settings, workflow, features: input.features ?? {}, system: input.system + (workflow === 'original' ? originalRules : workflowRules), tools: input.tools,
       baseRevision: base.revision, base: base.workspace, draft: base.workspace.document,
       turns,
@@ -383,8 +384,9 @@ export class TaskService {
       if (terminal.has(t.status) || signal.aborted) return
       if (t.status === 'awaiting_user' || t.status === 'paused') { await this.wait(id, signal);continue }
       if (!t.batch) {
-        if (t.workflow === 'original' && (t.completedRounds ?? 0) >= 24) {
-          t.chat.push({ role: 'note', text: '已达单条指令 24 轮上限，可继续输入以延续对话。' })
+        const roundLimit = t.roundLimit ?? (t.channel === 'llm-agent' ? 0 : 24)
+        if (t.workflow === 'original' && roundLimit > 0 && (t.completedRounds ?? 0) >= roundLimit) {
+          t.chat.push({ role: 'note', text: `已达单条指令 ${roundLimit} 轮上限，可继续输入以延续对话。` })
           t.status = 'completed';this.save(t);return
         }
         t.status = 'running';t.streamingText = '';this.save(t)

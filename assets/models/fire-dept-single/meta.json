@@ -1,0 +1,20 @@
+{
+  "id": "fire-dept-single",
+  "name": "fire dept single",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 4.0084,
+    "d": 9.5523,
+    "h": 3.7007
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

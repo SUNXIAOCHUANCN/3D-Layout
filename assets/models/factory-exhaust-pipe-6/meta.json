@@ -1,0 +1,20 @@
+{
+  "id": "factory-exhaust-pipe-6",
+  "name": "factory exhaust pipe 6",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 3.9695,
+    "d": 3.6245,
+    "h": 30
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

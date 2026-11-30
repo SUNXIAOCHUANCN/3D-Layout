@@ -1,0 +1,20 @@
+{
+  "id": "road-bridge-end",
+  "name": "road bridge end",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 5.7504,
+    "d": 25,
+    "h": 8.8297
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

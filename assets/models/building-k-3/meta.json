@@ -1,0 +1,20 @@
+{
+  "id": "building-k-3",
+  "name": "building k 3",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15,
+    "d": 55.0547,
+    "h": 22.6709
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

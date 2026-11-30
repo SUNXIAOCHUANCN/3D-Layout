@@ -1,0 +1,1 @@
+{"name":"dsh-plugin-layout-observer","version":"0.1.0","type":"module","main":"./index.mjs","exports":"./index.mjs","description":"DSH native visual observers with exclusive 3D-Layout cameras","scripts":{"test":"node --test ./budget.test.mjs"}}

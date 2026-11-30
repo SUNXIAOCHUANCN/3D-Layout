@@ -1,0 +1,20 @@
+{
+  "id": "mall-c",
+  "name": "mall c",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 30,
+    "d": 55,
+    "h": 25.8547
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "gas-station-multi",
+  "name": "gas station multi",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 65.7585,
+    "d": 50,
+    "h": 9.8758
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

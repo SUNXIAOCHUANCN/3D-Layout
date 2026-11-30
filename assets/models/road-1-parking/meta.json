@@ -1,0 +1,20 @@
+{
+  "id": "road-1-parking",
+  "name": "road 1 parking",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 40,
+    "d": 70,
+    "h": 0.1842
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

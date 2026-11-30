@@ -1,0 +1,20 @@
+{
+  "id": "water-tank",
+  "name": "water tank",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 4.8514,
+    "d": 4.614,
+    "h": 7.052
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "building-c-1",
+  "name": "building c 1",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 20.2319,
+    "d": 20.2245,
+    "h": 32.4
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

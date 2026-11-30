@@ -1,0 +1,20 @@
+{
+  "id": "factory-pipe-corner",
+  "name": "factory pipe corner",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 24.0566,
+    "d": 6.2486,
+    "h": 15.7841
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

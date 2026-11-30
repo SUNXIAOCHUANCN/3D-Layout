@@ -1,0 +1,20 @@
+{
+  "id": "road-up",
+  "name": "road up",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 251.0085,
+    "d": 98.5087,
+    "h": 20.7152
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

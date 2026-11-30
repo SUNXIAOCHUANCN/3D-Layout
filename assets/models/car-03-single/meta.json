@@ -1,0 +1,20 @@
+{
+  "id": "car-03-single",
+  "name": "car 03 single",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 3.0833,
+    "d": 5.0829,
+    "h": 2.044
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

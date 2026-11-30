@@ -1,0 +1,20 @@
+{
+  "id": "old-antenna",
+  "name": "old antenna",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 3.4391,
+    "d": 3,
+    "h": 3.8682
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

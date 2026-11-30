@@ -1,0 +1,20 @@
+{
+  "id": "airp-hangar",
+  "name": "airp hangar",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 62.6237,
+    "d": 67.0616,
+    "h": 15.5387
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

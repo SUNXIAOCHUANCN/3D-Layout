@@ -1,0 +1,20 @@
+{
+  "id": "tree-4",
+  "name": "tree 4",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 2.4481,
+    "d": 2.574,
+    "h": 5.8537
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

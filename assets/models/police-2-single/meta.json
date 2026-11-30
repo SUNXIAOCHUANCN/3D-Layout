@@ -1,0 +1,20 @@
+{
+  "id": "police-2-single",
+  "name": "police 2 single",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 3.0833,
+    "d": 5.3758,
+    "h": 2.4361
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

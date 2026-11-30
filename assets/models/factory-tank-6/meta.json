@@ -1,0 +1,20 @@
+{
+  "id": "factory-tank-6",
+  "name": "factory tank 6",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 18.6684,
+    "d": 20.0628,
+    "h": 15.4744
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

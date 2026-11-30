@@ -8,6 +8,8 @@ import { CameraRig } from './CameraRig'
 import { EngineBridgeReg } from './EngineBridgeReg'
 import { LIGHT_HELPER_LAYER } from './LightInstance'
 import { SceneContent } from './SceneContent'
+import { ObserverCameraRig, ObserverCameraMarkers } from './ObserverCameraRig'
+import { useVisualObserver } from '../modules/visual-observer/store'
 import { ViewRig } from './ViewRig'
 
 /** OrbitControls 没有"无操作"常量；-1 会落到其内部 switch 的 NONE 分支 */
@@ -23,10 +25,12 @@ export function SceneCanvas(props: { children?: ReactNode; showLightHelpers?: bo
   const cameras = useSceneStore(s => s.document?.cameras)
   const environment = useSceneStore(s => s.document?.environment)
   const view = useSceneStore(s => s.view)
+  const following = useVisualObserver(s => s.snapshot.observers.some(o => o.state !== 'removed' && (s.follow === 'lead' ? o.role === 'lead' : o.observerId === s.follow)))
   if (!cameras || !environment) return null
 
   return (
     <Canvas
+      className={following ? 'observer-follow-canvas' : undefined}
       key={sceneId}
       shadows
       dpr={[1, 2]}
@@ -61,6 +65,8 @@ export function SceneCanvas(props: { children?: ReactNode; showLightHelpers?: bo
         />
       </GizmoHelper>
       {props.children}
+      <ObserverCameraRig />
+      <ObserverCameraMarkers />
     </Canvas>
   )
 }

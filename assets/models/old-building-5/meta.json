@@ -1,0 +1,20 @@
+{
+  "id": "old-building-5",
+  "name": "old building 5",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 25.8927,
+    "d": 35.8015,
+    "h": 18.6817
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

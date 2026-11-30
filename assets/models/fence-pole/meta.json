@@ -1,0 +1,20 @@
+{
+  "id": "fence-pole",
+  "name": "fence pole",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 0.7,
+    "d": 0.7,
+    "h": 3.0002
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

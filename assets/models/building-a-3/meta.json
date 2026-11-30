@@ -1,0 +1,20 @@
+{
+  "id": "building-a-3",
+  "name": "building a 3",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 11,
+    "d": 12,
+    "h": 13.3579
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

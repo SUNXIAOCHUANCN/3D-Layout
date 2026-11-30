@@ -1,0 +1,20 @@
+{
+  "id": "road-up-holder",
+  "name": "road up holder",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 23.199,
+    "d": 8.4879,
+    "h": 17.9248
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

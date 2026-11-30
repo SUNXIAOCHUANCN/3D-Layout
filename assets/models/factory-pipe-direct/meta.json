@@ -1,0 +1,20 @@
+{
+  "id": "factory-pipe-direct",
+  "name": "factory pipe direct",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 24,
+    "d": 6.2486,
+    "h": 3.4884
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

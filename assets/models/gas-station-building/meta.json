@@ -1,0 +1,20 @@
+{
+  "id": "gas-station-building",
+  "name": "gas station building",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15.0873,
+    "d": 25.0794,
+    "h": 8.3224
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "airp-radar",
+  "name": "airp radar",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15.136,
+    "d": 14.9386,
+    "h": 19.8526
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

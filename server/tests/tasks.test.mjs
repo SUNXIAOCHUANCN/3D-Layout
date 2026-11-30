@@ -484,3 +484,25 @@ test('任务在无浏览器时完成模型请求并等待工具；取消与版�
   const another = start(service);service.cancel(another.id)
   assert.equal(service.get(another.id).status, 'cancelled')
 })
+
+for (const limit of [0, 2]) {
+  test(`llm-agent round limit ${limit}: unlimited passes round 24; configured limit stops`, async t => {
+    let requests = 0
+    const { create } = setup(t, async () => {
+      requests++
+      return requests >= 26 ? { text: 'done', toolCalls: [] }
+        : { text: 'observe', toolCalls: [{ id: `read-${requests}`, name: 'scene_get_state', args: {} }] }
+    })
+    const service = create()
+    const task = service.create({ sceneId: 'room', channel: 'llm-agent', workflow: 'original', roundLimit: limit,
+      text: 'inspect', system: 'inspect', tools: [{ name: 'scene.get_state', access: 'read', schema: {} }], settings, permissionMode: 'auto' })
+    while (service.get(task.id).status !== 'completed') {
+      await until(() => ['awaiting_browser', 'completed'].includes(service.get(task.id).status))
+      if (service.get(task.id).status === 'completed') break
+      const view = service.attach(task.id, 'page', settings.apiKey)
+      const call = view.calls.find(call => !call.result)
+      service.result(task.id, { owner: 'page', epoch: view.epoch, callId: call.id, result: { ok: true, data: {} }, document: view.draft })
+    }
+    assert.equal(requests, limit || 26)
+  })
+}

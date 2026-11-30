@@ -1,0 +1,20 @@
+{
+  "id": "street-misc",
+  "name": "street misc",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 83.0429,
+    "d": 430.8326,
+    "h": 38.0718
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

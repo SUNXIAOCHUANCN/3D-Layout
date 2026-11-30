@@ -1,0 +1,20 @@
+{
+  "id": "building-e-5",
+  "name": "building e 5",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15,
+    "d": 15,
+    "h": 42.5859
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "traffic-light-306",
+  "name": "traffic light 306",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 7.8598,
+    "d": 7.8702,
+    "h": 8.7485
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

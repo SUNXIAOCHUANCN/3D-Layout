@@ -1,0 +1,20 @@
+{
+  "id": "road-s",
+  "name": "road s",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 0.9666,
+    "d": 0.9666,
+    "h": 0.7131
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

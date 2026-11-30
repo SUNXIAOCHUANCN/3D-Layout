@@ -1,0 +1,20 @@
+{
+  "id": "building-d-3",
+  "name": "building d 3",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 10.7071,
+    "d": 15.7071,
+    "h": 14.611
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

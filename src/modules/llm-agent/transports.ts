@@ -1,4 +1,5 @@
 import { ServerAgentTransport } from '../../core/serverAgentTransport'
+import { useTaskState } from './taskState'
 import { AGENT_TOOLS, runAgentTool } from './tools'
 import { useAgentStore } from './agentStore'
 import { getActiveSettings } from '../agent/llmSettings'
@@ -218,6 +219,7 @@ export function createTransport(): AgentTransport {
   if (param === 'browser') return new LlmChatTransport()
   if (param === null) return new ServerAgentTransport({
     channel: 'llm-agent', view: () => useAgentStore.getState(), settings: getActiveSettings,
+    roundLimit: () => useTaskState.getState().task.limits.requests,
     system: SYSTEM_PROMPT, tools: AGENT_TOOLS,
     runTool: (name, args, tx) => runAgentTool(name as Parameters<typeof runAgentTool>[0], args, { tx }),
   })

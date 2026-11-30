@@ -1,0 +1,20 @@
+{
+  "id": "electric-pole",
+  "name": "electric pole",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 6.268,
+    "d": 17.2754,
+    "h": 37.9659
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

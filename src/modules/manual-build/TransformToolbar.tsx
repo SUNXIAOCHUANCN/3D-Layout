@@ -10,13 +10,13 @@ const MODES: { mode: GizmoMode; label: string; key: string }[] = [
   { mode: 'unified', label: '复合', key: 'T' },
 ]
 
-export function TransformToolbar() {
+export function TransformToolbar({ inline = false }: { inline?: boolean }) {
   const requested = useEditorStore(state => state.mode)
   const placing = usePlacement(state => Boolean(state.ref))
   const selecting = useBuildTools(state => state.interaction === 'select')
   const lightType = useSceneStore(state => state.document?.lights?.find(light => light.id === state.selectedLightId)?.type)
   const mode = supportsGizmoMode(requested, lightType) ? requested : 'translate'
-  return <div className="build-transform-toolbar" role="group" aria-label="对象变换">
+  return <div className="build-transform-toolbar" style={inline ? { position: 'static', maxWidth: 'none' } : undefined} role="group" aria-label="对象变换">
     {MODES.map(item => <button key={item.mode} type="button" className="btn"
       aria-pressed={!placing && selecting && mode === item.mode}
       title={`${item.label} (${item.key})`} aria-keyshortcuts={item.key}

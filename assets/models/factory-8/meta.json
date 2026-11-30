@@ -1,0 +1,20 @@
+{
+  "id": "factory-8",
+  "name": "factory 8",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 35.4916,
+    "d": 23.3506,
+    "h": 21.4076
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

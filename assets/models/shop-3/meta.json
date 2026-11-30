@@ -1,0 +1,20 @@
+{
+  "id": "shop-3",
+  "name": "shop 3",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 12.0607,
+    "d": 15.8,
+    "h": 11.3367
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

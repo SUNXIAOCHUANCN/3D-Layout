@@ -1,0 +1,20 @@
+{
+  "id": "runway-1b",
+  "name": "runway 1b",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 50,
+    "d": 15,
+    "h": 0.1842
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

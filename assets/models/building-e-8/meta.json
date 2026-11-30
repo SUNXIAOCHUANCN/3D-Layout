@@ -1,0 +1,20 @@
+{
+  "id": "building-e-8",
+  "name": "building e 8",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 15,
+    "d": 15,
+    "h": 29.7076
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "police-dept-w-sign-695-tris",
+  "name": "police dept w sign 695 tris",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 32,
+    "d": 41.9279,
+    "h": 25.5119
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

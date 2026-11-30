@@ -1,0 +1,20 @@
+{
+  "id": "road-bridge-tile",
+  "name": "road bridge tile",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 5.0001,
+    "d": 25,
+    "h": 2.8886
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

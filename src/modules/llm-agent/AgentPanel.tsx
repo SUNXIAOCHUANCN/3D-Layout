@@ -99,8 +99,8 @@ export function AgentPanel() {
         <summary>目标与运行预算</summary>
         <p>{taskState.goal || '发送第一条指令后保存原始目标'}</p>
         {taskState.criteria.length > 0 && <ul>{taskState.criteria.map((criterion, i) => <li key={i}>{criterion}</li>)}</ul>}
-        <label>最多 API 请求
-          <input type="number" min={1} max={300} value={taskState.limits.requests} disabled={llmBusy}
+        <label>模型轮次上限（0 表示不限）
+          <input type="number" min={0} max={300} value={taskState.limits.requests} disabled={llmBusy}
             onChange={e => setLimits({ ...taskState.limits, requests: Number(e.target.value) })} />
         </label>
         <label>运行分钟数

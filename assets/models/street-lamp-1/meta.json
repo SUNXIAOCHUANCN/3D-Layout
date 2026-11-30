@@ -1,0 +1,20 @@
+{
+  "id": "street-lamp-1",
+  "name": "street lamp 1",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 3.4509,
+    "d": 0.6349,
+    "h": 8.5102
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

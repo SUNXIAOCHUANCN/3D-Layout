@@ -1,0 +1,20 @@
+{
+  "id": "police-dept-w-sign-407-tris",
+  "name": "police dept w sign 407 tris",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 23.3355,
+    "d": 20.168,
+    "h": 20.7377
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "road-branch-short",
+  "name": "road branch short",
+  "category": "imported",
+  "tags": [],
+  "dimensions": {
+    "w": 12.5,
+    "d": 12.5,
+    "h": 0.1842
+  },
+  "source": {
+    "type": "glb",
+    "file": "model.glb"
+  },
+  "normalized": {
+    "unitScale": 1,
+    "origin": "base-center",
+    "up": "+Y"
+  }
+}
