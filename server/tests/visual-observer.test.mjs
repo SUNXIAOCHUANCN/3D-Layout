@@ -78,6 +78,45 @@ async function deploy(call,exploration) {
   return prepared
 }
 
+test('panel group removal fences in-flight and queued work while retaining evidence and other investigations',async t=>{
+  const {service,call,setRendering}=await fixture(t),prepared=await deploy(call)
+  const other=await call('other','scene.attach'),lead=service.bound('lead'),child=service.bound('child')
+  await call('child','progress.checkpoint',{summary:'通道有待核查',evidence:[prepared.frame.frameId]})
+  setRendering(false)
+  const pending=call('child','camera.control',{action:'turn_left'}),queued=call('child','camera.control',{action:'turn_right'})
+  const results=Promise.allSettled([pending,queued])
+  await new Promise(resolve=>setTimeout(resolve,10))
+  service.manage({observerId:lead.observerId,action:'remove'})
+  setRendering(true)
+  assert.ok((await results).every(r=>r.status==='rejected'))
+  assert.equal(child.state,'removed');assert.equal(lead.state,'removed')
+  assert.equal(child.cameraRevision,prepared.frame.cameraRevision)
+  assert.match(child.partialResult.summary,/通道有待核查/)
+  assert.equal(service.frame(prepared.frame.frameId).observerId,child.observerId)
+  assert.equal(service.bound('other').observerId,other.observerId)
+  assert.throws(()=>service.bound('child'),e=>e.code==='UNBOUND_OBSERVER')
+  const generation=child.generation
+  service.manage({observerId:lead.observerId,action:'remove'})
+  assert.equal(child.generation,generation,'repeated management must be harmless')
+  const next=await call('lead','scene.attach')
+  assert.notEqual(next.observerId,lead.observerId)
+})
+
+test('panel child pause does not affect parent or sibling and group pause stops all remaining cameras',async t=>{
+  const {service,call}=await fixture(t),prepared=await deploy(call),lead=service.bound('lead')
+  const frame=await call('lead','camera.observe')
+  const sibling=await call('lead','observer.prepare',{childSessionId:'sibling',frameId:frame.frameId,point:[0.5,0.5],task:'另一处'})
+  await call('lead','observer.activate',{observerId:sibling.observer.observerId})
+  service.manage({observerId:prepared.observer.observerId,action:'pause'})
+  assert.equal(service.bound('child').state,'paused')
+  assert.equal(service.bound('lead').state,'running');assert.equal(service.bound('sibling').state,'running')
+  const stopped=await call('child','camera.observe');assert.equal(stopped.stopped,true)
+  service.manage({observerId:lead.observerId,action:'pause'})
+  assert.ok([...service.observers.values()].every(o=>o.state==='paused'))
+  assert.throws(()=>service.manage({observerId:lead.observerId,action:'hide'}),e=>e.code==='INVALID_ARGUMENT')
+  assert.throws(()=>service.manage({observerId:'missing',action:'remove'}),e=>e.code==='NOT_FOUND')
+})
+
 test('default exploration remains open with periodic records and no model-facing limits',async t=>{
   const {service,call}=await fixture(t),prepared=await deploy(call)
   const originalDirection=prepared.frame.camera.target.map((v,i)=>(v-prepared.frame.camera.position[i])/prepared.frame.camera.workDistance)

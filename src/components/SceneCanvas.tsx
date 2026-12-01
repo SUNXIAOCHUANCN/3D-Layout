@@ -1,6 +1,6 @@
 import { GizmoHelper, GizmoViewport, OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { Suspense, type ReactNode } from 'react'
+import { Suspense, useEffect, type ReactNode } from 'react'
 import { MOUSE } from 'three'
 import { bus } from '../core/events'
 import { useSceneStore } from '../core/store'
@@ -9,7 +9,7 @@ import { EngineBridgeReg } from './EngineBridgeReg'
 import { LIGHT_HELPER_LAYER } from './LightInstance'
 import { SceneContent } from './SceneContent'
 import { ObserverCameraRig, ObserverCameraMarkers } from './ObserverCameraRig'
-import { useVisualObserver } from '../modules/visual-observer/store'
+import { useVisualObserver, selectFollowedObserver } from '../modules/visual-observer/store'
 import { ViewRig } from './ViewRig'
 
 /** OrbitControls 没有"无操作"常量；-1 会落到其内部 switch 的 NONE 分支 */
@@ -22,10 +22,11 @@ const NO_CAMERA_ACTION = -1 as unknown as MOUSE
  */
 export function SceneCanvas(props: { children?: ReactNode; showLightHelpers?: boolean; honorEditorHidden?: boolean; fixedView?: boolean; disableOrbitRotate?: boolean }) {
   const sceneId = useSceneStore(s => s.sceneId)
+  useEffect(() => { useVisualObserver.getState().setFollow(null) }, [sceneId])
   const cameras = useSceneStore(s => s.document?.cameras)
   const environment = useSceneStore(s => s.document?.environment)
   const view = useSceneStore(s => s.view)
-  const following = useVisualObserver(s => s.snapshot.observers.some(o => o.state !== 'removed' && (s.follow === 'lead' ? o.role === 'lead' : o.observerId === s.follow)))
+  const following = useVisualObserver(s => !!selectFollowedObserver(s))
   if (!cameras || !environment) return null
 
   return (

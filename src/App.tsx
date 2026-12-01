@@ -1,7 +1,7 @@
 import { startAgentRecordingBridge } from './modules/agent-recording/bridge'
 import { startVisualObserverBridge } from './modules/visual-observer/bridge'
 import { VisualObserverPanel, ObservationBadge } from './modules/visual-observer/Panel'
-import { useVisualObserver } from './modules/visual-observer/store'
+import { useVisualObserver, selectFollowedObserver } from './modules/visual-observer/store'
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import { SceneCanvas } from './components/SceneCanvas'
 import { bus } from './core/events'
@@ -54,7 +54,7 @@ function loadSizes(): { left: number; right: number } {
 export default function App() {
   useEffect(startAgentRecordingBridge, [])
   useEffect(startVisualObserverBridge, [])
-  const observerFollowing = useVisualObserver(s => s.snapshot.observers.some(o => o.state !== 'removed' && (s.follow === 'lead' ? o.role === 'lead' : o.observerId === s.follow)))
+  const observerFollowing = useVisualObserver(s => !!selectFollowedObserver(s))
   const [observerPanelOn, setObserverPanelOn] = useState(true)
   const boot = useSceneStore(s => s.boot)
   const hasScene = useSceneStore(s => s.document !== null)
@@ -180,7 +180,7 @@ export default function App() {
           collapsed={leftCollapsed}
           onToggle={() => setLeftCollapsed(v => !v)}
           plugins={[
-            { id: 'visual-observer', name: '视觉观察者', description: 'DSH · 独立镜头 · 多视角证据', enabled: observerPanelOn, onToggle: () => setObserverPanelOn(v => !v), panel: <VisualObserverPanel /> },
+            { id: 'visual-observer', name: '观察者管理', description: '调查分组 · 镜头显隐 · 任务管理', enabled: observerPanelOn, onToggle: () => setObserverPanelOn(v => !v), panel: <VisualObserverPanel /> },
             {
               id: 'manual-editor',
               name: '人工编辑',

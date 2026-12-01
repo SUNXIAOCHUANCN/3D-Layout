@@ -1,19 +1,22 @@
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { useVisualObserver, followedObserver } from '../modules/visual-observer/store'
+import { useVisualObserver, followedObserver, selectFollowedObserver } from '../modules/visual-observer/store'
 
 /** Render-only view projection. It never writes back to the observer's camera state. */
 export function ObserverCameraRig() {
   const camera=useThree(s=>s.camera),controls=useThree(s=>s.controls) as unknown as {enabled:boolean;target:Vector3;update:()=>void}|null
-  const follow=useVisualObserver(s=>s.follow),snapshot=useVisualObserver(s=>s.snapshot)
-  const saved=useRef<{position:Vector3;target:Vector3;fov:number;near:number;far:number}|null>(null)
-  const following=!!snapshot.observers.find(o=>o.state!=='removed' && (follow==='lead'?o.role==='lead':o.observerId===follow))
+  const following=useVisualObserver(s=>!!selectFollowedObserver(s))
   useEffect(()=>{
     if(!(camera instanceof PerspectiveCamera)||!controls)return
-    if(following){saved.current??={position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov,near:camera.near,far:camera.far};controls.enabled=false}
-    else if(saved.current){const s=saved.current;camera.position.copy(s.position);controls.target.copy(s.target);camera.fov=s.fov;camera.near=s.near;camera.far=s.far;camera.updateProjectionMatrix();controls.enabled=true;controls.update();saved.current=null}
-    return ()=>{controls.enabled=true}
+    if(!following)return
+    const original={position:camera.position.clone(),target:controls.target.clone(),up:camera.up.clone(),fov:camera.fov,near:camera.near,far:camera.far,enabled:controls.enabled}
+    controls.enabled=false
+    return ()=>{
+      camera.position.copy(original.position);camera.up.copy(original.up);controls.target.copy(original.target)
+      camera.fov=original.fov;camera.near=original.near;camera.far=original.far
+      camera.lookAt(original.target);camera.updateProjectionMatrix();controls.enabled=original.enabled;controls.update()
+    }
   },[following,camera,controls])
   useFrame(()=>{
     const observer=followedObserver()
@@ -25,9 +28,9 @@ export function ObserverCameraRig() {
   return null
 }
 export function ObserverCameraMarkers() {
-  const snapshot=useVisualObserver(s=>s.snapshot),follow=useVisualObserver(s=>s.follow)
+  const {snapshot,hiddenIds}=useVisualObserver(),follow=useVisualObserver(s=>selectFollowedObserver(s)?.observerId)
   const radius=(snapshot.renderer.scene?.home.workDistance??10)*0.006
-  return <group userData={{editorHelper:true}}>{snapshot.observers.filter(o=>o.state!=='removed' && follow!==o.observerId && !(follow==='lead' && o.role==='lead')).map(o=><group key={o.observerId} position={o.camera.position}>
+  return <group userData={{editorHelper:true}}>{snapshot.observers.filter(o=>o.state!=='removed' && o.sceneId===snapshot.renderer.scene?.sceneId && follow!==o.observerId && !hiddenIds.includes(o.observerId)).map(o=><group key={o.observerId} position={o.camera.position}>
     <mesh><octahedronGeometry args={[radius,0]}/><meshBasicMaterial color={o.role==='lead'?'#e1744e':'#8bafbc'} wireframe/></mesh>
   </group>)}</group>
 }

@@ -171,20 +171,32 @@ export function apply(ctx,config={}) {
   // Deliver a text-only notice even if interruption prevents a final model response.
   let polling=false
   const stopWatcher=setInterval(()=>{void(async()=>{
-    if(polling || disposed || ![...bindings.values()].some(b=>b.role==='observer' && b.started && !b.stopDelivered))return
+    if(polling || disposed || !bindings.size)return
     polling=true
     try {
       const snapshot=await client.status()
       for(const binding of bindings.values()) {
-        if(binding.role!=='observer' || !binding.started || binding.stopDelivered)continue
         const observer=snapshot.observers.find(o=>o.observerId===binding.observerId)
-        if(observer?.state!=='paused' || !observer.partialResult)continue
+        if(!observer || !['paused','removed'].includes(observer.state))continue
+        if(binding.role==='lead')continue
+        const removed=observer.state==='removed'
+        if(!removed && (!binding.started || binding.stopDelivered || !observer.partialResult))continue
         const parent=binding.parent??ctx.agents.get(binding.parentSessionId)
-        if(!parent)continue
-        binding.stopDelivered=true
-        ctx.subagents.interrupt(binding.sessionId,{kind:'ancestor',agent:parent})
+        if(!parent && !removed)continue
+        const deliver=!binding.stopDelivered
+        ctx.subagents.interrupt(binding.sessionId,parent?{kind:'ancestor',agent:parent}:{kind:'user'})
         await ctx.agents.get(binding.sessionId)?.whenIdle()
-        parent.followup(message([{type:'text',text:'视觉观察者已停止：'+JSON.stringify(observer.partialResult)}]))
+        binding.stopDelivered=true
+        if(deliver && parent && observer.partialResult)parent.followup(message([{type:'text',text:'视觉观察者已停止：'+JSON.stringify(observer.partialResult)}]))
+        if(removed){
+          const childCtx=ctx.agents.get(binding.sessionId)?.ctx
+          await binding.activation?.dispose()
+          setups.get(childCtx)?.();bindings.delete(binding.sessionId);pins.delete(binding.sessionId)
+        }
+      }
+      // Release a removed lead only after its children have been interrupted.
+      for(const binding of bindings.values())if(binding.role==='lead' && snapshot.observers.some(o=>o.observerId===binding.observerId && o.state==='removed')){
+        setups.get(ctx.agents.get(binding.sessionId)?.ctx)?.();bindings.delete(binding.sessionId);pins.delete(binding.sessionId)
       }
     }catch(error){ctx.logger?.('layout-observer').debug?.('停止状态同步失败：'+error.message)}finally{polling=false}
   })()},1000)

@@ -15,7 +15,7 @@ async function fixture(t,exploration={}) {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   const {token}=service.register('renderer',{sceneId:'s',sceneEpoch:'e',sceneRevision:1,home:homeCamera()})
   const rendering=setInterval(()=>{for(const command of service.poll(token))service.reply(token,{commandId:command.commandId,sceneEpoch:'e',sceneRevision:1,data:command.kind==='pick'?{point:[0,0,0]}:{image:'data:image/jpeg;base64,AA==',width:command.width,height:command.height}})},5)
-  const listeners=new Map(),tools=new Map(['read_file','write_file','exec_command'].map(name=>[name,{name}])),agents=new Map(),interrupts=[],prompts=[],delivered=[],commands=new Map([['help',{}],['model',{}]])
+  const listeners=new Map(),tools=new Map(['read_file','write_file','exec_command'].map(name=>[name,{name}])),agents=new Map(),interrupts=[],prompts=[],delivered=[],disposals=[],commands=new Map([['help',{}],['model',{}]])
   const agent=id=>{
     const restrictions=new Set()
     return {id,restrictions,visibleTools:()=>[...tools.keys()].filter(name=>[...restrictions].every(filter=>(!filter.allow || filter.allow.includes(name)) && !filter.deny?.includes(name))),ctx:{tools:{restrict:filter=>{restrictions.add(filter);return ()=>restrictions.delete(filter)}},systemPrompt:{section:value=>{prompts.push(value.text);return ()=>{}}}},session:{snapshotEvents:()=>[]},followup:message=>delivered.push({id,message}),whenIdle:async()=>{}}
@@ -29,14 +29,14 @@ async function fixture(t,exploration={}) {
     commands:{register:command=>commands.set(command.name,command)},
     agents:{get:id=>agents.get(id)},
     subagents:{
-      startActivation:async({childId})=>{const child=agent(childId);agents.set(childId,child);await listeners.get('agent/created')({agent:child});listeners.get('agent/status')({agent:child,status:'running'});return {dispose:async()=>{}}},
+      startActivation:async({childId})=>{const child=agent(childId);agents.set(childId,child);await listeners.get('agent/created')({agent:child});listeners.get('agent/status')({agent:child,status:'running'});return {dispose:async()=>{disposals.push(childId)}}},
       interrupt:(id,reason)=>interrupts.push({id,reason}),
     },
   }
   apply(ctx,{layoutRoot:root,sceneUrl:`http://127.0.0.1:${server.address().port}`,exploration})
   t.after(async()=>{await listeners.get('dispose')();clearInterval(rendering);api.close();await new Promise(resolve=>server.close(resolve));rmSync(root,{recursive:true,force:true})})
   const lead=agent('lead');agents.set(lead.id,lead)
-  return {plugin,lead,service,tools,agents,listeners,commands,interrupts,prompts,delivered}
+  return {plugin,lead,service,tools,agents,listeners,commands,interrupts,prompts,delivered,disposals}
 }
 
 test('host-configured limits interrupt native execution and deliver text checkpoints once',async t=>{
@@ -94,4 +94,28 @@ test('child isolation and restored main-camera setup do not remove the parent co
   assert.equal(lead.restrictions.size,1)
   assert.ok(lead.visibleTools().includes('write_file'))
   assert.ok(!lead.visibleTools().includes('layout_observer_report'))
+})
+
+for(const action of ['pause','remove'])test(`panel ${action} synchronizes native children without interrupting parent coding`,async t=>{
+  const {plugin,lead,service,tools,interrupts,disposals,delivered}=await fixture(t)
+  const frame=await plugin.attach(lead,'检查场景')
+  const deployed=await tools.get('layout_observer_deploy').execute({frameId:frame.frameId,point:[0.5,0.5],task:'观察局部'},{agent:lead,signal:new AbortController().signal,callId:'deploy'})
+  const child=service.observers.get(deployed.observerId)
+  await plugin.client.call(child.hostSessionId,'progress.checkpoint',{summary:'通道尚未验证',evidence:[child.frameId]})
+  service.manage({observerId:frame.observerId,action})
+  const deadline=Date.now()+4000
+  while(Date.now()<deadline && (!interrupts.length || (action==='remove' && plugin.bindings.size)))await new Promise(resolve=>setTimeout(resolve,25))
+  assert.deepEqual(interrupts.map(x=>x.id),[child.hostSessionId])
+  assert.ok(lead.visibleTools().includes('write_file'))
+  assert.equal(disposals.length,action==='remove'?1:0)
+  assert.equal(plugin.bindings.size,action==='remove'?0:2)
+  const notices=delivered.filter(x=>x.message.content.some(b=>b.text?.includes('视觉观察者已停止')))
+  assert.equal(notices.length,1)
+  assert.match(notices[0].message.content[0].text,/通道尚未验证/)
+  if(action==='remove'){
+    assert.equal(lead.restrictions.size,0)
+    const next=await plugin.attach(lead,'新调查')
+    assert.notEqual(next.observerId,frame.observerId)
+    assert.equal(plugin.bindings.size,1)
+  }
 })

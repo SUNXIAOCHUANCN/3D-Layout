@@ -50,7 +50,7 @@ export function startVisualObserverBridge() {
   }
   const events=new EventSource('/api/visual-observer/events')
   events.onmessage=event=>{const message=JSON.parse(event.data);if(message.state)useVisualObserver.getState().setSnapshot(message.state)}
-  events.onerror=()=>{if(!stopped)useVisualObserver.setState({error:'观察服务连接中断，正在重连'})}
+  events.onerror=()=>{if(!stopped)useVisualObserver.setState({error:'观察服务连接中断，正在重连',follow:null})}
   void poll()
   return ()=>{stopped=true;clearTimeout(timer);controller.abort();events.close()}
 }

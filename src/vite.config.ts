@@ -339,6 +339,7 @@ function serveDataDirs(): Plugin {
       // These Node modules are held by the middleware, outside React's hot updates.
       const runtimeFiles = new Set([
         '../server/http.mjs', '../server/tasks.mjs', '../server/workspaces.mjs', '../server/recordings.mjs', '../server/build-library.mjs',
+        '../server/visual-observer/service.mjs', '../server/visual-observer/progress.mjs',
         './modules/llm-agent/llmClient.ts',
       ].map(path => fileURLToPath(new URL(path, import.meta.url))))
       server.watcher.add([...runtimeFiles])

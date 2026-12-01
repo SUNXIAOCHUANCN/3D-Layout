@@ -4,14 +4,40 @@
 .observer-connection>span.observer-online { background:var(--sage); }
 .observer-connection small { margin-left:auto;color:var(--ink-3); }
 .observer-help { margin:0;line-height:1.7;color:var(--ink-2); }
-.observer-list { display:grid;gap:6px; }
-.observer-row { display:flex;align-items:center;gap:9px;padding:10px;background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;color:var(--ink);text-align:left;cursor:pointer; }
-.observer-row[aria-pressed=true] { border-color:var(--accent);background:var(--accent-soft); }
+.observer-browse { display:flex;align-items:center;gap:10px; }
+.observer-browse>span { color:var(--ink-3);font-size:11px; }
+.visual-observer-panel .btn { min-height:28px;padding:4px 8px;font-size:11px; }
+.visual-observer-panel .btn[aria-pressed=true] { border-color:var(--accent);background:var(--accent-soft);color:var(--accent); }
+.observer-filters { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px);gap:6px; }
+.observer-filters input,.observer-filters select { box-sizing:border-box;width:100%;min-width:0;min-height:32px;padding:6px 8px;background:var(--field);color:var(--ink);border:1px solid var(--rule);border-radius:3px;font:11px var(--font-ui); }
+.visual-observer-panel :is(button,input,select):focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+.visual-observer-panel button:disabled { opacity:.45;cursor:default; }
+.observer-options { display:flex;flex-wrap:wrap;gap:12px;color:var(--ink-2);font-size:11px; }
+.observer-options label { display:flex;align-items:center;gap:4px;cursor:pointer; }
+.observer-options input { accent-color:var(--accent); }
+.observer-groups { display:grid;grid-auto-rows:max-content;gap:12px;max-height:55vh;overflow:auto;scrollbar-gutter:stable; }
+.observer-group { min-width:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden; }
+.observer-group-heading { background:var(--paper-2); }
+.observer-group-toggle { display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer; }
+.observer-group-toggle>span:last-child { display:grid;gap:5px;min-width:0; }
+.observer-group-toggle strong { font-size:12px;overflow-wrap:anywhere; }
+.observer-group-toggle small { color:var(--ink-3);font:10px var(--font-mono);overflow-wrap:anywhere; }
+.observer-group-actions { padding:0 10px 10px;background:var(--paper-2); }
+.observer-list { display:grid;gap:6px;padding:6px; }
+.observer-row { display:grid;gap:8px;padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:3px;color:var(--ink);text-align:left;min-width:0; }
+.observer-row.is-following { border-color:var(--accent);background:var(--accent-soft); }
+.observer-row.is-hidden .observer-role { opacity:.45; }
+.observer-row-heading { display:flex;align-items:center;gap:9px;min-width:0; }
 .observer-role { display:grid;place-items:center;width:25px;height:25px;background:var(--field);font-family:var(--font-display); }
 .observer-name { display:grid;gap:4px;min-width:0; }
-.observer-name strong { font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.observer-name strong { font-size:12px;overflow-wrap:anywhere; }
 .observer-name small,.observer-empty { font-size:11px;color:var(--ink-3); }
-.observer-arrow { margin-left:auto;color:var(--accent); }
+.observer-actions { display:flex;flex-wrap:wrap;gap:5px; }
+.observer-task { margin:0;font-size:11px;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere;text-wrap:pretty; }
+.visual-observer-panel .observer-danger { color:var(--danger); }
+.observer-confirm { padding:10px;border:1px solid var(--danger);border-radius:3px;background:var(--paper-2); }
+.observer-confirm p { margin:0 0 8px;line-height:1.6;overflow-wrap:anywhere; }
+.observer-empty { padding:12px 0;line-height:1.7; }
 .observer-error { margin:0;color:var(--danger);line-height:1.6; }
 .observation-badge { position:absolute;top:18px;left:18px;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--paper);border:1px solid var(--rule-2);border-radius:3px;pointer-events:none;font:12px var(--font-ui);box-shadow:var(--shadow-1); }
 .observation-badge span { color:var(--sage); }

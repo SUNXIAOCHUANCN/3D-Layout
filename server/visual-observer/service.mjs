@@ -48,6 +48,16 @@ export class ObservationService {
     if(observer.role==='observer')observer.partialResult=stoppedResult(observer,reason)
     return publicObserver(observer)
   }
+  manage({observerId,action}) {
+    assert(['pause','remove'].includes(action),'INVALID_ARGUMENT','未知管理操作')
+    const target=this.observers.get(observerId)
+    assert(target,'NOT_FOUND','观察者不存在',404)
+    // A lead represents the whole investigation; child operations affect only that child.
+    const targets=target.role==='lead'?[...this.observers.values()].filter(o=>o.investigationId===target.investigationId):[target]
+    for(const observer of targets)if(observer.state!=='removed' && (action==='remove' || observer.state!=='paused'))this.stop(observer,action==='remove'?'removed':'user_paused',action==='remove'?'removed':'paused')
+    this.persist();this.publish('observers.managed',{observerId,action})
+    return this.snapshot()
+  }
   sweepExploration(now=Date.now()) {
     let changed=false
     for(const observer of this.observers.values())if(exhausted(observer,now)){this.stop(observer,'exploration_stopped');changed=true}
@@ -98,6 +108,7 @@ export class ObservationService {
     return frame
   }
   async capture(observer,camera,applied,quality,expected=observer.generation) {
+    assert(observer.generation===expected && observer.state!=='removed','CANCELLED','观察任务已取消',409)
     assert(this.online(),'RENDERER_OFFLINE','渲染页面尚未连接',503)
     assert(observer.sceneId===this.renderer?.scene.sceneId,'SCENE_CHANGED','观察者属于另一个场景，请切回原场景或创建新调查',409)
     const scene=clean(this.renderer?.scene),data=await this.enqueue(camera,'capture',undefined,quality)
@@ -154,7 +165,7 @@ export class ObservationService {
       assert(this.online(),'RENDERER_OFFLINE','请先打开 3D-Layout 观察页面',503)
       let observer=[...this.observers.values()].find(o=>o.hostSessionId===sessionId && o.state!=='removed')
       if(!observer)observer=this.newObserver(sessionId,'lead',null,args.label,this.renderer.scene.home)
-      observer.state='running';return this.serial(observer,()=>this.capture(observer,observer.camera))
+      observer.state='running';const generation=observer.generation;return this.serial(observer,()=>this.capture(observer,observer.camera,undefined,undefined,generation))
     }
     const observer=this.bound(sessionId)
     if(operation==='scene.idle'){if(observer.state==='running')observer.state='ready';this.persist();this.publish();return {state:observer.state}}
@@ -185,8 +196,10 @@ export class ObservationService {
       assert(typeof args.task==='string' && args.task.trim() && args.task.length<12000,'INVALID_ARGUMENT','缺少观察任务')
       assert([...this.observers.values()].filter(o=>o.parentId===observer.observerId && o.state!=='removed').length<8,'CAPACITY_REACHED','最多保留八个视觉观察者',409)
       const policy=explorationPolicy(args.exploration)
+      const generation=observer.generation
       return this.serial(observer,async()=>{
-        const generation=observer.generation,frame=this.currentFrame(observer,args.frameId),hit=await this.enqueue(frame.camera,'pick',args.point)
+        assert(observer.state!=='removed' && observer.generation===generation,'CANCELLED','主观察任务已停止',409)
+        const frame=this.currentFrame(observer,args.frameId),hit=await this.enqueue(frame.camera,'pick',args.point)
         assert(hit?.point,'NO_HIT','部署点未命中可见表面')
         assert(observer.generation===generation,'CANCELLED','主观察任务已取消',409)
         const child=this.newObserver(args.childSessionId,'observer',observer,args.label,deployedCamera(observer.camera,hit.point))
@@ -263,7 +276,8 @@ export function createObservationApi(root,options) {
         const data=await service.control(input.sessionId,input.operation,input.args,input.requestId);send(res,200,{ok:true,data});return
       }
       assert(req.headers['x-layout-client']==='1','UNAUTHORIZED','缺少场景客户端标记',403)
-      if(route==='renderer/register')send(res,200,service.register(input.owner,input.scene))
+      if(route==='manage')send(res,200,{ok:true,state:service.manage(input)})
+      else if(route==='renderer/register')send(res,200,service.register(input.owner,input.scene))
       else if(route==='renderer/poll')send(res,200,{commands:service.poll(input.token)})
       else if(route==='renderer/reply'){service.reply(input.token,input);send(res,200,{ok:true})}
       else throw new ObservationError('NOT_FOUND','观察接口不存在',404)
