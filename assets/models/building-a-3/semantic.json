@@ -1,0 +1,154 @@
+{
+  "name": "黄色多层小楼",
+  "object_label": {
+    "raw": "黄色多层小楼",
+    "raw_source": "llm",
+    "canonical": "黄色多层小楼",
+    "canonical_source": "llm_raw",
+    "display": "黄色多层小楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色墙体、正面多扇深色窗、底层双扇门和蓝绿色竖向框架，支持小楼/建筑判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧视角仍可见成排窗、底层门、平屋顶和屋顶凸起，支持多层建筑"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面主要为大面积墙体、平屋顶和屋顶凸起，未见家具或车辆功能面，支持建筑背面"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见墙体转角、平屋顶围边和屋顶灰色凸起，支持同一建筑单体"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑",
+      "subtype": "多层楼房",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.92,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "建筑",
+      "name": "黄色多层小楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑"
+        ],
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体对应多个词表节点，需要消歧",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "建筑用途",
+    "黄色",
+    "蓝绿色",
+    "深灰色",
+    "多层楼房",
+    "平屋顶",
+    "屋顶设备块",
+    "窗户",
+    "门"
+  ],
+  "retrieval_profile": {
+    "description": "黄色多层小楼；类别：建筑/建筑物；属性：建筑用途、黄色、蓝绿色、深灰色、多层楼房、平屋顶、屋顶设备块、窗户、门",
+    "terms": [
+      "黄色多层小楼",
+      "建筑",
+      "建筑物",
+      "建筑用途",
+      "黄色",
+      "蓝绿色",
+      "深灰色",
+      "多层楼房",
+      "平屋顶",
+      "屋顶设备块",
+      "窗户",
+      "门"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-a-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "540e6e6ed1a086a6116d9fc447c31c6a2cd44d9dc3d678597fb1900e7e2fb7b6"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体对应多个词表节点，需要消歧"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

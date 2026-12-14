@@ -1,0 +1,157 @@
+{
+  "name": "巴士床",
+  "object_label": {
+    "raw": "巴士床",
+    "raw_source": "llm",
+    "canonical": "床",
+    "canonical_source": "taxonomy_normalization",
+    "display": "巴士床",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.93,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条灰色顶面、红色条带、黄色车身、圆形轮状部件和端面保险杠，支持巴士床判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长顶面、侧轮、红色条带和端面保险杠，支持巴士床判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长顶面、侧轮、黄色车身和端面保险杠，支持巴士床判断"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条灰色顶面、侧轮、红色条带和端面保险杠，支持巴士床判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "床",
+      "subtype": "巴士造型床",
+      "appearance_motifs": [
+        "巴士造型"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "家具",
+      "床"
+    ],
+    "leaf": "床",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "床",
+      "name": "巴士床",
+      "category_path": [
+        "家具",
+        "床"
+      ],
+      "primary_paths": [
+        [
+          "家具",
+          "床"
+        ]
+      ],
+      "name_paths": [
+        [
+          "家具",
+          "床"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "巴士造型",
+    "灰色床面",
+    "红色",
+    "黄色",
+    "深灰色",
+    "黑色车轮",
+    "家具/床用途"
+  ],
+  "retrieval_profile": {
+    "description": "巴士床；类别：家具/床；属性：巴士造型、灰色床面、红色、黄色、深灰色、黑色车轮、家具/床用途",
+    "terms": [
+      "巴士床",
+      "床",
+      "家具",
+      "巴士造型",
+      "灰色床面",
+      "红色",
+      "黄色",
+      "深灰色",
+      "黑色车轮",
+      "家具/床用途",
+      "巴士造型床"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/bus-30-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "67afb2ef29498405d5f025ef47cff6efffcb9667a02de30de1f627499daac6b7"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

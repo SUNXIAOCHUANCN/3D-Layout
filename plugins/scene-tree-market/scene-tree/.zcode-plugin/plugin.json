@@ -1,0 +1,34 @@
+{
+  "name": "scene-tree",
+  "version": "0.2.0",
+  "description": "按层级检索 3D-Layout 场景树：列场景、概况、骨架、展开、节点、反查，加跨层级搜索、聚合统计、批量读取和结果集，外加受限的自定义 Python 查询。只读，不改场景。",
+  "description_i18n": {
+    "en": "Browse a 3D-Layout scene tree level by level: scene listing, summary, skeleton, expand, node detail and reverse lookup, plus cross-level search, aggregation, batch reads and saved selections, and a restricted custom Python query. Read-only.",
+    "zh-CN": "按层级检索 3D-Layout 场景树：列场景、概况、骨架、展开、节点、反查，加跨层级搜索、聚合统计、批量读取和结果集，外加受限的自定义 Python 查询。只读，不改场景。"
+  },
+  "author": { "name": "GraduateDesign" },
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": {
+    "scene-tree": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.py"],
+      "env": {
+        "SCENE_TREE_ROOT": "${user_config.scenes_root}",
+        "SCENE_TREE_DEFAULT_SCENE": "${user_config.default_scene}"
+      }
+    }
+  },
+  "userConfig": {
+    "scenes_root": {
+      "type": "string",
+      "default": "G:\\GraduateDesign\\Softwares\\3D-Layout\\scenes",
+      "description": "场景根目录，下面每个子目录是一个场景。"
+    },
+    "default_scene": {
+      "type": "string",
+      "default": "",
+      "description": "工具不传 scene 时默认用哪个场景。留空时，根目录下只有一个场景就自动选它，否则会列出可选项。"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "现代办公楼",
+  "object_label": {
+    "raw": "现代办公楼",
+    "raw_source": "llm",
+    "canonical": "现代办公楼",
+    "canonical_source": "llm_raw",
+    "display": "现代办公楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰墙体、多列深色窗带、平屋顶和底部入口雨棚，支持现代办公楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一角仍见相同窗带、屋顶小凸起和入口雨棚，结构跨视角一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见方形体量、竖向窗带和平屋顶；该视角未见入口，但与前视角属于同一建筑结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见相邻两面窗带、浅色檐口和屋顶凸起，支持整栋建筑而非单面板或柜体。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "办公楼",
+      "subtype": "玻璃幕墙办公楼",
+      "appearance_motifs": [
+        "玻璃幕墙",
+        "平屋顶",
+        "入口雨棚"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "办公楼",
+      "name": "现代办公楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "浅灰色",
+    "深灰色",
+    "玻璃幕墙",
+    "平屋顶",
+    "屋顶设备",
+    "入口雨棚",
+    "办公楼",
+    "现代建筑"
+  ],
+  "retrieval_profile": {
+    "description": "现代办公楼；类别：建筑/建筑物；属性：浅灰色、深灰色、玻璃幕墙、平屋顶、屋顶设备、入口雨棚、办公楼、现代建筑",
+    "terms": [
+      "现代办公楼",
+      "建筑",
+      "建筑物",
+      "浅灰色",
+      "深灰色",
+      "玻璃幕墙",
+      "平屋顶",
+      "屋顶设备",
+      "入口雨棚",
+      "办公楼",
+      "现代建筑",
+      "玻璃幕墙办公楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-g-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "77c55b93ce1ddeeedcbda6b664e4a2d9b45ca90adb73df69a42478b7f23959ca"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

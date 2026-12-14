@@ -1,0 +1,145 @@
+{
+  "name": "交通信号灯",
+  "object_label": {
+    "raw": "交通信号灯",
+    "raw_source": "llm",
+    "canonical": "交通信号灯",
+    "canonical_source": "llm_raw",
+    "display": "交通信号灯",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰色矩形灯箱背面或侧面、细长立柱和分段底座，灯面朝另一侧，仅边缘露出少量红色。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面清晰可见红、黄、绿三色灯位纵向排列，位于矩形灯箱内。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红、黄、绿三色灯位、矩形灯箱、细长立柱和底座。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见矩形灯箱背面或侧面、细长立柱和底座，正面灯位仅从边缘露出红、黄、绿色块。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "交通信号灯",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "交通信号灯",
+      "subtype": "立柱式三色交通信号灯",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.8,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "交通信号灯",
+      "name": "交通信号灯",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "红色",
+    "黄色",
+    "绿色",
+    "三色灯组",
+    "立柱式",
+    "矩形灯箱",
+    "交通指示用途"
+  ],
+  "retrieval_profile": {
+    "description": "交通信号灯；类别：道具；属性：深灰色、红色、黄色、绿色、三色灯组、立柱式、矩形灯箱、交通指示用途",
+    "terms": [
+      "交通信号灯",
+      "道具",
+      "深灰色",
+      "红色",
+      "黄色",
+      "绿色",
+      "三色灯组",
+      "立柱式",
+      "矩形灯箱",
+      "交通指示用途",
+      "立柱式三色交通信号灯"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/traffic-light-102",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "78734165a9ec532bd8b4ba238947086fb4f0008924d8f7984a245e30c0aa0f9f"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "街边小商店",
+  "object_label": {
+    "raw": "街边小商店",
+    "raw_source": "llm",
+    "canonical": "街边小商店",
+    "canonical_source": "llm_raw",
+    "display": "街边小商店",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面和两侧可见窗户、门洞、橙白遮阳篷及屋顶通风口，支持小商店判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧墙有窗户和伸出的条纹遮阳篷边缘，屋顶通风口清晰可见，符合店铺建筑。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面为大面积墙体，底部有小型灰色突出设备，屋顶通风口仍可见，与小商店背面一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧可见窗户、门洞、遮阳篷边缘和屋顶通风口，支持街边小商店判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "商店",
+      "subtype": "街边小店",
+      "appearance_motifs": [
+        "平顶小屋",
+        "条纹遮阳篷",
+        "屋顶通风口"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "商店",
+      "name": "街边小商店",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "青蓝色墙面",
+    "深灰色平屋顶",
+    "橙白条纹遮阳篷",
+    "黑色门窗",
+    "蓝紫色基座",
+    "商店",
+    "屋顶通风口"
+  ],
+  "retrieval_profile": {
+    "description": "街边小商店；类别：建筑/建筑物；属性：青蓝色墙面、深灰色平屋顶、橙白条纹遮阳篷、黑色门窗、蓝紫色基座、商店、屋顶通风口",
+    "terms": [
+      "街边小商店",
+      "建筑",
+      "建筑物",
+      "青蓝色墙面",
+      "深灰色平屋顶",
+      "橙白条纹遮阳篷",
+      "黑色门窗",
+      "蓝紫色基座",
+      "商店",
+      "屋顶通风口",
+      "街边小店",
+      "平顶小屋",
+      "条纹遮阳篷"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/shop-7",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "79a40a7cb401f767b3d84214f4a2eb726fed9bc6322656746cdb8bd8e148f3b7"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "name": "建筑通风百叶墙板",
+  "object_label": {
+    "raw": "建筑通风百叶墙板",
+    "raw_source": "llm",
+    "canonical": "建筑通风百叶墙板",
+    "canonical_source": "llm_raw",
+    "display": "建筑通风百叶墙板",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条矩形箱体、绿色外框、深灰顶面和长侧面多条水平百叶槽，支持建筑通风百叶墙板。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "相对长侧面同样有连续水平深灰槽，顶面有数个小凸起或开口，底部有小凹槽。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓和百叶槽与前一视角一致，未见床面、屏幕或车辆轮窗等结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "顶面深灰平面上的小凸起和长侧水平槽再次出现，支持同一通风立面构件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "建筑通风百叶墙板",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑通风百叶墙板",
+      "subtype": "通风百叶立面构件",
+      "appearance_motifs": [
+        "长方体箱体",
+        "水平百叶槽",
+        "深灰顶面",
+        "顶面通风凸起"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "建筑通风百叶墙板",
+      "name": "建筑通风百叶墙板",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "深灰色",
+    "建筑通风百叶墙板",
+    "建筑构件",
+    "长方体立面模块",
+    "顶面通风口"
+  ],
+  "retrieval_profile": {
+    "description": "建筑通风百叶墙板；类别：建筑/构件；属性：绿色、深灰色、建筑通风百叶墙板、建筑构件、长方体立面模块、顶面通风口",
+    "terms": [
+      "建筑通风百叶墙板",
+      "建筑",
+      "构件",
+      "绿色",
+      "深灰色",
+      "建筑构件",
+      "长方体立面模块",
+      "顶面通风口",
+      "通风百叶立面构件",
+      "长方体箱体",
+      "水平百叶槽",
+      "深灰顶面",
+      "顶面通风凸起"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-k-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "3a2da7abdb4862ebc4a17a599c5bf43f451e3172f57d844a0fa1c84224833460"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "name": "跑道段",
+  "object_label": {
+    "raw": "跑道段",
+    "raw_source": "llm",
+    "canonical": "跑道段",
+    "canonical_source": "llm_raw",
+    "display": "跑道段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见薄长矩形铺面，中央深灰，近端有浅灰横向端区，符合跑道段。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见同一长条铺面，两端浅灰端区分别位于长边端部，未见立体支架或箱体结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "中央深灰长面与两端浅灰端区连续，轮廓保持薄长方形铺地形态。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "长矩形铺面从相反方向观察仍显示两端浅灰端区，支持跑道段判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "跑道段",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "跑道",
+      "subtype": "跑道段",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "跑道",
+      "name": "跑道段",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰色端区",
+    "跑道铺面",
+    "长方形薄铺地",
+    "无立体功能部件"
+  ],
+  "retrieval_profile": {
+    "description": "跑道段；属性：深灰色、浅灰色端区、跑道铺面、长方形薄铺地、无立体功能部件",
+    "terms": [
+      "跑道段",
+      "深灰色",
+      "浅灰色端区",
+      "跑道铺面",
+      "长方形薄铺地",
+      "无立体功能部件",
+      "跑道"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/runway-1b",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d08f5118abfa3a65b53d56a53f34140ee4a72d74009b75231cfbe520c0f08de1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

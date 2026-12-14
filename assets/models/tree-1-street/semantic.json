@@ -1,0 +1,138 @@
+{
+  "name": "行道树",
+  "object_label": {
+    "raw": "行道树",
+    "raw_source": "llm",
+    "canonical": "行道树",
+    "canonical_source": "llm_raw",
+    "display": "行道树",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色团块状树冠、棕色树干和方形树池底座，支持行道树判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "树冠从另一侧仍为绿色团块，树干居中连接底座，支持同一棵树"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见分团块树冠轮廓和细长树干，底部方形树池一致"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "绿色树冠位于树干上方，灰色方形树池边框清晰，支持行道树判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "行道树",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "植物",
+      "树",
+      "普通树"
+    ],
+    "leaf": "普通树",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "行道树",
+      "name": "行道树",
+      "category_path": [
+        "植物",
+        "树",
+        "普通树"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色树冠",
+    "棕色树干",
+    "灰色方形树池边框",
+    "棕色树池内面",
+    "多面体团块树冠",
+    "街道绿化用途"
+  ],
+  "retrieval_profile": {
+    "description": "行道树；类别：植物/树/普通树；属性：绿色树冠、棕色树干、灰色方形树池边框、棕色树池内面、多面体团块树冠、街道绿化用途",
+    "terms": [
+      "行道树",
+      "植物",
+      "树",
+      "普通树",
+      "绿色树冠",
+      "棕色树干",
+      "灰色方形树池边框",
+      "棕色树池内面",
+      "多面体团块树冠",
+      "街道绿化用途"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/tree-1-street",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c657f9851794f8b1c9e924cf3282ff6c0526452b195e7fe9a62f9db1d98ad355"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

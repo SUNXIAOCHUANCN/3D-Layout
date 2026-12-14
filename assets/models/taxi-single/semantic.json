@@ -1,0 +1,139 @@
+{
+  "name": "出租车",
+  "object_label": {
+    "raw": "出租车",
+    "raw_source": "llm",
+    "canonical": "出租车",
+    "canonical_source": "llm_raw",
+    "display": "出租车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.98,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾、尾灯、后保险杠、后轮、车顶顶灯和棋盘格标识，支持出租车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前格栅、前灯、引擎盖、侧窗、前轮和车顶顶灯，支持出租车判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前保险杠、前灯、侧窗、四轮布局和车顶顶灯，支持出租车判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾、尾灯、后保险杠、车顶顶灯和棋盘格标识，支持出租车判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "出租车",
+      "subtype": "轿车出租车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.98,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "出租车",
+      "name": "出租车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色",
+    "出租车",
+    "轿车造型",
+    "深灰色车窗",
+    "载客用途",
+    "橙色车顶灯",
+    "黑白棋盘标识",
+    "深灰色保险杠"
+  ],
+  "retrieval_profile": {
+    "description": "出租车；类别：车辆/汽车；属性：黄色、出租车、轿车造型、深灰色车窗、载客用途、橙色车顶灯、黑白棋盘标识、深灰色保险杠",
+    "terms": [
+      "出租车",
+      "车辆",
+      "汽车",
+      "黄色",
+      "轿车造型",
+      "深灰色车窗",
+      "载客用途",
+      "橙色车顶灯",
+      "黑白棋盘标识",
+      "深灰色保险杠",
+      "轿车出租车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/taxi-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a30f8882ac4d7b12042b12d3e384bc72dbfbb7b40c7f8f98f60de83b35be8273"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

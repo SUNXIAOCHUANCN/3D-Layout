@@ -1,0 +1,159 @@
+{
+  "name": "警察局建筑",
+  "object_label": {
+    "raw": "警察局建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "警察局建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见 U 形建筑的一翼、POLICE 字样、连续窗带、平屋顶设备块。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧 POLICE 标志、入口或门洞、屋顶通风块和天线。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见中央凹口、长立面两排窗带、屋顶设备与平屋顶轮廓。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两翼围合的 U 形平面、端部窗列、平屋顶和细天线。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "警察局",
+      "subtype": "公共建筑",
+      "appearance_motifs": [
+        "POLICE标志",
+        "平屋顶",
+        "U形布局"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "警察局",
+      "name": "警察局建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "警察局",
+    "公共建筑",
+    "蓝色",
+    "深灰色",
+    "白色",
+    "平屋顶",
+    "多排窗户",
+    "U形布局",
+    "屋顶设备",
+    "入口"
+  ],
+  "retrieval_profile": {
+    "description": "警察局建筑；类别：建筑/建筑物；属性：警察局、公共建筑、蓝色、深灰色、白色、平屋顶、多排窗户、U形布局、屋顶设备、入口",
+    "terms": [
+      "警察局建筑",
+      "建筑物",
+      "建筑",
+      "警察局",
+      "公共建筑",
+      "蓝色",
+      "深灰色",
+      "白色",
+      "平屋顶",
+      "多排窗户",
+      "U形布局",
+      "屋顶设备",
+      "入口",
+      "POLICE标志"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/police-dept-w-sign-695-tris",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "15cabc528c7176227e1a912dcda92b88fde15e2330adac0c9e12e31cdd5db769"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

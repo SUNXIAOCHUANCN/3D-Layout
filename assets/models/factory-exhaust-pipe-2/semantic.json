@@ -1,0 +1,155 @@
+{
+  "name": "工厂排气烟囱组",
+  "object_label": {
+    "raw": "工厂排气烟囱组",
+    "raw_source": "llm",
+    "canonical": "工厂排气烟囱组",
+    "canonical_source": "llm_raw",
+    "display": "工厂排气烟囱组",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两个灰色截锥筒体、黑色圆形顶口、黄色环带和深灰矩形底座，支持工厂排气烟囱组判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两筒之间的绿色弯管连接和长条底座，支持工业排气设施判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "绿色弯管贴附在左侧筒体侧面，两个顶口和环带保持一致，支持同一资产。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "两个筒体前后错列，仍可见相同黄色环带、黑色顶口和底座，无视角冲突。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工厂排气烟囱组",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂排气烟囱",
+      "subtype": "双筒式",
+      "appearance_motifs": [
+        "冷却塔造型",
+        "黄色警示环带"
+      ],
+      "asset_kind": "assembly",
+      "members": [
+        "排气烟囱"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂排气烟囱",
+      "name": "工厂排气烟囱组",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色主体",
+    "黄色环带",
+    "黑色顶口",
+    "深灰色底座",
+    "绿色弯管",
+    "工厂排气设施",
+    "冷却塔造型"
+  ],
+  "retrieval_profile": {
+    "description": "工厂排气烟囱组；类别：建筑/构件；属性：灰色主体、黄色环带、黑色顶口、深灰色底座、绿色弯管、工厂排气设施、冷却塔造型",
+    "terms": [
+      "工厂排气烟囱组",
+      "建筑",
+      "构件",
+      "灰色主体",
+      "黄色环带",
+      "黑色顶口",
+      "深灰色底座",
+      "绿色弯管",
+      "工厂排气设施",
+      "冷却塔造型",
+      "工厂排气烟囱",
+      "双筒式",
+      "黄色警示环带",
+      "排气烟囱"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-exhaust-pipe-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c8c4781960f742bb63fd6521a706e7cf645c0fa0fe26a1639b2fab75dcee4ddc"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

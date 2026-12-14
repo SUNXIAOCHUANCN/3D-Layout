@@ -1,0 +1,138 @@
+{
+  "name": "停车位铺面",
+  "object_label": {
+    "raw": "停车位铺面",
+    "raw_source": "llm",
+    "canonical": "停车位铺面",
+    "canonical_source": "llm_raw",
+    "display": "停车位铺面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条薄平面、深灰中央面和灰褐边框，长边有凹凸，支持停车位铺面判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍见同一薄平面和连续凹凸边缘，未见立体功能部件。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续铺面，整体厚度很小，符合地面铺装而非箱体或家具。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "灰褐边框围绕深灰面，轮廓凹凸延续，支持停车区域铺面判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "停车位铺面",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "停车位铺面",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.8,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "停车位铺面",
+      "name": "停车位铺面",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "灰褐色边框",
+    "平面铺装",
+    "停车位用途",
+    "不规则矩形凹凸轮廓"
+  ],
+  "retrieval_profile": {
+    "description": "停车位铺面；类别：其他；属性：深灰色、灰褐色边框、平面铺装、停车位用途、不规则矩形凹凸轮廓",
+    "terms": [
+      "停车位铺面",
+      "其他",
+      "深灰色",
+      "灰褐色边框",
+      "平面铺装",
+      "停车位用途",
+      "不规则矩形凹凸轮廓"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-1-parking",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a4cb3bac72db37e0210da91cc6210109c5bec9de450f94870166ad13ebb74919"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

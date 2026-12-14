@@ -1,0 +1,151 @@
+{
+  "name": "多层商铺楼",
+  "object_label": {
+    "raw": "多层商铺楼",
+    "raw_source": "llm",
+    "canonical": "多层商铺楼",
+    "canonical_source": "llm_raw",
+    "display": "多层商铺楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色主立面、两列三排窗户、底层深色入口和屋顶设备，支持多层商铺楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "相邻两面均有规则窗列，底层有宽门洞和橙色门框，支持建筑门面判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一面三排窗户、底部小门和屋顶圆形管口，支持同一建筑单体。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面为连续绿色墙面，屋顶仍有设备块和圆形管口，支持完整建筑体判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "商铺建筑",
+      "subtype": "三层窗立面楼房",
+      "appearance_motifs": [
+        "绿色墙面",
+        "深灰色平屋顶",
+        "规则矩形窗列",
+        "橙色窗台",
+        "屋顶设备"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "商铺建筑",
+      "name": "多层商铺楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "深灰色平屋顶",
+    "浅灰色角柱",
+    "橙色窗台与底边",
+    "多层矩形窗户",
+    "底层入口",
+    "屋顶通风设备",
+    "商铺用途"
+  ],
+  "retrieval_profile": {
+    "description": "多层商铺楼；类别：建筑/建筑物；属性：绿色、深灰色平屋顶、浅灰色角柱、橙色窗台与底边、多层矩形窗户、底层入口、屋顶通风设备、商铺用途",
+    "terms": [
+      "多层商铺楼",
+      "建筑",
+      "建筑物",
+      "绿色",
+      "深灰色平屋顶",
+      "浅灰色角柱",
+      "橙色窗台与底边",
+      "多层矩形窗户",
+      "底层入口",
+      "屋顶通风设备",
+      "商铺用途",
+      "商铺建筑",
+      "三层窗立面楼房",
+      "绿色墙面",
+      "规则矩形窗列",
+      "橙色窗台",
+      "屋顶设备"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/shop-5-b",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "bd6b9ac77b20904903b9f50ef15878125e5f37884ad4657dec9c7afdd90864c0"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

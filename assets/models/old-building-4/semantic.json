@@ -1,0 +1,153 @@
+{
+  "name": "旧式公共建筑",
+  "object_label": {
+    "raw": "旧式公共建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "旧式公共建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见正面柱廊、三角山花、侧墙窗列和平屋顶，支持旧式公共建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧入口柱廊、规则窗列和多翼平顶轮廓，与同一建筑一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面视角柱廊不可见，但可见连续墙体、侧窗列和平屋顶，支持建筑体量判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧连续墙体、规则窗列和屋顶边缘，未见与建筑身份冲突的部件。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公共建筑",
+      "subtype": "带柱廊的平屋顶建筑",
+      "appearance_motifs": [
+        "古典柱廊",
+        "三角山花",
+        "平屋顶",
+        "多翼体块"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公共建筑",
+      "name": "旧式公共建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "浅蓝色墙体",
+    "深灰色平屋顶",
+    "白色立柱与檐口",
+    "深灰色窗户",
+    "古典柱廊",
+    "多翼平顶结构",
+    "公共建筑",
+    "旧式建筑"
+  ],
+  "retrieval_profile": {
+    "description": "旧式公共建筑；类别：建筑/建筑物；属性：浅蓝色墙体、深灰色平屋顶、白色立柱与檐口、深灰色窗户、古典柱廊、多翼平顶结构、公共建筑、旧式建筑",
+    "terms": [
+      "旧式公共建筑",
+      "建筑物",
+      "建筑",
+      "浅蓝色墙体",
+      "深灰色平屋顶",
+      "白色立柱与檐口",
+      "深灰色窗户",
+      "古典柱廊",
+      "多翼平顶结构",
+      "公共建筑",
+      "旧式建筑",
+      "带柱廊的平屋顶建筑",
+      "三角山花",
+      "平屋顶",
+      "多翼体块"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/old-building-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "f44c9af38e1112c3615288f2ea408196f4e0c7c95dd5118448bfd31793b34cc3"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

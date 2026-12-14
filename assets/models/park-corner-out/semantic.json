@@ -1,0 +1,151 @@
+{
+  "name": "公园角落草地地面",
+  "object_label": {
+    "raw": "公园角落草地地面",
+    "raw_source": "llm",
+    "canonical": "公园角落草地地面",
+    "canonical_source": "llm_raw",
+    "display": "公园角落草地地面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见大面积绿色矩形平面，一角有深灰色直角边条和灰色铺装面，支持公园角落草地地面判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "绿色平面边缘与灰色 L 形边条连续相接，灰色铺装从角落伸出，支持带路缘的角落地面"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从反向可见绿色平面围绕灰色角落铺装，深灰边条形成直角围合，支持同一结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色铺装角、深灰边条与绿色平面连接关系与其他视角一致，支持判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园角落草地地面",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园角落草地地面",
+      "subtype": "带灰色路缘的角落铺装",
+      "appearance_motifs": [
+        "公园角落",
+        "草地",
+        "灰色路缘"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园角落草地地面",
+      "name": "公园角落草地地面",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色草地",
+    "灰色路缘",
+    "公园角落地面",
+    "户外铺装",
+    "薄片地面"
+  ],
+  "retrieval_profile": {
+    "description": "公园角落草地地面；类别：其他；属性：绿色草地、灰色路缘、公园角落地面、户外铺装、薄片地面",
+    "terms": [
+      "公园角落草地地面",
+      "其他",
+      "绿色草地",
+      "灰色路缘",
+      "公园角落地面",
+      "户外铺装",
+      "薄片地面",
+      "带灰色路缘的角落铺装",
+      "公园角落",
+      "草地"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-corner-out",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d2ce981b2852b4617833ed92b7b29c613f99d0c84f8671f19b69787b4bee759a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

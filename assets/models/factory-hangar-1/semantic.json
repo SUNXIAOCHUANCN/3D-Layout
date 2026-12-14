@@ -1,0 +1,141 @@
+{
+  "name": "工厂机库",
+  "object_label": {
+    "raw": "工厂机库",
+    "raw_source": "llm",
+    "canonical": "工厂机库",
+    "canonical_source": "llm_raw",
+    "display": "工厂机库",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.87,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条形灰色墙体、深灰拱形屋顶和黄色屋檐边线，符合机库主体轮廓"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见端面绿色矩形开口或门面，支持机库入口判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧端面同样可见绿色矩形区域，入口或门面在相对端面延续"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续拱形屋顶与灰色侧墙，保持同一建筑体量判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂机库",
+      "subtype": null,
+      "appearance_motifs": [
+        "拱形屋顶"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂机库",
+      "name": "工厂机库",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "机库",
+    "厂房建筑",
+    "灰色",
+    "深灰色",
+    "黄色",
+    "绿色",
+    "拱形屋顶",
+    "长条形"
+  ],
+  "retrieval_profile": {
+    "description": "工厂机库；类别：建筑/建筑物；属性：机库、厂房建筑、灰色、深灰色、黄色、绿色、拱形屋顶、长条形",
+    "terms": [
+      "工厂机库",
+      "建筑",
+      "建筑物",
+      "机库",
+      "厂房建筑",
+      "灰色",
+      "深灰色",
+      "黄色",
+      "绿色",
+      "拱形屋顶",
+      "长条形"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-hangar-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "012d9a98eea737ff54b28621bab735a44978e10acf9e85b9a2fd89447d5d2b22"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

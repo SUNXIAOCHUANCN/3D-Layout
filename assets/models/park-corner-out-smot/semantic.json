@@ -1,0 +1,135 @@
+{
+  "name": "公园草地地面块",
+  "object_label": {
+    "raw": "公园草地地面块",
+    "raw_source": "llm",
+    "canonical": "公园草地地面块",
+    "canonical_source": "llm_raw",
+    "display": "公园草地地面块",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "大面积绿色平面，后缘有灰色弧形凸起，支持公园草地地面块。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "绿色平面右侧接灰色弧形铺装边缘，支持同一地片。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "灰色弧形结构位于绿色平面前缘，可见贴地厚度。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "灰色弧形结构位于左侧，跨视角一致，支持带路缘草地地面。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园草地地面块",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园草地地面块",
+      "subtype": "带灰色弧形路缘",
+      "appearance_motifs": [
+        "公园角落",
+        "弧形路缘"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园草地地面块",
+      "name": "公园草地地面块",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色草地表面",
+    "灰色弧形路缘",
+    "公园地面",
+    "薄片地面"
+  ],
+  "retrieval_profile": {
+    "description": "公园草地地面块；属性：绿色草地表面、灰色弧形路缘、公园地面、薄片地面",
+    "terms": [
+      "公园草地地面块",
+      "绿色草地表面",
+      "灰色弧形路缘",
+      "公园地面",
+      "薄片地面",
+      "带灰色弧形路缘",
+      "公园角落",
+      "弧形路缘"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-corner-out-smot",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "db0b3ad4031a1c489c893b1eb8426636cfc32aabec612d447fa23f976c0636a9"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

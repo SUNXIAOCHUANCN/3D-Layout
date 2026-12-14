@@ -1,0 +1,136 @@
+{
+  "name": "机库",
+  "object_label": {
+    "raw": "机库",
+    "raw_source": "llm",
+    "canonical": "机库",
+    "canonical_source": "llm_raw",
+    "display": "机库",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条形蓝灰墙体和灰色拱形屋顶，整体像机库棚体"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "端面可见灰色矩形门板或入口，两侧有蓝灰色墙柱"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一端面同样可见灰色矩形面，支持端部大型入口判断"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "长轴方向连续拱顶和屋檐边线清晰，支持机库建筑判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "机库",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "机库",
+      "name": "机库",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "机库",
+    "工业建筑",
+    "拱形屋顶",
+    "端部门",
+    "蓝灰色",
+    "灰色",
+    "红色"
+  ],
+  "retrieval_profile": {
+    "description": "机库；类别：建筑/建筑物；属性：机库、工业建筑、拱形屋顶、端部门、蓝灰色、灰色、红色",
+    "terms": [
+      "机库",
+      "建筑",
+      "建筑物",
+      "工业建筑",
+      "拱形屋顶",
+      "端部门",
+      "蓝灰色",
+      "灰色",
+      "红色"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-hangar-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "416ab5408d5d624474858444382d4592e9daa1ee0649f9f4577e3155af2fa803"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,6 +1,6 @@
 # 3D-Layout 持久化后端
 
-场景、撤销栈、重做栈一起保存到 SQLite。刷新页面或切换场景后恢复完整工作区；人工编辑与 AI 编辑共用同一保存入口。
+场景内容以 `scenes/<id>/scene.json` 为权威来源；SQLite 只保存编辑历史、请求幂等记录和文件哈希等辅助元数据。刷新页面、切换场景或重新打开都读取文件最新内容；人工编辑、AI 编辑与直接改文件共用同一份场景数据。
 
 默认 AI 编辑任务现由后端调度并保存记录。刷新后自动重新连接，恢复对话、工具进度及待确认草稿；浏览器工具断线时等待重连。设计、边界及接口见 [AI 任务持久化与重连](../develop-guide/AI任务持久化与重连.md)。CoAgent 运行时仍独立于该任务服务。
 
@@ -43,15 +43,18 @@ npm.cmd run server
 
 ## 使用
 
-1. 第一次读取已有场景时，自动从 `scenes/<id>/scene.json` 初始化数据库。
+1. 场景内容始终从 `scenes/<id>/scene.json` 读取；数据库只记录编辑历史与文件哈希。
 2. 人工拖动松开、属性修改或 AI 事务提交后自动保存。拖动过程只在内存预览。
 3. 顶栏显示“保存中”“已保存”“离线待保存”“版本冲突”或“保存失败”。
-4. 刷新同一标签页后恢复场景、撤销历史和重做状态。未提交内容先写 IndexedDB，网络恢复后可重试。
-5. 遇到冲突，先“导出本地副本”，再按需“重新加载”；放弃本地修改前有确认。
+4. 刷新或重新打开后读取文件最新内容并恢复编辑历史。未提交内容先写 IndexedDB，网络恢复后可重试。
+5. 页面保持打开时，其他程序直接改文件会被自动检测并载入。轮询只做 `stat` 并复用按文件版本缓存的哈希与校验结论，只有文件签名或哈希变化时才拉取完整文档；重复轮询大场景不会反复全量解析。
+6. 遇到冲突，先“导出本地副本”，再按需“重新加载”；放弃本地修改前有确认。
 
 浏览器本地队列按标签页身份隔离。不要在待保存时清理站点数据或关闭标签页；关闭后新建标签页不保证自动找回原标签页队列。写入 IndexedDB 失败时保留内存副本并提示错误，应先导出。刷新前浏览器可能提示尚有未保存内容。
 
-“已保存”表示后端已确认。`scene.json` 是数据库的文件投影，兼容现有渲染绑定和导出插件；投影失败会显示提示，后续读取或提交时重试。场景进入数据库后，手改旧 `scene.json` 不会覆盖数据库；修改应通过界面或工作区 API 完成。
+“已保存”表示后端已确认写入场景文件。外部改动会在约 2.5 秒内被发现并载入（页面隐藏时约 10 秒），同时重置撤销/重做历史。文件暂时非法或缺失时保留当前画面并显示可恢复错误，修复后自动重新载入；不会用数据库旧副本覆盖或恢复。本标签页有未提交修改时，外部改动只提示冲突，不自动替换画面，也不会写回覆盖外部文件。
+
+`/state` 不写数据库：它报告“现在 GET 会得到哪个修订与哈希”。同一文件版本的校验结论按 `stat` 签名缓存，所以连续轮询对有效外改持续返回 `ok`、对非法文件持续返回 `invalid`，不会把缓存命中当作非法文件。真正提升修订发生在随后一次 GET。外部程序可以在任意时刻改文件，后端用提交前 `stat` 复核和哈希比对收窄冲突窗口，但与任意并发写入之间不可能做到完全事务化。
 
 ## API
 
@@ -61,10 +64,11 @@ npm.cmd run server
 |---|---|---|
 | GET | `/api/health` | 健康检查与数据库结构版本 |
 | GET | `/api/scenes` | 场景列表，自动发现新导入的场景目录 |
-| GET | `/api/workspaces/:id` | 返回 `{ revision, workspace, projectionError }` |
-| POST | `/api/workspaces/:id` | 原子提交文档和编辑历史 |
-| GET | `/api/workspaces/:id/history?before=100&limit=50` | 版本记录，按版本倒序；limit 为 1–100 |
-| POST | `/api/workspaces/:id/restore` | 将旧版本恢复为一个新版本 |
+| GET | `/api/workspaces/:id` | 返回 `{ revision, fileHash, external, workspace, projectionError }` |
+| GET | `/api/workspaces/:id/state` | 轻量变化探测 `{ revision, fileHash, status, error? }`；不返回文档 |
+| POST | `/api/workspaces/:id` | 原子提交文档和编辑历史；先开数据库事务，再原子替换场景文件 |
+| GET | `/api/workspaces/:id/history?before=100&limit=50` | 旧版快照记录（新版不再累积）；limit 为 1–100 |
+| POST | `/api/workspaces/:id/restore` | 从旧版快照恢复（仅旧数据库已有快照时可用） |
 | POST | `/api/log` | 保存 Agent Markdown 日志 `{ filename, content }` |
 | GET | `/api/log/list` | 列出 Agent 日志 |
 | POST | `/api/coagent-log` | 保存 CoAgent Markdown 日志 `{ filename, content }` |
@@ -87,7 +91,7 @@ npm.cmd run server
 
 `document` 应传完整 `SceneDocument`，上例的 `{}` 仅表示字段位置，不能直接提交。正常使用时由前端生成整个请求。
 
-响应示例：`{ "revision": 1, "projectionError": null }`。相同 `requestId` 和相同请求内容重试只返回原提交结果；相同 ID 不同内容或 `baseRevision` 过期返回 409。参数/历史不一致返回 400，跨来源写入返回 403，场景或版本不存在返回 404，请求超过 32 MiB 返回 413。
+响应示例：`{ "revision": 1, "fileHash": "…", "projectionError": null }`。相同 `requestId` 和相同请求内容重试只返回原提交结果；`baseRevision` 过期返回 409（`SCENE_REVISION_MISMATCH`），文件在读取后被外部修改返回 409（`SCENE_EXTERNAL_CHANGE`，响应带最新 `revision`/`fileHash`）。参数/历史不一致返回 400，跨来源写入返回 403，场景文件不存在返回 404（`SCENE_FILE_MISSING`），非法场景文件返回 409（`SCENE_FILE_INVALID`），请求超过 32 MiB 返回 413。
 
 恢复请求：
 
@@ -95,7 +99,7 @@ npm.cmd run server
 { "requestId": "another-uuid", "baseRevision": 8, "revision": 3 }
 ```
 
-恢复后产生版本 9，保留旧版本记录，新工作区撤销/重做栈为空。恢复接口当前供工具或程序调用，未增加版本管理页面。
+恢复后产生新版本，新工作区撤销/重做栈为空。新版不再保存每条完整快照（避免大场景撑大数据库），只有旧数据库已有快照的版本可恢复，否则返回 404 `SNAPSHOT_NOT_FOUND`。
 
 ## 数据与备份
 
@@ -105,11 +109,11 @@ npm.cmd run server
 .data/layout.sqlite-shm       SQLite 运行文件，不要手动删除
 .data/backups/                默认数据库备份目录
 assets/                      GLB、贴图和模型元数据
-scenes/<id>/scene.json        当前文档投影
+scenes/<id>/scene.json        场景内容（权威来源，原子替换）
 scenes/<id>/threejs/view.json 渲染配置
 ```
 
-数据库使用 `PRAGMA user_version` 管理结构迁移，当前为版本 1；高于服务支持版本的数据库会拒绝打开。版本记录保留完整工作区，资源引用覆盖当前文档和撤销/重做历史。本版不自动删除历史或模型，避免破坏恢复能力。
+数据库使用 `PRAGMA user_version` 管理结构迁移，当前为版本 2；高于服务支持版本的数据库会拒绝打开。升级时若旧数据库文档与场景文件一致，会沿用旧编辑历史；不一致时以文件为准，旧工作区备份到 `.data/migration-backups/`，且版本号提升使旧标签页的提交失效。本版不自动删除模型资源。
 
 运行在线数据库备份：
 
@@ -119,7 +123,7 @@ npm.cmd run backup
 npm.cmd run backup -- "D:\layout-backups"
 ```
 
-备份使用 SQLite Backup API，不能只复制运行中的主数据库文件来代替。数据库备份不包含 GLB、贴图、渲染配置和浏览器待提交队列。
+备份使用 SQLite Backup API，不能只复制运行中的主数据库文件来代替。数据库备份只包含编辑历史与请求幂等元数据，**不包含场景内容**；场景恢复以 `scenes/` 为准，数据库备份不包含 GLB、贴图、渲染配置和浏览器待提交队列。
 
 完整备份建议：等待“已保存”，停止所有写入进程，备份数据库及 `assets/`、`scenes/`。恢复时关闭 Vite、独立服务和导入插件，另存现有 `.data/` 后，用备份替换 `.data/layout.sqlite`，移走旧数据库配套的 `-wal`、`-shm` 文件，再恢复同批资源和场景目录，最后启动并检查场景、历史及模型加载。
 
@@ -128,6 +132,7 @@ npm.cmd run backup -- "D:\layout-backups"
 ```powershell
 npm.cmd run test:backend
 npm.cmd run test:backend-browser
+node ../server/tests/scene-file-browser.mjs   # 文件权威与实时同步浏览器验收
 npm.cmd run test:coagent
 npm.cmd run build
 ```

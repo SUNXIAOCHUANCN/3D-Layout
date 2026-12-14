@@ -139,7 +139,21 @@ export type SceneLight = LightProperties & (
     }
 )
 
+export interface SemanticNode {
+  id: string
+  name?: string
+  type?: string
+  areas?: SemanticNode[]
+  blocks?: SemanticNode[]
+  groups?: SemanticNode[]
+  objects?: string[]
+  substrate?: string[] | {id: string; name?: string; objects: string[]}
+  unassigned?: string[]
+  [key: string]: unknown
+}
+
 export interface SceneDocument {
+  semanticTree?: SemanticNode
   meta: SceneMeta
   environment: SceneEnvironment
   assets: SceneAsset[]

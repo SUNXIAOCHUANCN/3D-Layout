@@ -1,0 +1,145 @@
+{
+  "name": "住宅房屋",
+  "object_label": {
+    "raw": "住宅房屋",
+    "raw_source": "llm",
+    "canonical": "房屋",
+    "canonical_source": "taxonomy_normalization",
+    "display": "住宅房屋",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色下层墙体、黄色上层墙体、深灰坡屋顶、窗户、大型开口和支撑柱，符合住宅房屋。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见屋顶烟囱、上层窗户、下层大开口和悬挑屋檐，支持房屋判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧墙上的多扇窗、门、坡屋顶和烟囱，符合居住建筑外观。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧门窗、山墙、烟囱和车库式开口，支持住宅房屋识别。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "住宅房屋",
+      "subtype": "独栋住宅",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "房屋"
+    ],
+    "leaf": "房屋",
+    "status": "matched",
+    "confidence": 0.98,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "住宅房屋",
+      "name": "住宅房屋",
+      "category_path": [
+        "建筑",
+        "房屋"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "房屋"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色墙体",
+    "黄色上层墙体",
+    "深灰色坡屋顶",
+    "多窗",
+    "烟囱",
+    "车库开口",
+    "悬挑屋檐",
+    "住宅用途"
+  ],
+  "retrieval_profile": {
+    "description": "住宅房屋；类别：建筑/房屋；属性：橙色墙体、黄色上层墙体、深灰色坡屋顶、多窗、烟囱、车库开口、悬挑屋檐、住宅用途",
+    "terms": [
+      "住宅房屋",
+      "房屋",
+      "建筑",
+      "橙色墙体",
+      "黄色上层墙体",
+      "深灰色坡屋顶",
+      "多窗",
+      "烟囱",
+      "车库开口",
+      "悬挑屋檐",
+      "住宅用途",
+      "独栋住宅"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/house-10",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "319db4391753da73275d6cf1477c795ea4ef0e4d6ef51ec1f10071a206091634"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

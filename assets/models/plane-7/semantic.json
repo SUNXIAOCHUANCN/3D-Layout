@@ -1,0 +1,142 @@
+{
+  "name": "喷气式客机",
+  "object_label": {
+    "raw": "喷气式客机",
+    "raw_source": "llm",
+    "canonical": "喷气式客机",
+    "canonical_source": "llm_raw",
+    "display": "喷气式客机",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见蓝色细长机身、灰色后掠主翼与尾翼，机身侧面有一排舷窗，机腹下有起落架轮。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "机头驾驶舱窗、机身舷窗、翼下圆筒发动机和尾翼均可见，支持客机判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧可见机头、舷窗、翼下发动机、起落架和后掠翼，结构一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见蓝色机身、灰色后掠翼、尾翼、翼尖红色标记和机腹起落架，未见与客机冲突的部件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "喷气式客机",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "客机",
+      "subtype": "喷气式客机",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.0,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "客机",
+      "name": "喷气式客机",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "蓝色机身",
+    "灰色机翼",
+    "白色舷窗带",
+    "黑色驾驶舱窗",
+    "红色翼尖",
+    "喷气发动机",
+    "起落架",
+    "后掠翼",
+    "航空运输"
+  ],
+  "retrieval_profile": {
+    "description": "喷气式客机；属性：蓝色机身、灰色机翼、白色舷窗带、黑色驾驶舱窗、红色翼尖、喷气发动机、起落架、后掠翼、航空运输",
+    "terms": [
+      "喷气式客机",
+      "蓝色机身",
+      "灰色机翼",
+      "白色舷窗带",
+      "黑色驾驶舱窗",
+      "红色翼尖",
+      "喷气发动机",
+      "起落架",
+      "后掠翼",
+      "航空运输",
+      "客机"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/plane-7",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "6c0c5f3d00550856119da68265167eb9fa4a54318b461994c5e818bf50c485a1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 2,
+      "corrected": true,
+      "errors_before_success": [
+        "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+      ]
+    },
+    "normalization_issues": [],
+    "recovery": "corrected-retry"
+  }
+}

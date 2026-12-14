@@ -1,0 +1,148 @@
+{
+  "name": "道路桥端",
+  "object_label": {
+    "raw": "道路桥端",
+    "raw_source": "llm",
+    "canonical": "道路桥端",
+    "canonical_source": "llm_raw",
+    "display": "道路桥端",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.87,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条深灰路面、白色车道线、近端浅灰桥台和向下支撑，远端有斜向翼墙。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍可见长条路面、白色标线、端部翼墙和近端桥台支撑。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧视可见桥面厚度、深色侧梁或底面，以及端部斜向挡墙。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧可见长条桥体侧面、端部桥台和翼墙结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路桥端",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路桥端",
+      "subtype": "桥台端部",
+      "appearance_motifs": [
+        "道路桥面",
+        "混凝土桥台"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.8,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路桥端",
+      "name": "道路桥端",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色路面",
+    "浅灰色混凝土桥台",
+    "白色车道线",
+    "道路桥端构件",
+    "桥台支撑"
+  ],
+  "retrieval_profile": {
+    "description": "道路桥端；类别：建筑/构件；属性：深灰色路面、浅灰色混凝土桥台、白色车道线、道路桥端构件、桥台支撑",
+    "terms": [
+      "道路桥端",
+      "建筑",
+      "构件",
+      "深灰色路面",
+      "浅灰色混凝土桥台",
+      "白色车道线",
+      "道路桥端构件",
+      "桥台支撑",
+      "桥台端部",
+      "道路桥面",
+      "混凝土桥台"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-bridge-end",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "6db1da04899eabbd81dd530ddb8c9d60c83b03394dc1bbf74b32d3745808d94e"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

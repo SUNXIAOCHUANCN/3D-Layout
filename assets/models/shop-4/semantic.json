@@ -1,0 +1,147 @@
+{
+  "name": "小商店",
+  "object_label": {
+    "raw": "小商店",
+    "raw_source": "llm",
+    "canonical": "小商店",
+    "canonical_source": "llm_raw",
+    "display": "小商店",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色墙面、多扇深灰窗、门洞、橙白条纹遮阳棚和屋顶设备，符合小商店外观"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两扇带窗台的窗户、黄色侧墙和门面遮阳棚，支持商店门面判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色背侧墙面、平屋顶设备和边缘露出的橙红遮阳棚，支持同一建筑资产"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一面窗户、门洞、屋顶矩形凸起和圆形管口，支持小商店判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "商店",
+      "subtype": "街边小店",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.94,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "商店",
+      "name": "小商店",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色墙体",
+    "灰色平屋顶",
+    "深灰色门窗",
+    "橙白条纹遮阳棚",
+    "绿色底边",
+    "浅灰色立柱边框",
+    "屋顶通风设备",
+    "商店建筑"
+  ],
+  "retrieval_profile": {
+    "description": "小商店；类别：建筑/建筑物；属性：黄色墙体、灰色平屋顶、深灰色门窗、橙白条纹遮阳棚、绿色底边、浅灰色立柱边框、屋顶通风设备、商店建筑",
+    "terms": [
+      "小商店",
+      "建筑",
+      "建筑物",
+      "黄色墙体",
+      "灰色平屋顶",
+      "深灰色门窗",
+      "橙白条纹遮阳棚",
+      "绿色底边",
+      "浅灰色立柱边框",
+      "屋顶通风设备",
+      "商店建筑",
+      "商店",
+      "街边小店"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/shop-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "5e1ef350879d986571a23d927117a5afbf3970b6c3689844a95d81687b67597d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

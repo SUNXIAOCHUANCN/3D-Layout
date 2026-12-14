@@ -1,0 +1,148 @@
+{
+  "name": "道路片段",
+  "object_label": {
+    "raw": "道路片段",
+    "raw_source": "llm",
+    "canonical": "道路片段",
+    "canonical_source": "llm_raw",
+    "display": "道路片段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰路面、中央白色虚线和两侧浅色路肩，支持道路片段判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反斜视角仍可见长条路面、白色中心虚线和边缘带。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓保持扁平长方形铺地，中央虚线沿长轴排列。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见同一段道路的深灰铺装面、白色虚线和浅色路肩。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路片段",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路片段",
+      "subtype": "带中心虚线的道路片段",
+      "appearance_motifs": [
+        "沥青路面",
+        "车道虚线",
+        "路肩"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.75,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路片段",
+      "name": "道路片段",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "道路/路面",
+    "深灰色路面",
+    "白色车道虚线",
+    "浅灰褐色路肩",
+    "扁平铺地",
+    "直线道路片段"
+  ],
+  "retrieval_profile": {
+    "description": "道路片段；类别：其他；属性：道路/路面、深灰色路面、白色车道虚线、浅灰褐色路肩、扁平铺地、直线道路片段",
+    "terms": [
+      "道路片段",
+      "其他",
+      "道路/路面",
+      "深灰色路面",
+      "白色车道虚线",
+      "浅灰褐色路肩",
+      "扁平铺地",
+      "直线道路片段",
+      "带中心虚线的道路片段",
+      "沥青路面",
+      "车道虚线",
+      "路肩"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "82f0a6afdb2af13f0a2f3c1ed2bcea1dd6f2e8070eb8dbc21a9a98219d59738d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

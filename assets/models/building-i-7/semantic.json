@@ -1,0 +1,159 @@
+{
+  "name": "高层建筑",
+  "object_label": {
+    "raw": "高层建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "高层建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色塔楼立面、深灰网格窗和平屋顶，支持高层建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧可见大面积规则窗格和蓝绿色竖向带，符合楼宇立面结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见蓝绿色与黄色外墙分区、横向窗带和屋顶块状结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见多层横向窗带、黄色侧墙和深灰屋顶，支持高层建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑",
+      "subtype": "高层塔楼",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.97,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "建筑",
+      "name": "高层建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑"
+        ],
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体对应多个词表节点，需要消歧",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色",
+    "蓝绿色",
+    "深灰色",
+    "高层建筑",
+    "规则窗格",
+    "平屋顶",
+    "玻璃幕墙"
+  ],
+  "retrieval_profile": {
+    "description": "高层建筑；类别：建筑/建筑物；属性：黄色、蓝绿色、深灰色、高层建筑、规则窗格、平屋顶、玻璃幕墙",
+    "terms": [
+      "高层建筑",
+      "建筑物",
+      "建筑",
+      "黄色",
+      "蓝绿色",
+      "深灰色",
+      "规则窗格",
+      "平屋顶",
+      "玻璃幕墙",
+      "高层塔楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-i-7",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "2e2092cf84f604b26320932e547c1d74b28f759756aa3f0c38f643089ab08acd"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体对应多个词表节点，需要消歧"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

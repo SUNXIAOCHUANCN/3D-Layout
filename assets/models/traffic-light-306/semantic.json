@@ -1,0 +1,147 @@
+{
+  "name": "交通信号灯",
+  "object_label": {
+    "raw": "交通信号灯",
+    "raw_source": "llm",
+    "canonical": "交通信号灯",
+    "canonical_source": "llm_raw",
+    "display": "交通信号灯",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见细长灰色立杆、顶部三色灯箱和底部方形基座，符合交通信号灯整体结构。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见立杆顶部弯折成横向悬臂，末端连接三色灯箱，支持悬臂式交通信号灯判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面可见红黄绿三色灯面上下排列，支持交通灯灯头判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧可见横向悬臂连接灯箱与立杆，未见单一灯具或牌面，支持交通信号灯判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "交通信号灯",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "交通信号灯",
+      "subtype": "悬臂式交通信号灯",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "交通信号灯",
+      "name": "交通信号灯",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "红色",
+    "黄色",
+    "绿色",
+    "三色灯组",
+    "悬臂杆",
+    "方形底座",
+    "交通指示用途",
+    "道路设施"
+  ],
+  "retrieval_profile": {
+    "description": "交通信号灯；类别：道具；属性：灰色、红色、黄色、绿色、三色灯组、悬臂杆、方形底座、交通指示用途、道路设施",
+    "terms": [
+      "交通信号灯",
+      "道具",
+      "灰色",
+      "红色",
+      "黄色",
+      "绿色",
+      "三色灯组",
+      "悬臂杆",
+      "方形底座",
+      "交通指示用途",
+      "道路设施",
+      "悬臂式交通信号灯"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/traffic-light-306",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "0adfa4ee1d3d522144401793d9b8ccac49698e5949a55215f72ea2f5f468fe57"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

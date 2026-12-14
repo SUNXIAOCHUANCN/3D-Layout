@@ -1,0 +1,145 @@
+{
+  "name": "高架道路段",
+  "object_label": {
+    "raw": "高架道路段",
+    "raw_source": "llm",
+    "canonical": "高架道路段",
+    "canonical_source": "llm_raw",
+    "display": "高架道路段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见折线形狭长路面、连续边缘和下方支柱，支持高架道路段判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反斜角见路面连续转折及多根支撑柱，支持同一道路段。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见折线末端、带状通行面和沿边支撑柱，未见床面或屏幕支架结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "低斜视角下可见路面宽度、边缘和支柱，符合架空道路构件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "高架道路段",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "高架道路段",
+      "subtype": "折线形高架道路段",
+      "appearance_motifs": [
+        "折线形路面"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "高架道路段",
+      "name": "高架道路段",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰色",
+    "高架道路",
+    "折线形路面",
+    "道路通行"
+  ],
+  "retrieval_profile": {
+    "description": "高架道路段；类别：建筑/构件；属性：深灰色、浅灰色、高架道路、折线形路面、道路通行",
+    "terms": [
+      "高架道路段",
+      "建筑",
+      "构件",
+      "深灰色",
+      "浅灰色",
+      "高架道路",
+      "折线形路面",
+      "道路通行",
+      "折线形高架道路段"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-up",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "688c7874743822dab5a8207e4079656ca381f1325b0cb4c608abbdba2842275a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

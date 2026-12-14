@@ -235,7 +235,13 @@ export const AssetInstance = memo(function AssetInstance(props: { asset: SceneAs
           bus.emit('asset:clicked', { assetId: asset.id, additive: e.nativeEvent.shiftKey || e.nativeEvent.ctrlKey || e.nativeEvent.metaKey })
         } : undefined}
         onPointerOver={interactive ? () => (document.body.style.cursor = 'pointer') : undefined}
-        onPointerOut={interactive ? () => (document.body.style.cursor = 'auto') : undefined}
+        onPointerMove={interactive ? e => {
+          if (e.intersections[0]?.object === e.object) bus.emit('tree:hover', { id: asset.id })
+        } : undefined}
+        onPointerOut={interactive ? () => {
+          document.body.style.cursor = 'auto'
+          bus.emit('tree:hover', { id: null })
+        } : undefined}
       >
         {asset.group ? null : asset.shape ? <BuildShape asset={asset} ghost={ghost} selected={selected} /> : asset.terrain ? <TerrainModel terrain={asset.terrain} material={asset.materialOverride} /> : meta ? (
           glbSource ? (

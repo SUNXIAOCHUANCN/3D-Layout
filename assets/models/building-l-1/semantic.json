@@ -1,0 +1,135 @@
+{
+  "name": "高层塔楼",
+  "object_label": {
+    "raw": "高层塔楼",
+    "raw_source": "llm",
+    "canonical": "高层塔楼",
+    "canonical_source": "llm_raw",
+    "display": "高层塔楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见细高塔身、规则窗格、暗红竖向边框和平顶，支持高层塔楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧立面同样呈现连续网格窗格与顶部平台，支持建筑物判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见相同塔式轮廓和窗格立面，底部侧面有小突起但不改变建筑身份。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "第四面仍为连续窗格和竖向边框，未见与家具、电子设备或车辆相符的功能部件。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "高层塔楼",
+      "subtype": "塔楼",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "高层塔楼",
+      "name": "高层塔楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "建筑用途",
+    "高层塔楼",
+    "深灰色",
+    "暗红色",
+    "规则窗格立面",
+    "平顶"
+  ],
+  "retrieval_profile": {
+    "description": "高层塔楼；类别：建筑/建筑物；属性：建筑用途、高层塔楼、深灰色、暗红色、规则窗格立面、平顶",
+    "terms": [
+      "高层塔楼",
+      "建筑",
+      "建筑物",
+      "建筑用途",
+      "深灰色",
+      "暗红色",
+      "规则窗格立面",
+      "平顶",
+      "塔楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-l-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "193ee5f0dcf63bb8dcd4d4a888c1cf454ce03fb0df0e5514d3212a0e1c5e4f3b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

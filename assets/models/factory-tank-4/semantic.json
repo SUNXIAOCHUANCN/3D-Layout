@@ -1,0 +1,157 @@
+{
+  "name": "双联工业储罐",
+  "object_label": {
+    "raw": "双联工业储罐",
+    "raw_source": "llm",
+    "canonical": "双联工业储罐",
+    "canonical_source": "llm_raw",
+    "display": "双联工业储罐",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两个并列灰色卧式罐体、顶部圆形盖、橙色弯管和黄色条带，支持双联工业储罐判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色弯管位于罐体一侧，黄色条带和深灰支架清晰，支持工业罐体设备判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两个罐体端面及顶部多个圆形盖，确认并列双罐结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色弯管位于两罐上方一侧，矩形底座承托双罐，支持整体设备判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "双联工业储罐",
+      "parent_path": [
+        "道具",
+        "容器"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工业储罐",
+      "subtype": "卧式双罐并列式",
+      "appearance_motifs": [
+        "双罐并列",
+        "黄色条带",
+        "橙色弯管",
+        "圆形罐盖",
+        "矩形底座"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具",
+      "容器"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.76,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工业储罐",
+      "name": "双联工业储罐",
+      "category_path": [
+        "道具",
+        "容器"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色主体",
+    "黄色条带",
+    "橙色管道",
+    "深灰色底座",
+    "双罐并列",
+    "圆形罐盖",
+    "工业储罐",
+    "工厂设备"
+  ],
+  "retrieval_profile": {
+    "description": "双联工业储罐；类别：道具/容器；属性：灰色主体、黄色条带、橙色管道、深灰色底座、双罐并列、圆形罐盖、工业储罐、工厂设备",
+    "terms": [
+      "双联工业储罐",
+      "道具",
+      "容器",
+      "灰色主体",
+      "黄色条带",
+      "橙色管道",
+      "深灰色底座",
+      "双罐并列",
+      "圆形罐盖",
+      "工业储罐",
+      "工厂设备",
+      "卧式双罐并列式",
+      "橙色弯管",
+      "矩形底座"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-tank-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "11b5e3be0091583545a53692da2d5aaf1b74094c1459f9abc5c01e7f200f6989"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

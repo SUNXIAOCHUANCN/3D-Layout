@@ -1,0 +1,146 @@
+{
+  "name": "道路转角铺面",
+  "object_label": {
+    "raw": "道路转角铺面",
+    "raw_source": "llm",
+    "canonical": "道路转角铺面",
+    "canonical_source": "llm_raw",
+    "display": "道路转角铺面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰色矩形铺面与灰褐色L形地面相接，中间有窄边过渡。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰铺面从灰褐色地面一侧伸出，形成分支转角关系。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰褐色地面呈L形转角包围深灰色铺面。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰铺面与灰褐色地面通过窄边连续连接。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路转角铺面",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路转角铺面",
+      "subtype": "内侧转角",
+      "appearance_motifs": [
+        "L形转角"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路转角铺面",
+      "name": "道路转角铺面",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "道路转角铺面",
+    "L形转角",
+    "深灰色",
+    "灰褐色",
+    "窄边过渡带",
+    "薄片铺地"
+  ],
+  "retrieval_profile": {
+    "description": "道路转角铺面；类别：建筑/构件；属性：道路转角铺面、L形转角、深灰色、灰褐色、窄边过渡带、薄片铺地",
+    "terms": [
+      "道路转角铺面",
+      "建筑",
+      "构件",
+      "L形转角",
+      "深灰色",
+      "灰褐色",
+      "窄边过渡带",
+      "薄片铺地",
+      "内侧转角"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-branch-corner-in-26-tris",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "85339900c8f7b49f744eba759a430b55cf73debaaea550208cf975b983e6886e"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

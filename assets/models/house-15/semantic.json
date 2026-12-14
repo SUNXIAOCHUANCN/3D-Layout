@@ -1,0 +1,165 @@
+{
+  "name": "红色坡屋顶房屋",
+  "object_label": {
+    "raw": "红色坡屋顶房屋",
+    "raw_source": "llm",
+    "canonical": "房屋",
+    "canonical_source": "taxonomy_normalization",
+    "display": "红色坡屋顶房屋",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红色长墙、深灰坡屋顶、山墙、多扇窗和入口白色柱廊，支持房屋判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧入口柱廊、窗户、山墙和屋顶烟囱，支持房屋判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧墙连续窗户、坡屋顶和烟囱，支持房屋判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧长墙、多扇窗、山墙和烟囱，支持房屋判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "房屋",
+      "subtype": "住宅",
+      "appearance_motifs": [
+        "坡屋顶",
+        "门廊",
+        "烟囱",
+        "长条形住宅"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "房屋"
+    ],
+    "leaf": "房屋",
+    "status": "matched",
+    "confidence": 0.97,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "房屋",
+      "name": "红色坡屋顶房屋",
+      "category_path": [
+        "建筑",
+        "房屋"
+      ],
+      "primary_paths": [
+        [
+          "建筑",
+          "房屋"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "房屋"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "红色墙体",
+    "深灰色屋顶",
+    "坡屋顶",
+    "住宅建筑",
+    "门廊",
+    "窗户",
+    "烟囱",
+    "白色立柱",
+    "黄色窗台"
+  ],
+  "retrieval_profile": {
+    "description": "红色坡屋顶房屋；类别：建筑/房屋；属性：红色墙体、深灰色屋顶、坡屋顶、住宅建筑、门廊、窗户、烟囱、白色立柱、黄色窗台",
+    "terms": [
+      "红色坡屋顶房屋",
+      "房屋",
+      "建筑",
+      "红色墙体",
+      "深灰色屋顶",
+      "坡屋顶",
+      "住宅建筑",
+      "门廊",
+      "窗户",
+      "烟囱",
+      "白色立柱",
+      "黄色窗台",
+      "住宅",
+      "长条形住宅"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/house-15",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "95904875166406d6de2b80c7c33f42dfc2ccb2d80c667885738cd5674427d594"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

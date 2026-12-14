@@ -1,0 +1,149 @@
+{
+  "name": "方形水面",
+  "object_label": {
+    "raw": "方形水面",
+    "raw_source": "llm",
+    "canonical": "方形水面",
+    "canonical_source": "llm_raw",
+    "display": "方形水面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见单一深蓝色四边形平面，无支架、边框或厚度，支持水面平面判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为规则四边形平面，未见立体部件或屏幕支架"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续蓝色表面，未见箱体厚度、床面结构或岸线"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "各方向轮廓一致，符合单一水平水面铺片"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "方形水面",
+      "parent_path": [
+        "自然物"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "水面",
+      "subtype": "河流平面",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "自然物"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "水面",
+      "name": "方形水面",
+      "category_path": [
+        "自然物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深蓝色",
+    "方形平面",
+    "场景水面",
+    "无立体部件"
+  ],
+  "retrieval_profile": {
+    "description": "方形水面；类别：自然物；属性：深蓝色、方形平面、场景水面、无立体部件",
+    "terms": [
+      "方形水面",
+      "自然物",
+      "深蓝色",
+      "方形平面",
+      "场景水面",
+      "无立体部件",
+      "水面",
+      "河流平面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/square-water-river-1x1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c372cac87a580cb34115b7cfb9a36fb4b4eaac6eaaddec1964796de50ad545e0"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "visualStyle",
+        "issue": "missing",
+        "result": null
+      },
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

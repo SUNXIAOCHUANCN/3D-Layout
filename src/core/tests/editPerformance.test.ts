@@ -7,7 +7,7 @@ import { createAssetTreeSelector, createLightTreeSelector } from '../sceneStruct
 import { dataEqual } from '../dataEqual'
 import type { SceneAsset, SceneDocument } from '../types'
 
-vi.mock('../persistence', () => ({ queueWorkspace: vi.fn(), openWorkspace: vi.fn(), flushWorkspace: vi.fn() }))
+vi.mock('../persistence', () => ({ queueWorkspace: vi.fn(), openWorkspace: vi.fn(), flushWorkspace: vi.fn(), setEditInteraction: vi.fn(), hasLocalChanges: vi.fn(() => false) }))
 
 const asset = (id: string): SceneAsset => ({ id, ref: 'builtin/box', transform: { position: [0, 0, 0], rotation: [0, 0, 0] } })
 const document = (): SceneDocument => ({

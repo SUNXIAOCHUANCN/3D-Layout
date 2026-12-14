@@ -6,6 +6,7 @@ import { createRecordings } from './recordings.mjs'
 import { createBuildLibrary } from './build-library.mjs'
 import { createAgentRecording } from './agent-recording.mjs'
 import { createObservationApi } from './visual-observer/service.mjs'
+import { createLayoutMapApi } from './layout-map/service.mjs'
 
 const MAX_BODY = 32 * 1024 * 1024
 const LOG_NAME = /^log\d{14}-[^<>:"/\\|?*\u0000-\u001f]+\.md$/
@@ -86,10 +87,13 @@ export function createWorkspaceApi(root) {
   const library = createBuildLibrary(root)
   const agentRecording = createAgentRecording(root)
   const observation = createObservationApi(root)
+  // 场景地图模块（/api/layout-map/*）：与 visual-observer 完全并行的独立链路
+  const layoutMap = createLayoutMapApi(root)
   const handler = (req, res, next) => {
     if (observation.handle(req, res)) return
+    if (layoutMap.handle(req, res)) return
     const url = new URL(req.url, 'http://localhost')
-    const match = url.pathname.match(/^\/api\/workspaces\/([^/]+)(?:\/(history|restore))?$/)
+    const match = url.pathname.match(/^\/api\/workspaces\/([^/]+)(?:\/(history|restore|state))?$/)
     const logRoute = ['/api/log', '/api/log/list', '/api/coagent-log'].includes(url.pathname)
     const taskRoute = url.pathname.match(/^\/api\/tasks(?:\/([\w-]+)(?:\/(attach|result|verdict|cancel|retry|clear|lease))?)?$/)
     const recordingRoute = url.pathname.match(/^\/api\/recordings\/([a-zA-Z0-9_-]{1,100})(?:\/([a-f0-9-]{36})(?:\/(start|batch|finish|visibility))?)?$/)
@@ -170,20 +174,24 @@ export function createWorkspaceApi(root) {
       if (!match) throw new ApiError(405, '不支持的方法')
       const [, id, action] = match
       if (req.method === 'GET' && !action) return send(200, repository.get(id))
+      if (req.method === 'GET' && action === 'state') return send(200, repository.state(id))
       if (req.method === 'GET' && action === 'history') {
         const before = Number(url.searchParams.get('before') ?? Number.MAX_SAFE_INTEGER)
         const limit = Number(url.searchParams.get('limit') ?? 50)
         if (!Number.isSafeInteger(before) || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw new ApiError(400, '非法分页参数')
         return send(200, { items: repository.history(id, before, limit) })
       }
-      if (req.method !== 'POST' || action === 'history') throw new ApiError(405, '不支持的方法')
+      if (req.method !== 'POST' || action === 'history' || action === 'state') throw new ApiError(405, '不支持的方法')
       requireWrite(req)
       const input = await body(req)
       send(200, action === 'restore' ? repository.restore(id, input) : repository.commit(id, input))
     })().catch(error => {
       if (!error.status) console.error('[workspace]', error)
-      send(error.status ?? 500, { error: error.status ? error.message : '服务内部错误，请查看日志' })
+      const payload = { error: error.status ? error.message : '服务内部错误，请查看日志' }
+      if (error.code) payload.code = error.code
+      if (error.extra) Object.assign(payload, error.extra)
+      send(error.status ?? 500, payload)
     })
   }
-  return { handler, close: () => { observation.close();agentRecording.close();tasks.close();repository.close() }, repository }
+  return { handler, close: () => { observation.close();layoutMap.close();agentRecording.close();tasks.close();repository.close() }, repository }
 }

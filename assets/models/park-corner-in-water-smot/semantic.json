@@ -1,0 +1,140 @@
+{
+  "name": "公园水景角落地面",
+  "object_label": {
+    "raw": "公园水景角落地面",
+    "raw_source": "llm",
+    "canonical": "公园水景角落地面",
+    "canonical_source": "llm_raw",
+    "display": "公园水景角落地面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.76,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰方形地面、深灰弧形边和青蓝色平面水域，支持公园水景角落地面判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见弧形边从地面中弯出且具有厚度，青蓝色区域位于边的一侧，支持池边水景结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面可见深灰矮边呈折线弧形，后方青蓝色区域被部分围住，支持水景角落判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向可见青蓝色区域延伸出灰色地面边缘，深灰弧形边连接两侧，支持同一水景边角组件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园水景角落地面",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园水景角落地面",
+      "subtype": "弧形池边水景地面",
+      "appearance_motifs": [
+        "弧形池边",
+        "青蓝色水面",
+        "灰色铺地"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.58,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园水景角落地面",
+      "name": "公园水景角落地面",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "深灰色",
+    "青蓝色",
+    "公园水景地面组件",
+    "弧形池边",
+    "平面铺地"
+  ],
+  "retrieval_profile": {
+    "description": "公园水景角落地面；属性：灰色、深灰色、青蓝色、公园水景地面组件、弧形池边、平面铺地",
+    "terms": [
+      "公园水景角落地面",
+      "灰色",
+      "深灰色",
+      "青蓝色",
+      "公园水景地面组件",
+      "弧形池边",
+      "平面铺地",
+      "弧形池边水景地面",
+      "青蓝色水面",
+      "灰色铺地"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-corner-in-water-smot",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "99dcc091b56e0294bfe7215b22d6b13972439a885fbd8dbbfd7db3e5f78b9320"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

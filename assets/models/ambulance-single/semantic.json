@@ -1,0 +1,148 @@
+{
+  "name": "救护车",
+  "object_label": {
+    "raw": "救护车",
+    "raw_source": "llm",
+    "canonical": "救护车",
+    "canonical_source": "llm_raw",
+    "display": "救护车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.98,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见后部双开门、车顶红十字、红蓝警灯、侧窗、车轮和红色侧条纹，支持救护车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前脸格栅、挡风玻璃、红蓝警灯、车顶红十字、侧窗和车轮，支持救护车判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见驾驶室前脸、侧窗、车顶红十字、警灯、红色侧条纹和车轮，支持救护车判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见后门、车顶红十字、警灯、红色侧条纹和车轮，支持救护车判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "救护车",
+      "subtype": "厢式救护车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.99,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "救护车",
+      "name": "救护车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "白色",
+    "红色",
+    "蓝色",
+    "深灰色",
+    "黑色",
+    "医疗救援",
+    "厢式高顶车身",
+    "车轮",
+    "车窗",
+    "红色十字标识",
+    "红蓝警灯",
+    "前格栅和保险杠"
+  ],
+  "retrieval_profile": {
+    "description": "救护车；类别：车辆/汽车；属性：白色、红色、蓝色、深灰色、黑色、医疗救援、厢式高顶车身、车轮、车窗、红色十字标识、红蓝警灯、前格栅和保险杠",
+    "terms": [
+      "救护车",
+      "车辆",
+      "汽车",
+      "白色",
+      "红色",
+      "蓝色",
+      "深灰色",
+      "黑色",
+      "医疗救援",
+      "厢式高顶车身",
+      "车轮",
+      "车窗",
+      "红色十字标识",
+      "红蓝警灯",
+      "前格栅和保险杠",
+      "厢式救护车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/ambulance-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "4d7baf057eacac3ad91a192a28f44b4c1c9759cbc480b5055f19f82de6484943"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

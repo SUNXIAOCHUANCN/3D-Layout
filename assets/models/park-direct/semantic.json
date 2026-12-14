@@ -1,0 +1,147 @@
+{
+  "name": "公园地面铺装",
+  "object_label": {
+    "raw": "公园地面铺装",
+    "raw_source": "llm",
+    "canonical": "公园地面铺装",
+    "canonical_source": "llm_raw",
+    "display": "公园地面铺装",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色平面、灰色平面和中间深灰长条，支持公园地面铺装判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍见绿色草地与灰色铺装并列，长条沿边界延伸。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两片平面低矮铺开，深灰条位于交界处，无立体家具结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色与灰色区域由长条分隔，整体为地面片。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园地面铺装",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园地面铺装",
+      "subtype": "草地步道地面",
+      "appearance_motifs": [
+        "草地",
+        "灰色步道",
+        "路缘分隔条"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.55,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园地面铺装",
+      "name": "公园地面铺装",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "灰色",
+    "深灰色",
+    "草地",
+    "步道铺装",
+    "路缘分隔条",
+    "公园地面"
+  ],
+  "retrieval_profile": {
+    "description": "公园地面铺装；属性：绿色、灰色、深灰色、草地、步道铺装、路缘分隔条、公园地面",
+    "terms": [
+      "公园地面铺装",
+      "绿色",
+      "灰色",
+      "深灰色",
+      "草地",
+      "步道铺装",
+      "路缘分隔条",
+      "公园地面",
+      "草地步道地面",
+      "灰色步道"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-direct",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "133c5c174e741bca094859766ac42a9d379809231d89fa36a0225db6079e9d64"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

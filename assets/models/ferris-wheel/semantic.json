@@ -1,0 +1,145 @@
+{
+  "name": "摩天轮",
+  "object_label": {
+    "raw": "摩天轮",
+    "raw_source": "llm",
+    "canonical": "摩天轮",
+    "canonical_source": "llm_raw",
+    "display": "摩天轮",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见竖直圆形轮盘、绿色辐条、多个悬挂座舱和蓝色A字形支架，支持摩天轮判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮盘另一侧仍可见座舱沿外缘分布，蓝色支架支撑中心轴。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从背面可见轮圈、辐条和座舱位置保持一致，支持同一摩天轮资产。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见轮盘外缘座舱、中心轴、蓝色支腿和深灰色底座，符合摩天轮结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "摩天轮",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "摩天轮",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "摩天轮",
+      "name": "摩天轮",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "摩天轮",
+    "游乐设施",
+    "黄色轮圈",
+    "蓝色支架",
+    "红色内圈",
+    "绿色辐条",
+    "彩色座舱",
+    "深灰色底座",
+    "A字形支架"
+  ],
+  "retrieval_profile": {
+    "description": "摩天轮；类别：其他；属性：摩天轮、游乐设施、黄色轮圈、蓝色支架、红色内圈、绿色辐条、彩色座舱、深灰色底座、A字形支架",
+    "terms": [
+      "摩天轮",
+      "其他",
+      "游乐设施",
+      "黄色轮圈",
+      "蓝色支架",
+      "红色内圈",
+      "绿色辐条",
+      "彩色座舱",
+      "深灰色底座",
+      "A字形支架"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Cartoon",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/ferris-wheel",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "5325aead22b5b4c6f7f1e5c12bcea7efe9dbfe8adb02e09d5bb5fcefb0e8c790"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

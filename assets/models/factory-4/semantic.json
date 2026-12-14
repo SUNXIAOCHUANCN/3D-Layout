@@ -1,0 +1,154 @@
+{
+  "name": "工厂建筑",
+  "object_label": {
+    "raw": "工厂建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "工厂建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.74,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色矩形主体、深灰平顶、绿色包边、两根竖直灰管和侧面长槽，支持工厂建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见相连的两个矩形平台、高塔状体块和侧面通风槽，支持厂房或工业建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色圆管、灰色底座带和多个平顶平台，支持工厂建筑判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见高方形塔体、绿色屋顶边、深灰顶面和侧面长条开口，支持工厂建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工厂建筑",
+      "parent_path": [
+        "建筑"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂建筑",
+      "subtype": "厂房",
+      "appearance_motifs": [
+        "工厂造型",
+        "通风管道",
+        "平顶体块"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂建筑",
+      "name": "工厂建筑",
+      "category_path": [
+        "建筑"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色主体",
+    "绿色包边",
+    "灰色底座",
+    "深灰色平顶",
+    "通风管道结构",
+    "工厂用途"
+  ],
+  "retrieval_profile": {
+    "description": "工厂建筑；类别：建筑；属性：黄色主体、绿色包边、灰色底座、深灰色平顶、通风管道结构、工厂用途",
+    "terms": [
+      "工厂建筑",
+      "建筑物",
+      "建筑",
+      "黄色主体",
+      "绿色包边",
+      "灰色底座",
+      "深灰色平顶",
+      "通风管道结构",
+      "工厂用途",
+      "厂房",
+      "工厂造型",
+      "通风管道",
+      "平顶体块"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "af52dfcd31a35aa2b07c0021eec2aa19242f99db5dd47f31cab32424e26beafa"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

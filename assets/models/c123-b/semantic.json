@@ -1,0 +1,139 @@
+{
+  "name": "双发军用运输机",
+  "object_label": {
+    "raw": "双发军用运输机",
+    "raw_source": "llm",
+    "canonical": "双发军用运输机",
+    "canonical_source": "llm_raw",
+    "display": "双发军用运输机",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见长直上单翼、机身、尾翼和机翼下螺旋桨轮廓，支持军用运输机判断"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "机头驾驶舱窗、红色翼尖、垂直尾翼和水平尾翼清楚，支持固定翼运输机判断"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "从另一侧可见机头窗格、主翼、尾翼和机翼下发动机/螺旋桨，结构与其他视角一致"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见贯穿机身上方的长翼、红色翼尖和尾部垂尾，支持同一飞机物体判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "双发军用运输机",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "军用运输机",
+      "subtype": "双发螺旋桨运输机",
+      "appearance_motifs": [
+        "军用涂装"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.62,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "军用运输机",
+      "name": "双发军用运输机",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "军用运输机",
+    "固定翼飞机",
+    "军绿色",
+    "红色翼尖",
+    "深灰色尾翼",
+    "螺旋桨发动机",
+    "驾驶舱窗"
+  ],
+  "retrieval_profile": {
+    "description": "双发军用运输机；属性：军用运输机、固定翼飞机、军绿色、红色翼尖、深灰色尾翼、螺旋桨发动机、驾驶舱窗",
+    "terms": [
+      "双发军用运输机",
+      "军用运输机",
+      "固定翼飞机",
+      "军绿色",
+      "红色翼尖",
+      "深灰色尾翼",
+      "螺旋桨发动机",
+      "驾驶舱窗",
+      "双发螺旋桨运输机",
+      "军用涂装"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/c123-b",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "99a6d3b7c19c0663cadfcde6bce7a5b8794e503e99023e3d3290415ea9701d0d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "name": "灰色转角柜",
+  "object_label": {
+    "raw": "灰色转角柜",
+    "raw_source": "llm",
+    "canonical": "灰色转角柜",
+    "canonical_source": "llm_raw",
+    "display": "灰色转角柜",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.68,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰顶板和中灰箱体侧面，顶板边缘外伸，符合柜体台面形态。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见近似方形箱体立面、平整顶面和底部深灰带，支持柜体判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见与45°视角对应的外伸顶板和箱体侧面，支持转角或悬挑台面结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "主要可见浅灰色水平顶板，说明顶面是显著功能面。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "灰色转角柜",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "柜子",
+      "subtype": "转角柜",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.66,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "柜子",
+      "name": "灰色转角柜",
+      "category_path": [],
+      "primary_paths": [
+        [
+          "家具",
+          "柜子"
+        ]
+      ],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "没有可核验的合法类别路径",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "浅灰色顶面",
+    "深灰色底座",
+    "方形箱体",
+    "悬挑顶板",
+    "转角家具"
+  ],
+  "retrieval_profile": {
+    "description": "灰色转角柜；属性：灰色、浅灰色顶面、深灰色底座、方形箱体、悬挑顶板、转角家具",
+    "terms": [
+      "灰色转角柜",
+      "灰色",
+      "浅灰色顶面",
+      "深灰色底座",
+      "方形箱体",
+      "悬挑顶板",
+      "转角家具",
+      "柜子",
+      "转角柜"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/river-corner-out",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a3ea75cd2f2c917a7b6a1196d16f8ba1709f8923426cd168b9cc7ae95b46b165"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：没有可核验的合法类别路径"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "name": "地垫",
+  "object_label": {
+    "raw": "地垫",
+    "raw_source": "llm",
+    "canonical": "地垫",
+    "canonical_source": "llm_raw",
+    "display": "地垫",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.45,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "仅见浅色薄片边缘和少量碎片，未见灯头或立柱，支持薄铺地物判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为低矮平面状，没有可确认的立体灯箱结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见碎片分布较平，缺少交通灯常见的竖向支撑和灯面。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "跨视角保持薄片特征，未见底座、灯杆或圆形灯位。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "地垫",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "地垫",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.45,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "地垫",
+      "name": "地垫",
+      "category_path": [],
+      "primary_paths": [
+        [
+          "道具",
+          "地垫"
+        ]
+      ],
+      "name_paths": [
+        [
+          "道具",
+          "地垫"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "没有可核验的合法类别路径",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "浅灰色",
+    "薄平面",
+    "铺地用途",
+    "低对比"
+  ],
+  "retrieval_profile": {
+    "description": "地垫；属性：浅灰色、薄平面、铺地用途、低对比",
+    "terms": [
+      "地垫",
+      "浅灰色",
+      "薄平面",
+      "铺地用途",
+      "低对比"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "中",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/traffic-light",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b446dee7dc4f2ef8279b47387326e5ccce24ae45255f8934f15a895eaf30e2e7"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：没有可核验的合法类别路径"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "visualStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

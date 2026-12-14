@@ -1,0 +1,147 @@
+{
+  "name": "广告牌",
+  "object_label": {
+    "raw": "广告牌",
+    "raw_source": "llm",
+    "canonical": "广告牌",
+    "canonical_source": "llm_raw",
+    "display": "广告牌",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.91,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面矩形牌面显示城市图像和绿色 CITY 字样，下方两根立柱连接长底座，支持广告牌判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面同样可见 CITY 广告画面和宽矩形牌面，双立柱与底座结构一致"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面为整块灰色矩形板，两根立柱与长条底座清晰，符合广告牌背板结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面灰色板面与双立柱、长底座从另一侧一致，支持落地广告牌判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "广告牌",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "广告牌",
+      "subtype": "户外落地广告牌",
+      "appearance_motifs": [
+        "城市街景",
+        "CITY 字样"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.86,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "广告牌",
+      "name": "广告牌",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "绿色",
+    "灰蓝色",
+    "城市图像广告画面",
+    "户外落地广告牌",
+    "矩形牌面",
+    "双立柱支撑"
+  ],
+  "retrieval_profile": {
+    "description": "广告牌；类别：道具；属性：灰色、绿色、灰蓝色、城市图像广告画面、户外落地广告牌、矩形牌面、双立柱支撑",
+    "terms": [
+      "广告牌",
+      "道具",
+      "灰色",
+      "绿色",
+      "灰蓝色",
+      "城市图像广告画面",
+      "户外落地广告牌",
+      "矩形牌面",
+      "双立柱支撑",
+      "城市街景",
+      "CITY 字样"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/billboard-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "71885d71c3f38bb0533490943cb09d1a2a5824dba3d704dba07fa1849b3522f0"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

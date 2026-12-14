@@ -1,0 +1,132 @@
+{
+  "name": "通风管道",
+  "object_label": {
+    "raw": "通风管道",
+    "raw_source": "llm",
+    "canonical": "通风管道",
+    "canonical_source": "llm_raw",
+    "display": "通风管道",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见黄色长条槽体、深灰色端部罩体和下方细支腿，支持通风管道判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "反向视角显示两端深灰色矩形端箱与中间黄色连续通道。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "端头可见矩形开口或端口，主体呈连续管道状。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "侧视显示长直黄色管道与灰色端箱、箍带和支腿。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "通风管道",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "通风管道",
+      "subtype": "矩形管道",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "通风管道",
+      "name": "通风管道",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色",
+    "深灰色",
+    "黑色",
+    "管道",
+    "通风用途"
+  ],
+  "retrieval_profile": {
+    "description": "通风管道；属性：黄色、深灰色、黑色、管道、通风用途",
+    "terms": [
+      "通风管道",
+      "黄色",
+      "深灰色",
+      "黑色",
+      "管道",
+      "通风用途",
+      "矩形管道"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airp-pipe",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "dd0dcfff17f0e8f6fb8c8cf50ed5ade8672f6099aa8671e969555b3876c234b2"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

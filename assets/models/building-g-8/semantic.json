@@ -1,0 +1,143 @@
+{
+  "name": "高层建筑",
+  "object_label": {
+    "raw": "高层建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "高层建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见高耸塔楼轮廓、黄色竖框、深灰窗带、橙色顶边和底部入口雨棚"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一角仍可见连续多层窗格、黄色立面框架、平屋顶和底部入口构件"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色侧墙、深灰竖向窗带和橙色屋顶边缘，整体为建筑塔楼形态"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见平屋顶灰色凸起设备、橙色檐口以及多列窗带，支持高层建筑判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "高层建筑",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "高层建筑",
+      "name": "高层建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色",
+    "深灰色",
+    "橙色",
+    "高层建筑",
+    "玻璃幕墙",
+    "平屋顶",
+    "入口雨棚",
+    "城市建筑"
+  ],
+  "retrieval_profile": {
+    "description": "高层建筑；类别：建筑/建筑物；属性：黄色、深灰色、橙色、高层建筑、玻璃幕墙、平屋顶、入口雨棚、城市建筑",
+    "terms": [
+      "高层建筑",
+      "建筑物",
+      "建筑",
+      "黄色",
+      "深灰色",
+      "橙色",
+      "玻璃幕墙",
+      "平屋顶",
+      "入口雨棚",
+      "城市建筑"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-g-8",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "6ea1bab797bbd9b5e71156ea9138f1027c39fb3695d5cf837860312ddda94dbf"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

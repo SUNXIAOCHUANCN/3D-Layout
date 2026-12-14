@@ -1,0 +1,136 @@
+{
+  "name": "长凳",
+  "object_label": {
+    "raw": "长凳",
+    "raw_source": "llm",
+    "canonical": "长凳",
+    "canonical_source": "llm_raw",
+    "display": "长凳",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条座板与两端厚支撑，轮廓符合无靠背长凳。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍见同一长条座板和两端支撑，未见靠背。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "座板与端部支撑的连接关系保持一致，支持长凳判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见狭长凳面和两端支撑，未显示桌子或床的附加结构。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "长凳",
+      "subtype": "无靠背长凳",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "家具",
+      "凳子"
+    ],
+    "leaf": "凳子",
+    "status": "matched",
+    "confidence": 0.86,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "长凳",
+      "name": "长凳",
+      "category_path": [
+        "家具",
+        "凳子"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "棕色",
+    "浅灰色",
+    "长条形",
+    "无靠背",
+    "坐具",
+    "简约造型"
+  ],
+  "retrieval_profile": {
+    "description": "长凳；类别：家具/凳子；属性：棕色、浅灰色、长条形、无靠背、坐具、简约造型",
+    "terms": [
+      "长凳",
+      "家具",
+      "凳子",
+      "棕色",
+      "浅灰色",
+      "长条形",
+      "无靠背",
+      "坐具",
+      "简约造型",
+      "无靠背长凳"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/bench-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "6c9684921e505630728b0c13e9418ef0f68e8b375717d63eba5dc6d0a040c97a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

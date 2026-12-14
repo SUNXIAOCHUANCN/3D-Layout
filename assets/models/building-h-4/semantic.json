@@ -1,0 +1,159 @@
+{
+  "name": "现代高层建筑",
+  "object_label": {
+    "raw": "现代高层建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "现代高层建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见高耸圆角塔体、密集竖向立面条纹、深灰屋顶和屋顶小凸起，符合建筑外观"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见平整深灰屋顶、青蓝面板和成组竖向条纹立面，支持建筑物判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见圆角高塔轮廓、屋顶凸起和连续窗带式竖条，未见家具功能面"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见屋顶设备、竖向条纹立面和底部小型开口，符合建筑立面与屋顶结构"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑物",
+      "subtype": "高层建筑",
+      "appearance_motifs": [
+        "竖向条纹立面",
+        "圆角塔体",
+        "屋顶设备"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "建筑物",
+      "name": "现代高层建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "建筑",
+    "高层建筑",
+    "青蓝色",
+    "黄色",
+    "深灰色",
+    "竖向条纹立面",
+    "屋顶设备",
+    "圆角塔体"
+  ],
+  "retrieval_profile": {
+    "description": "现代高层建筑；类别：建筑/建筑物；属性：建筑、高层建筑、青蓝色、黄色、深灰色、竖向条纹立面、屋顶设备、圆角塔体",
+    "terms": [
+      "现代高层建筑",
+      "建筑物",
+      "建筑",
+      "高层建筑",
+      "青蓝色",
+      "黄色",
+      "深灰色",
+      "竖向条纹立面",
+      "屋顶设备",
+      "圆角塔体"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-h-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "9d5bbacb9519ff228e7492781f9f779348851ed1c932532c0bf84e04040ad29a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "name": "公交车站候车亭",
+  "object_label": {
+    "raw": "公交车站候车亭",
+    "raw_source": "llm",
+    "canonical": "公交车站候车亭",
+    "canonical_source": "llm_raw",
+    "display": "公交车站候车亭",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.91,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色长顶棚、灰色立柱和棕色长条坐板，符合带座椅候车亭。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反斜角仍见顶棚覆盖坐板，立柱支撑关系一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见开放式柱架和中部坐板，顶棚沿长轴延伸。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见顶棚折边、柱式支撑和坐板，未出现与候车亭冲突的部件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公交车站候车亭",
+      "parent_path": [
+        "建筑"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公交车站候车亭",
+      "subtype": "带座椅的开放式候车亭",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公交车站候车亭",
+      "name": "公交车站候车亭",
+      "category_path": [
+        "建筑"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色顶棚",
+    "灰色支架",
+    "棕色坐板",
+    "候车亭",
+    "公交站台",
+    "遮阳避雨",
+    "长条形结构",
+    "开放式框架"
+  ],
+  "retrieval_profile": {
+    "description": "公交车站候车亭；类别：建筑；属性：黄色顶棚、灰色支架、棕色坐板、候车亭、公交站台、遮阳避雨、长条形结构、开放式框架",
+    "terms": [
+      "公交车站候车亭",
+      "建筑",
+      "黄色顶棚",
+      "灰色支架",
+      "棕色坐板",
+      "候车亭",
+      "公交站台",
+      "遮阳避雨",
+      "长条形结构",
+      "开放式框架",
+      "带座椅的开放式候车亭"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/bus-stop",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c0307adf462bb016fd0a4f4c2723292f035a7d60a27c544f0c57d64ac964bf76"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

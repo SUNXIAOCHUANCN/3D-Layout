@@ -1,0 +1,143 @@
+{
+  "name": "机库棚屋",
+  "object_label": {
+    "raw": "机库棚屋",
+    "raw_source": "llm",
+    "canonical": "机库棚屋",
+    "canonical_source": "llm_raw",
+    "display": "机库棚屋",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "右端端面可见宽大矩形开口，青蓝色门框包围灰色内部，深灰坡顶覆盖其上。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "左端同样可见矩形开口和灰色内凹面，长侧墙为青蓝色，屋顶为深灰色。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "相对长侧墙封闭，未见开口；深灰坡顶和浅灰三角端部连续可见。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧封闭长侧墙与浅灰三角山墙可见，支持同一棚屋外壳判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "机库棚屋",
+      "parent_path": [
+        "建筑"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "机库棚屋",
+      "subtype": "单坡屋顶棚屋",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.84,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "机库棚屋",
+      "name": "机库棚屋",
+      "category_path": [
+        "建筑"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "青蓝色墙体",
+    "深灰色屋顶",
+    "灰色门洞内部",
+    "浅灰色山墙",
+    "大型矩形开口",
+    "单坡屋顶",
+    "机库棚屋用途"
+  ],
+  "retrieval_profile": {
+    "description": "机库棚屋；类别：建筑；属性：青蓝色墙体、深灰色屋顶、灰色门洞内部、浅灰色山墙、大型矩形开口、单坡屋顶、机库棚屋用途",
+    "terms": [
+      "机库棚屋",
+      "建筑",
+      "青蓝色墙体",
+      "深灰色屋顶",
+      "灰色门洞内部",
+      "浅灰色山墙",
+      "大型矩形开口",
+      "单坡屋顶",
+      "机库棚屋用途",
+      "单坡屋顶棚屋"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/house-hangar-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "02c9ed6bb3476d2a977a996cab40b5292197035c36e6bf82f97d6dd37db79037"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

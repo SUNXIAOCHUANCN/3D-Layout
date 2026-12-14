@@ -1,0 +1,141 @@
+{
+  "name": "围栏柱",
+  "object_label": {
+    "raw": "围栏柱",
+    "raw_source": "llm",
+    "canonical": "围栏柱",
+    "canonical_source": "llm_raw",
+    "display": "围栏柱",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.87,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色细长方柱，顶部收窄成小平面，符合围栏柱主体。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓与45°视角一致，柱身平直且上端斜肩收束。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "仍为同一竖直柱体，下端为平直轮廓，未见与围栏柱判断冲突的部件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "顶部小四边形和方柱侧面保持一致，支持围栏立柱判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "围栏柱",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "围栏柱",
+      "subtype": "方形立柱",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.8,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "围栏柱",
+      "name": "围栏柱",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "围栏支撑柱",
+    "方柱截面",
+    "顶部收窄"
+  ],
+  "retrieval_profile": {
+    "description": "围栏柱；类别：建筑/构件；属性：灰色、围栏支撑柱、方柱截面、顶部收窄",
+    "terms": [
+      "围栏柱",
+      "建筑",
+      "构件",
+      "灰色",
+      "围栏支撑柱",
+      "方柱截面",
+      "顶部收窄",
+      "方形立柱"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/fence-pole",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a900d94e2f3482f9b7590a9192696bafec26fd1bd44dc2a6583430d05440b336"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

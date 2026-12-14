@@ -1,0 +1,154 @@
+{
+  "name": "高层建筑",
+  "object_label": {
+    "raw": "高层建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "高层建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色与黄色立面、多排深灰色窗格和深灰色屋顶，符合高层建筑特征"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一立面同样有规则窗带和黄色竖墙，底部可见入口结构"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "窄立面有连续窗格，侧墙为黄色，顶部有深灰色平台与凸起结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色窗带立面、橙色侧墙和折线屋顶边缘，整体仍为同一楼体"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑物",
+      "subtype": "高层建筑",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "建筑物",
+      "name": "高层建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色外墙",
+    "黄色竖向装饰带",
+    "深灰色窗户",
+    "深灰色屋顶",
+    "多层楼体",
+    "底部入口",
+    "城市建筑"
+  ],
+  "retrieval_profile": {
+    "description": "高层建筑；类别：建筑/建筑物；属性：橙色外墙、黄色竖向装饰带、深灰色窗户、深灰色屋顶、多层楼体、底部入口、城市建筑",
+    "terms": [
+      "高层建筑",
+      "建筑物",
+      "建筑",
+      "橙色外墙",
+      "黄色竖向装饰带",
+      "深灰色窗户",
+      "深灰色屋顶",
+      "多层楼体",
+      "底部入口",
+      "城市建筑"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-i-11",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "08e9b8aef4f9a857fe0d789671b573c8d33f4727bdf5f420f75637532d2f7ebf"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

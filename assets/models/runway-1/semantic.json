@@ -1,0 +1,139 @@
+{
+  "name": "机场跑道段",
+  "object_label": {
+    "raw": "机场跑道段",
+    "raw_source": "llm",
+    "canonical": "机场跑道段",
+    "canonical_source": "llm_raw",
+    "display": "机场跑道段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰长条矩形铺装面、两端浅灰块和中央短白线，支持跑道段判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "旋转视角仍见同一细长矩形平面、两端浅灰区域和中央白线，结构一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见相同深灰主体与浅灰端部，中央短白线保持沿长轴布置。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见扁平跑道铺装轮廓和端部色块，没有出现与床或箱体相符的部件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "机场跑道段",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "机场跑道段",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "机场跑道段",
+      "name": "机场跑道段",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰色",
+    "白色标线",
+    "长方形平面",
+    "机场跑道段",
+    "场景地面"
+  ],
+  "retrieval_profile": {
+    "description": "机场跑道段；类别：其他；属性：深灰色、浅灰色、白色标线、长方形平面、机场跑道段、场景地面",
+    "terms": [
+      "机场跑道段",
+      "其他",
+      "深灰色",
+      "浅灰色",
+      "白色标线",
+      "长方形平面",
+      "场景地面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/runway-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "94cd95008fb6fb0c4b7643289f57b0c04f7f8a4ead32c7c057c7b0ab92486fb7"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

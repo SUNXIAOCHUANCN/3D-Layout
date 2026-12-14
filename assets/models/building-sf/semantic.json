@@ -1,0 +1,142 @@
+{
+  "name": "金字塔形摩天楼",
+  "object_label": {
+    "raw": "金字塔形摩天楼",
+    "raw_source": "llm",
+    "canonical": "金字塔形摩天楼",
+    "canonical_source": "llm_raw",
+    "display": "金字塔形摩天楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见宽底尖顶轮廓、密集水平层带和上部白色竖条，支持金字塔形摩天楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "旋转后仍见同一锥形塔身、环绕式水平层带和白色竖条，支持建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见塔身从较宽底面向尖顶收束，层带连续，符合摩天楼外观。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见尖顶、灰色主体和白色竖向条带，与其他视角一致，支持同一建筑对象判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "金字塔形摩天楼",
+      "subtype": "摩天楼",
+      "appearance_motifs": [
+        "金字塔形塔身",
+        "尖顶",
+        "水平楼层带",
+        "白色竖向条带"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "金字塔形摩天楼",
+      "name": "金字塔形摩天楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "深灰色水平层带",
+    "白色竖向条带",
+    "尖顶",
+    "金字塔形塔身",
+    "建筑",
+    "摩天楼"
+  ],
+  "retrieval_profile": {
+    "description": "金字塔形摩天楼；类别：建筑/建筑物；属性：灰色、深灰色水平层带、白色竖向条带、尖顶、金字塔形塔身、建筑、摩天楼",
+    "terms": [
+      "金字塔形摩天楼",
+      "建筑",
+      "建筑物",
+      "灰色",
+      "深灰色水平层带",
+      "白色竖向条带",
+      "尖顶",
+      "金字塔形塔身",
+      "摩天楼",
+      "水平楼层带"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-sf",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "cc276bafe45e17838958a786ae651726e469382b575ac3639c08a23454d4320b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

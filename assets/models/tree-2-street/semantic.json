@@ -1,0 +1,157 @@
+{
+  "name": "行道树",
+  "object_label": {
+    "raw": "行道树",
+    "raw_source": "llm",
+    "canonical": "行道树",
+    "canonical_source": "llm_raw",
+    "display": "行道树",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.93,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色块状树冠、棕色树干和方形树池，符合行道树结构。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "树冠在不同角度呈错落块状，树干居中连接底部树池。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见树冠侧向伸出，细树干与方形基座连接关系一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面可见方形树池边框和棕色中心，树干向上支撑树冠。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "树",
+      "subtype": "行道树",
+      "appearance_motifs": [
+        "块状树冠",
+        "方形树池"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "植物",
+      "树",
+      "普通树"
+    ],
+    "leaf": "普通树",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "树",
+      "name": "行道树",
+      "category_path": [
+        "植物",
+        "树",
+        "普通树"
+      ],
+      "primary_paths": [
+        [
+          "植物",
+          "树"
+        ]
+      ],
+      "name_paths": [],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "棕色",
+    "灰色",
+    "块状树冠",
+    "方形树池",
+    "街道绿化",
+    "简化树形"
+  ],
+  "retrieval_profile": {
+    "description": "行道树；类别：植物/树/普通树；属性：绿色、棕色、灰色、块状树冠、方形树池、街道绿化、简化树形",
+    "terms": [
+      "行道树",
+      "植物",
+      "树",
+      "普通树",
+      "绿色",
+      "棕色",
+      "灰色",
+      "块状树冠",
+      "方形树池",
+      "街道绿化",
+      "简化树形"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/tree-2-street",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "dc8f8b9893813a2614b4902ef10394ce80c24a3715574a46c6112af63ec77739"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "平板卡车",
+  "object_label": {
+    "raw": "平板卡车",
+    "raw_source": "llm",
+    "canonical": "平板卡车",
+    "canonical_source": "llm_raw",
+    "display": "平板卡车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见驾驶室侧后部、深色挡风玻璃、长方形低围栏货斗和多个车轮，支持平板卡车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车头格栅、黄色前灯、保险杠以及后方货斗，支持车辆车头与货运结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧驾驶室、货斗与车头连续连接、圆形车轮，支持同一辆平板卡车。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见驾驶室侧面、长方形货台、低侧栏和后角红色反光片，支持平板货车而非床或普通板。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "平板卡车",
+      "subtype": "平板货车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "平板卡车",
+      "name": "平板卡车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "浅灰色车身",
+    "深灰色挡风玻璃",
+    "黑色平板货台",
+    "黄色车灯",
+    "红色尾灯/反光片",
+    "平板货斗",
+    "货运用途",
+    "车轮"
+  ],
+  "retrieval_profile": {
+    "description": "平板卡车；类别：车辆/汽车；属性：浅灰色车身、深灰色挡风玻璃、黑色平板货台、黄色车灯、红色尾灯/反光片、平板货斗、货运用途、车轮",
+    "terms": [
+      "平板卡车",
+      "车辆",
+      "汽车",
+      "浅灰色车身",
+      "深灰色挡风玻璃",
+      "黑色平板货台",
+      "黄色车灯",
+      "红色尾灯/反光片",
+      "平板货斗",
+      "货运用途",
+      "车轮",
+      "平板货车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/truck-9-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "0c5ef33c78770dac21426bea6cf51603d86cde15398b465f024fc8a6e712f02d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

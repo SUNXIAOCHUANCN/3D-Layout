@@ -1,0 +1,134 @@
+{
+  "name": "河道排水管段",
+  "object_label": {
+    "raw": "河道排水管段",
+    "raw_source": "llm",
+    "canonical": "河道排水管段",
+    "canonical_source": "llm_raw",
+    "display": "河道排水管段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见长筒侧壁和右端深色八边形开口，符合管段。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "从相反方向可见左端八边形开口，确认端面中空。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "主要显示连续侧壁与折线端面轮廓，未见床面、屏幕或箱体门板。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "长轴侧壁与端面斜切轮廓一致，支持单一管段而非组合物体。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "河道排水管段",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "河道排水管段",
+      "subtype": "八边形截面管段",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "河道排水管段",
+      "name": "河道排水管段",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "深灰色开口",
+    "中空管段",
+    "八边形截面",
+    "排水管道",
+    "场景构件"
+  ],
+  "retrieval_profile": {
+    "description": "河道排水管段；属性：灰色、深灰色开口、中空管段、八边形截面、排水管道、场景构件",
+    "terms": [
+      "河道排水管段",
+      "灰色",
+      "深灰色开口",
+      "中空管段",
+      "八边形截面",
+      "排水管道",
+      "场景构件",
+      "八边形截面管段"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/river-pipe",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d625befd74a1d38a2fca893a8250a30f62e56d23e6d617d1a4f27eeef6579663"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

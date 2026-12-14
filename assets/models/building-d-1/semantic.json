@@ -1,0 +1,141 @@
+{
+  "name": "多层楼房",
+  "object_label": {
+    "raw": "多层楼房",
+    "raw_source": "llm",
+    "canonical": "多层楼房",
+    "canonical_source": "llm_raw",
+    "display": "多层楼房",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两面橙色墙体、多排深灰窗户、底部门洞和屋顶凸起，支持多层楼房判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一转角同样可见规则窗列、入口和屋顶设备，与前视角结构一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续高墙、平屋顶和屋顶凸起；未见门窗但与同一楼体背面一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧连续墙体和屋顶凸起，支持同一多层楼房的背面视角。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "多层楼房",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "多层楼房",
+      "name": "多层楼房",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色外墙",
+    "深灰色屋顶",
+    "深灰色窗户",
+    "白色窗框与边线",
+    "平屋顶",
+    "屋顶凸起设备",
+    "多排窗户",
+    "门洞",
+    "住宅/办公用途"
+  ],
+  "retrieval_profile": {
+    "description": "多层楼房；类别：建筑/建筑物；属性：橙色外墙、深灰色屋顶、深灰色窗户、白色窗框与边线、平屋顶、屋顶凸起设备、多排窗户、门洞、住宅/办公用途",
+    "terms": [
+      "多层楼房",
+      "建筑",
+      "建筑物",
+      "橙色外墙",
+      "深灰色屋顶",
+      "深灰色窗户",
+      "白色窗框与边线",
+      "平屋顶",
+      "屋顶凸起设备",
+      "多排窗户",
+      "门洞",
+      "住宅/办公用途"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-d-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "ebd0a2c88e5121dbdaff4d0f558c39177976b4f4ec2075791312277c52e5ed68"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

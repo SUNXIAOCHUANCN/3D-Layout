@@ -30,7 +30,7 @@ export function ObserverCameraRig() {
 export function ObserverCameraMarkers() {
   const {snapshot,hiddenIds}=useVisualObserver(),follow=useVisualObserver(s=>selectFollowedObserver(s)?.observerId)
   const radius=(snapshot.renderer.scene?.home.workDistance??10)*0.006
-  return <group userData={{editorHelper:true}}>{snapshot.observers.filter(o=>o.state!=='removed' && o.sceneId===snapshot.renderer.scene?.sceneId && follow!==o.observerId && !hiddenIds.includes(o.observerId)).map(o=><group key={o.observerId} position={o.camera.position}>
+  return <group userData={{editorHelper:true}}>{snapshot.observers.filter(o=>!['removed','ended'].includes(o.state) && o.sceneId===snapshot.renderer.scene?.sceneId && follow!==o.observerId && !hiddenIds.includes(o.observerId)).map(o=><group key={o.observerId} position={o.camera.position}>
     <mesh><octahedronGeometry args={[radius,0]}/><meshBasicMaterial color={o.role==='lead'?'#e1744e':'#8bafbc'} wireframe/></mesh>
   </group>)}</group>
 }

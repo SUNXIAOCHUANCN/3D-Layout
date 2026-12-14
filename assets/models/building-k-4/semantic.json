@@ -1,0 +1,142 @@
+{
+  "name": "集装箱",
+  "object_label": {
+    "raw": "集装箱",
+    "raw_source": "llm",
+    "canonical": "集装箱",
+    "canonical_source": "llm_raw",
+    "display": "集装箱",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条形封闭箱体，侧面两条水平凹槽，顶面小圆形凸起或凹点，符合集装箱。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一端看仍为封闭长方体，侧面水平带连续，未见屏幕支架或车轮。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "长边和端面比例一致，侧面双水平带贯穿，顶面有圆形凸起或凹点。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "顶面多个圆形凸起或凹点分布，侧面双带和封闭端墙一致，支持货柜箱体判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "集装箱",
+      "parent_path": [
+        "道具",
+        "容器"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "集装箱",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具",
+      "容器"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "集装箱",
+      "name": "集装箱",
+      "category_path": [
+        "道具",
+        "容器"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "暗红色",
+    "深灰色",
+    "长方体箱体",
+    "集装箱结构",
+    "货运容器用途"
+  ],
+  "retrieval_profile": {
+    "description": "集装箱；类别：道具/容器；属性：暗红色、深灰色、长方体箱体、集装箱结构、货运容器用途",
+    "terms": [
+      "集装箱",
+      "道具",
+      "容器",
+      "暗红色",
+      "深灰色",
+      "长方体箱体",
+      "集装箱结构",
+      "货运容器用途"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-k-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c6f222880182d9c9c9f3079d85f6a6a07e906e9717557ab86bf6726e5375385f"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

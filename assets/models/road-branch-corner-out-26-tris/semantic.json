@@ -1,0 +1,148 @@
+{
+  "name": "道路分支转角路面块",
+  "object_label": {
+    "raw": "道路分支转角路面块",
+    "raw_source": "llm",
+    "canonical": "道路分支转角路面块",
+    "canonical_source": "llm_raw",
+    "display": "道路分支转角路面块",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "大面积近方形薄路面，左边缘有浅灰褐色窄片伸出，支持道路分支转角判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "浅灰褐色短片从主体后边缘中部伸出，呈道路接口形态。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "右侧边缘出现同平面浅灰褐色支路凸出，支持分叉或转角路面块判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "前边缘中央有梯形浅灰褐色连接片，与主体构成路口转角。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路分支转角路面块",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路分支转角路面块",
+      "subtype": "转角分叉接口",
+      "appearance_motifs": [
+        "道路",
+        "转角",
+        "分支接口"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路分支转角路面块",
+      "name": "道路分支转角路面块",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰褐色",
+    "道路转角",
+    "分支路口",
+    "薄板状铺地",
+    "场景道路模块"
+  ],
+  "retrieval_profile": {
+    "description": "道路分支转角路面块；类别：其他；属性：深灰色、浅灰褐色、道路转角、分支路口、薄板状铺地、场景道路模块",
+    "terms": [
+      "道路分支转角路面块",
+      "其他",
+      "深灰色",
+      "浅灰褐色",
+      "道路转角",
+      "分支路口",
+      "薄板状铺地",
+      "场景道路模块",
+      "转角分叉接口",
+      "道路",
+      "转角",
+      "分支接口"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-branch-corner-out-26-tris",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "0bc4a14b9f79ce46c1d42215677142ea21ad7f7aa2d2902ac1d93f006f5004c8"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

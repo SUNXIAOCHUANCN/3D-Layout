@@ -1,0 +1,141 @@
+{
+  "name": "锥状树",
+  "object_label": {
+    "raw": "锥状树",
+    "raw_source": "llm",
+    "canonical": "锥状树",
+    "canonical_source": "llm_raw",
+    "display": "锥状树",
+    "display_source": "llm",
+    "status": "conflicted",
+    "confidence": 0.68,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色高耸锥体，底部宽、顶部尖，符合锥状树剪影。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为单尖顶锥体，底部为多边形，跨视角一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧面明暗分块显示整体收尖结构，未见家具坐面或靠背。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "conflicts",
+        "detail": "未见树干、枝条或叶片分层，对具体树种识别构成限制。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "锥状树",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "树",
+      "subtype": null,
+      "appearance_motifs": [
+        "尖锥轮廓",
+        "针叶树式剪影"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.66,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "树",
+      "name": "锥状树",
+      "category_path": [],
+      "primary_paths": [
+        [
+          "植物",
+          "树"
+        ]
+      ],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "没有可核验的合法类别路径",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "尖锥轮廓",
+    "简化树造型",
+    "纯色表面",
+    "植物装饰用途"
+  ],
+  "retrieval_profile": {
+    "description": "锥状树；属性：绿色、尖锥轮廓、简化树造型、纯色表面、植物装饰用途",
+    "terms": [
+      "锥状树",
+      "绿色",
+      "尖锥轮廓",
+      "简化树造型",
+      "纯色表面",
+      "植物装饰用途",
+      "树",
+      "针叶树式剪影"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "conflicted"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/tree-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b23272d82d42ce54d1487b6e7405ac4f2aedaa5906d468a4afe5eb7c1ea8a403"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：没有可核验的合法类别路径"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

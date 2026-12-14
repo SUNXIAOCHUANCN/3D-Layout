@@ -1,0 +1,149 @@
+{
+  "name": "跑道段",
+  "object_label": {
+    "raw": "跑道段",
+    "raw_source": "llm",
+    "canonical": "跑道段",
+    "canonical_source": "llm_raw",
+    "display": "跑道段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰长方形面、中央白色虚线和两侧浅灰边带，边带上有橙红色小点。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍见同一组白色虚线、浅灰边带和橙红色小点，结构连续。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "与45度视角一致，主体为深灰铺装面，白色虚线沿长轴排列。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "与135度视角一致，可见连续边带和中央虚线，支持跑道段判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "跑道段",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "跑道段",
+      "subtype": "地面片",
+      "appearance_motifs": [
+        "深灰铺装面",
+        "白色虚线中线",
+        "浅灰边带",
+        "橙红色边点"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "跑道段",
+      "name": "跑道段",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "跑道",
+    "深灰色",
+    "白色虚线",
+    "浅灰色边带",
+    "橙红色标记",
+    "地面片"
+  ],
+  "retrieval_profile": {
+    "description": "跑道段；类别：其他；属性：跑道、深灰色、白色虚线、浅灰色边带、橙红色标记、地面片",
+    "terms": [
+      "跑道段",
+      "其他",
+      "跑道",
+      "深灰色",
+      "白色虚线",
+      "浅灰色边带",
+      "橙红色标记",
+      "地面片",
+      "深灰铺装面",
+      "白色虚线中线",
+      "浅灰边带",
+      "橙红色边点"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/runway-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "367b344d4ea368e0bf22ba98954fbd08d7c60482ac7ac6460840e28477e319a9"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

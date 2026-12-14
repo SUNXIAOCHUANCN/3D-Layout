@@ -1,0 +1,143 @@
+{
+  "name": "输电塔",
+  "object_label": {
+    "raw": "输电塔",
+    "raw_source": "llm",
+    "canonical": "输电塔",
+    "canonical_source": "llm_raw",
+    "display": "输电塔",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见高耸收分格构塔身、两层横向支架及末端深色小件，支持输电塔判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "横担从塔身向两侧展开，格构杆件交叉连接，符合输电塔结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见与45°视角一致的塔身轮廓、横担位置和深色端部小件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见收尖塔顶、镂空格构塔身和两层横担，支持输电塔判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "输电塔",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "输电塔",
+      "subtype": "格构式输电塔",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "输电塔",
+      "name": "输电塔",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "格构式塔架",
+    "横担",
+    "电力输送设施",
+    "金属杆件"
+  ],
+  "retrieval_profile": {
+    "description": "输电塔；类别：建筑/构件；属性：灰色、格构式塔架、横担、电力输送设施、金属杆件",
+    "terms": [
+      "输电塔",
+      "建筑",
+      "构件",
+      "灰色",
+      "格构式塔架",
+      "横担",
+      "电力输送设施",
+      "金属杆件",
+      "格构式输电塔"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/electric-pole",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "af1ac9ab244e707c62be633bacf1f582bc1b81ae0c0c91c2e5bdd8d9b1acdbba"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

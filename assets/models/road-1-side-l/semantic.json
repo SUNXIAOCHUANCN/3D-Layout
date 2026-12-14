@@ -1,0 +1,146 @@
+{
+  "name": "道路边侧片段",
+  "object_label": {
+    "raw": "道路边侧片段",
+    "raw_source": "llm",
+    "canonical": "道路边侧片段",
+    "canonical_source": "llm_raw",
+    "display": "道路边侧片段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰长方形主面、浅灰褐相邻面和窄过渡条，整体为薄片道路片段。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍见两段矩形铺面和深灰面上的浅色细长标线。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰褐面经窄条连接深灰面，浅灰白细条位于深灰面端部。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓保持薄长方形铺地片，没有显示器支架、电脑主机箱体或集装箱式封闭体。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路边侧片段",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路片段",
+      "subtype": "边侧路面",
+      "appearance_motifs": [
+        "道路标线",
+        "路面分带"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.76,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路片段",
+      "name": "道路边侧片段",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰色",
+    "灰褐色",
+    "道路标线",
+    "路面模块",
+    "平面铺地"
+  ],
+  "retrieval_profile": {
+    "description": "道路边侧片段；类别：道具；属性：深灰色、浅灰色、灰褐色、道路标线、路面模块、平面铺地",
+    "terms": [
+      "道路边侧片段",
+      "道具",
+      "深灰色",
+      "浅灰色",
+      "灰褐色",
+      "道路标线",
+      "路面模块",
+      "平面铺地",
+      "道路片段",
+      "边侧路面",
+      "路面分带"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-1-side-l",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "722d6313e32b0c7ce10adaaa6cc454e8a769af56b02ce7fd6b3223532027b215"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

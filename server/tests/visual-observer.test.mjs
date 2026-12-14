@@ -195,3 +195,59 @@ test('ending without a report preserves native final text as incomplete rather t
   assert.equal(settled.report,undefined)
   assert.doesNotMatch(JSON.stringify(settled.partialResult),/data:image|"image"/)
 })
+
+
+test('end permanently stops an observer, fences queued camera work and keeps evidence across restart',async t=>{
+  const {service,call,setRendering}=await fixture(t),prepared=await deploy(call),observerId=prepared.observer.observerId
+  await call('child','progress.checkpoint',{summary:'入口被遮挡，侧面未核实',unresolved:['侧面'],evidence:[prepared.frame.frameId]})
+  setRendering(false)
+  const work=Promise.allSettled([call('child','camera.control',{action:'turn_left'}),call('child','camera.control',{action:'turn_right'})])
+  await new Promise(resolve=>setTimeout(resolve,10))
+  const ended=await call('lead','observer.end',{observerId})
+  setRendering(true)
+  assert.equal(ended.state,'ended');assert.equal(ended.partialResult.completed,false)
+  assert.match(ended.partialResult.summary,/入口被遮挡/)
+  assert.ok((await work).every(result=>result.status==='rejected'))
+  const generation=service.bound('child').generation
+  assert.deepEqual(await call('lead','observer.end',{observerId}),ended)
+  assert.equal(service.bound('child').generation,generation)
+  for(const operation of ['camera.observe','progress.checkpoint','message.send'])await assert.rejects(call('child',operation,{}),e=>e.code==='OBSERVER_ENDED')
+  await assert.rejects(call('lead','observer.task',{observerId,task:'继续'}),e=>e.code==='OBSERVER_ENDED')
+  await call('lead','observer.settled',{observerId,taskId:ended.taskId,summary:'迟到结果'})
+  assert.equal(service.bound('child').state,'ended')
+  assert.equal((await call('lead','evidence.get',{frameId:prepared.frame.frameId})).frameId,prepared.frame.frameId)
+  const restored=new ObservationService(service.directory+'/../..');t.after(()=>restored.close())
+  assert.equal(restored.bound('child').state,'ended')
+  service.manage({observerId:service.bound('lead').observerId,action:'pause'})
+  assert.equal(service.bound('child').state,'ended')
+})
+
+test('free-form messages retain images and replay waits for a reply without replacing the task',async t=>{
+  const {service,call}=await fixture(t),prepared=await deploy(call),observerId=prepared.observer.observerId,taskId=prepared.observer.taskId
+  const note=await call('child','message.send',{text:'任意发现，无需回复',frameIds:[prepared.frame.frameId],replay:false})
+  assert.equal(service.bound('child').state,'running');assert.deepEqual(note.frameIds,[prepared.frame.frameId])
+  const question=await call('child','message.send',{text:'请确认接下来的观察区域',replay:true})
+  assert.equal(service.bound('child').state,'waiting_parent')
+  await assert.rejects(call('child','camera.observe'),e=>e.code==='WAITING_PARENT')
+  await call('lead','observer.settled',{observerId,taskId,summary:'等待答复'})
+  assert.equal(service.bound('child').state,'waiting_parent')
+  const reply=await call('lead','observer.task',{observerId,task:'观察右侧入口'})
+  assert.equal(reply.steered,true);assert.equal(reply.taskId,taskId);assert.equal(reply.state,'running')
+  assert.equal(reply.waitingMessageId,undefined)
+  assert.deepEqual(reply.messages.map(m=>m.messageId),[note.messageId,question.messageId])
+  const parent=service.bound('lead')
+  await assert.rejects(call('child','message.send',{frameIds:[parent.frameId],replay:false}),e=>e.code==='FORBIDDEN_CAMERA')
+})
+
+
+test('a paused observer can be ended from the panel and a failed delivery releases reply waiting',async t=>{
+  const {service,call}=await fixture(t),prepared=await deploy(call),observerId=prepared.observer.observerId
+  const record=await call('child','message.send',{text:'请回复',replay:true})
+  await call('child','message.failed',{messageId:record.messageId,error:'父会话拒绝接收'})
+  assert.equal(service.bound('child').state,'running')
+  assert.match(service.bound('child').messages[0].deliveryError,/拒绝接收/)
+  await call('lead','observer.pause',{observerId})
+  service.manage({observerId,action:'end'})
+  assert.equal(service.bound('child').state,'ended')
+  await assert.rejects(call('child','scene.attach'),e=>e.code==='FORBIDDEN_CAMERA')
+})

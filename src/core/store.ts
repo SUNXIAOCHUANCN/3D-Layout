@@ -120,3 +120,21 @@ export const useSceneStore = create<SceneState>((set, get) => ({
     try { localStorage.setItem(`layout-hidden:${sceneId}`, JSON.stringify(next)) } catch { /* still applies to this editor view */ }
   },
 }))
+
+// 外部修改场景文件后（后端已校验并载入新工作区）：只替换文档与历史，
+// 不触发 scene:changed，避免清空对话、观察者等与场景切换绑定的会话状态。
+bus.on('scene:file-applied', ({ sceneId, workspace }) => {
+  const state = useSceneStore.getState()
+  if (state.sceneId !== sceneId || state.loading) return
+  const assetIds = new Set(workspace.document.assets.map(asset => asset.id))
+  const lightIds = new Set(workspace.document.lights?.map(light => light.id) ?? [])
+  const selectedAssetIds = state.selectedAssetIds.filter(id => assetIds.has(id))
+  useSceneStore.setState({
+    document: workspace.document,
+    selectedAssetIds,
+    selectedAssetId: selectedAssetIds.at(-1) ?? null,
+    selectedLightId: state.selectedLightId && lightIds.has(state.selectedLightId) ? state.selectedLightId : null,
+    editorHiddenIds: state.editorHiddenIds.filter(id => assetIds.has(id) || lightIds.has(id)),
+  })
+  restoreHistory(workspace)
+})

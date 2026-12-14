@@ -41,3 +41,9 @@ desktop.ini
 # ---- Python migration tools ----
 __pycache__/
 *.py[cod]
+
+# ---- 根目录接口试探/调试产物 ----
+/_af.json
+/_fix.json
+/_probe.json
+/_*.json

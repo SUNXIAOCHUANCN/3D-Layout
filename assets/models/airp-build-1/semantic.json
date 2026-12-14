@@ -1,0 +1,152 @@
+{
+  "name": "平顶小建筑",
+  "object_label": {
+    "raw": "平顶小建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "平顶小建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.87,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见大面积深灰屋顶、蓝色包边、白色墙体和两条深灰水平窗带，支持平顶建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧连续水平窗带、屋顶蓝色方形凸起及底部入口平台或台阶状结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见屋顶凸起侧面的小开口、墙面窗带和入口平台，支持屋顶设备间与建筑入口判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见底部墙面的小深色开口、蓝色屋顶边缘和深灰屋顶，支持建筑本体判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "平顶小建筑",
+      "subtype": "单层平顶建筑",
+      "appearance_motifs": [
+        "现代平顶建筑",
+        "屋顶设备间",
+        "水平窗带"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.86,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "平顶小建筑",
+      "name": "平顶小建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "白色墙体",
+    "深灰色平屋顶",
+    "蓝色屋顶包边",
+    "蓝色屋顶设备间",
+    "灰色基座",
+    "水平窗带",
+    "入口台阶",
+    "现代平顶建筑",
+    "小型建筑"
+  ],
+  "retrieval_profile": {
+    "description": "平顶小建筑；类别：建筑/建筑物；属性：白色墙体、深灰色平屋顶、蓝色屋顶包边、蓝色屋顶设备间、灰色基座、水平窗带、入口台阶、现代平顶建筑、小型建筑",
+    "terms": [
+      "平顶小建筑",
+      "建筑物",
+      "建筑",
+      "白色墙体",
+      "深灰色平屋顶",
+      "蓝色屋顶包边",
+      "蓝色屋顶设备间",
+      "灰色基座",
+      "水平窗带",
+      "入口台阶",
+      "现代平顶建筑",
+      "小型建筑",
+      "单层平顶建筑",
+      "屋顶设备间"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airp-build-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "9cafc432a75665486870b0ec0d90824087e5bd737a5909df7c87e027ff0279f8"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

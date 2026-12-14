@@ -1,0 +1,131 @@
+{
+  "name": "道路转角地面",
+  "object_label": {
+    "raw": "道路转角地面",
+    "raw_source": "llm",
+    "canonical": "道路转角地面",
+    "canonical_source": "llm_raw",
+    "display": "道路转角地面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰色近方形中央铺面，外圈为灰褐色边框，上侧有浅灰褐延伸块。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见同一深灰铺面与灰褐边框，右侧边框有外伸块，边缘分段线清楚。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见近方形薄铺面，深灰中心被灰褐边框包围，下侧角部有浅色块。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰中心面和灰褐外框，左侧有外伸块，整体保持贴地薄片轮廓。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路转角地面",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路转角地面",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.65,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路转角地面",
+      "name": "道路转角地面",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "道路转角",
+    "路面铺装",
+    "深灰色",
+    "灰褐色",
+    "薄片地面"
+  ],
+  "retrieval_profile": {
+    "description": "道路转角地面；属性：道路转角、路面铺装、深灰色、灰褐色、薄片地面",
+    "terms": [
+      "道路转角地面",
+      "道路转角",
+      "路面铺装",
+      "深灰色",
+      "灰褐色",
+      "薄片地面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-turn",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b28a7820434b98de5dc9b2b04b8a688adb88405ec018b4ed24562a64a421e09f"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

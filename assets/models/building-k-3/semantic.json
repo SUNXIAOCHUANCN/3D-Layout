@@ -1,0 +1,140 @@
+{
+  "name": "百叶通风箱",
+  "object_label": {
+    "raw": "百叶通风箱",
+    "raw_source": "llm",
+    "canonical": "百叶通风箱",
+    "canonical_source": "llm_raw",
+    "display": "百叶通风箱",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.72,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧面五条水平深槽、浅灰肋条、厚底座和顶面小凸起，支持百叶通风箱判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见相对长侧面同样水平百叶结构，顶面小开口和底部小凹口，支持同一物体判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧长侧面连续水平凹槽和平整顶面，轮廓仍为长条箱体。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧面百叶条纹和顶面方形小凸起，未见屏幕、立柱或底座，支持非显示器判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "百叶通风箱",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "通风百叶箱",
+      "subtype": "建筑通风构件",
+      "appearance_motifs": [
+        "百叶立面",
+        "长条形箱体"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.66,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "通风百叶箱",
+      "name": "百叶通风箱",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "深灰色",
+    "浅灰色",
+    "百叶通风",
+    "长条形箱体",
+    "建筑通风构件",
+    "顶部小开口"
+  ],
+  "retrieval_profile": {
+    "description": "百叶通风箱；属性：灰色、深灰色、浅灰色、百叶通风、长条形箱体、建筑通风构件、顶部小开口",
+    "terms": [
+      "百叶通风箱",
+      "灰色",
+      "深灰色",
+      "浅灰色",
+      "百叶通风",
+      "长条形箱体",
+      "建筑通风构件",
+      "顶部小开口",
+      "通风百叶箱",
+      "百叶立面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-k-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "861f851c20d3cb5d17ffc2869e998499aad08efdaa8c747519875b6e1f8446d2"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

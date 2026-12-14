@@ -1,0 +1,141 @@
+{
+  "name": "机场跑道灯组",
+  "object_label": {
+    "raw": "机场跑道灯组",
+    "raw_source": "llm",
+    "canonical": "机场跑道灯组",
+    "canonical_source": "llm_raw",
+    "display": "机场跑道灯组",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见橙色长底座、红色横杆、六个带黄色圆形端面的银灰灯头及中央灰支架，支持成排灯具判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "从另一侧仍见六个灯头沿红色横杆等距排列，端面黄色，支持灯排判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "背面视角显示灯壳背部和中央 T 形支柱连接底座，支持灯具安装在支架上。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "侧后视角显示灯排与底座之间的灰色立柱和横臂，未见床面或显示器结构。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "机场跑道灯组",
+      "subtype": "六灯灯排",
+      "appearance_motifs": [],
+      "asset_kind": "assembly",
+      "members": [
+        "跑道灯"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具",
+      "灯具"
+    ],
+    "leaf": "灯具",
+    "status": "matched",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "机场跑道灯组",
+      "name": "机场跑道灯组",
+      "category_path": [
+        "道具",
+        "灯具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色底座",
+    "红色灯架",
+    "银灰色灯壳",
+    "黄色灯面",
+    "六灯排列",
+    "支架式灯排",
+    "机场跑道照明"
+  ],
+  "retrieval_profile": {
+    "description": "机场跑道灯组；类别：道具/灯具；属性：橙色底座、红色灯架、银灰色灯壳、黄色灯面、六灯排列、支架式灯排、机场跑道照明",
+    "terms": [
+      "机场跑道灯组",
+      "道具",
+      "灯具",
+      "橙色底座",
+      "红色灯架",
+      "银灰色灯壳",
+      "黄色灯面",
+      "六灯排列",
+      "支架式灯排",
+      "机场跑道照明",
+      "六灯灯排",
+      "跑道灯"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airp-lights-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d35adddf56941d8c15c529834cd53ece010b1c9b7baecf362ecb266114f1739c"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

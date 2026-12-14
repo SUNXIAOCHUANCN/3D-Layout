@@ -1,0 +1,138 @@
+{
+  "name": "橙色三层楼房",
+  "object_label": {
+    "raw": "橙色三层楼房",
+    "raw_source": "llm",
+    "canonical": "橙色三层楼房",
+    "canonical_source": "llm_raw",
+    "display": "橙色三层楼房",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色侧墙、正面三排窗、底部深灰门、平顶和屋顶凸起，支持三层楼房判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两面立面、三排窗、底部门和屋顶凸起，结构与楼房一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见一侧三排窗、另一侧橙色墙面、平顶和屋顶凸起，支持多层建筑判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两面立面上的三排窗、外挑平顶和屋顶凸起，支持三层楼房判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "楼房",
+      "subtype": "三层楼房",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.91,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "楼房",
+      "name": "橙色三层楼房",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色墙面",
+    "深灰色平屋顶",
+    "深灰色窗户",
+    "白色窗框与角线",
+    "屋顶设备",
+    "三层楼房",
+    "建筑用途"
+  ],
+  "retrieval_profile": {
+    "description": "橙色三层楼房；类别：建筑/建筑物；属性：橙色墙面、深灰色平屋顶、深灰色窗户、白色窗框与角线、屋顶设备、三层楼房、建筑用途",
+    "terms": [
+      "橙色三层楼房",
+      "建筑",
+      "建筑物",
+      "橙色墙面",
+      "深灰色平屋顶",
+      "深灰色窗户",
+      "白色窗框与角线",
+      "屋顶设备",
+      "三层楼房",
+      "建筑用途",
+      "楼房"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-d-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a000393476b7db9b7a8a664397da95e8dd337a9b206eed0337417362017bfcef"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

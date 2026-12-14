@@ -1,0 +1,135 @@
+{
+  "name": "双管法兰直通管段",
+  "object_label": {
+    "raw": "双管法兰直通管段",
+    "raw_source": "llm",
+    "canonical": "双管法兰直通管段",
+    "canonical_source": "llm_raw",
+    "display": "双管法兰直通管段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长直双管、近端深灰法兰和伸出的短管，符合双管法兰直通管段"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向观察可见另一端法兰与短管，管体仍为直线平行双管"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "与45°视图一致，法兰板和双管轮廓重复出现"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "与135°视图一致，端部法兰和短管连接关系清楚"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "双管法兰直通管段",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工业管道直通件",
+      "subtype": "双管带法兰直通管段",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工业管道直通件",
+      "name": "双管法兰直通管段",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "深灰色",
+    "双管结构",
+    "法兰连接",
+    "直通管段",
+    "工业管道构件"
+  ],
+  "retrieval_profile": {
+    "description": "双管法兰直通管段；属性：灰色、深灰色、双管结构、法兰连接、直通管段、工业管道构件",
+    "terms": [
+      "双管法兰直通管段",
+      "灰色",
+      "深灰色",
+      "双管结构",
+      "法兰连接",
+      "直通管段",
+      "工业管道构件",
+      "工业管道直通件",
+      "双管带法兰直通管段"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-pipe-direct",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "ac75ec451c2b2fe24dc5054eae31943e7154cc9210014a72a77eb6b049e15441"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

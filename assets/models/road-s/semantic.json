@@ -1,0 +1,142 @@
+{
+  "name": "交通锥",
+  "object_label": {
+    "raw": "交通锥",
+    "raw_source": "llm",
+    "canonical": "交通锥",
+    "canonical_source": "llm_raw",
+    "display": "交通锥",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见上窄下宽的橙色锥体、两条白色环带和外扩底座，支持交通锥判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "旋转后仍可见相同的橙白环带、截锥形主体和宽底座，结构一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面视角显示环带连续环绕锥体，底座保持外扩形态。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一斜视角可见平坦顶部、橙色锥身和白色水平带，无冲突部件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "交通锥",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "交通锥",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "交通锥",
+      "name": "交通锥",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色",
+    "白色",
+    "橙白相间",
+    "截锥形锥体",
+    "多边形宽底座",
+    "道路警示",
+    "交通设施"
+  ],
+  "retrieval_profile": {
+    "description": "交通锥；类别：道具；属性：橙色、白色、橙白相间、截锥形锥体、多边形宽底座、道路警示、交通设施",
+    "terms": [
+      "交通锥",
+      "道具",
+      "橙色",
+      "白色",
+      "橙白相间",
+      "截锥形锥体",
+      "多边形宽底座",
+      "道路警示",
+      "交通设施"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-s",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "42da600c74ef343d8a57836ed996a966d5176f8b4b71c450f4209ed938a3a285"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

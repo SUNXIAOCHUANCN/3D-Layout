@@ -1,0 +1,146 @@
+{
+  "name": "户外遮阳伞桌椅套装",
+  "object_label": {
+    "raw": "户外遮阳伞桌椅套装",
+    "raw_source": "llm",
+    "canonical": "户外遮阳伞桌椅套装",
+    "canonical_source": "llm_raw",
+    "display": "户外遮阳伞桌椅套装",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红灰相间多边形遮阳伞、棕色方桌及周围三把椅子，伞杆穿过桌面。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "伞面轮廓和桌下底座一致，三把椅子围绕桌子分布。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧仍可见中央伞杆、方形底座和带靠背椅子，确认组合结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "伞面扇形分区、桌面和椅子位置与前三视角一致，无冲突部件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "户外遮阳伞桌椅套装",
+      "parent_path": [
+        "家具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "户外遮阳伞桌椅套装",
+      "subtype": "带遮阳伞的桌椅组合",
+      "appearance_motifs": [],
+      "asset_kind": "assembly",
+      "members": [
+        "遮阳伞",
+        "桌子",
+        "椅子"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "家具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "户外遮阳伞桌椅套装",
+      "name": "户外遮阳伞桌椅套装",
+      "category_path": [
+        "家具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "红色和浅灰色相间的多边形遮阳伞",
+    "棕色方形桌",
+    "棕色椅子",
+    "浅灰色伞杆和底座",
+    "户外休憩用途"
+  ],
+  "retrieval_profile": {
+    "description": "户外遮阳伞桌椅套装；类别：家具；属性：红色和浅灰色相间的多边形遮阳伞、棕色方形桌、棕色椅子、浅灰色伞杆和底座、户外休憩用途",
+    "terms": [
+      "户外遮阳伞桌椅套装",
+      "家具",
+      "红色和浅灰色相间的多边形遮阳伞",
+      "棕色方形桌",
+      "棕色椅子",
+      "浅灰色伞杆和底座",
+      "户外休憩用途",
+      "带遮阳伞的桌椅组合",
+      "遮阳伞",
+      "桌子",
+      "椅子"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "卡通渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/umbrella-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "8b17eed6c0382331d9c6ccb17f5b30069ccdfe117cebbeb6d4c14646dc0c461b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

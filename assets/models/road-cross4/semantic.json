@@ -1,0 +1,147 @@
+{
+  "name": "十字路口地面",
+  "object_label": {
+    "raw": "十字路口地面",
+    "raw_source": "llm",
+    "canonical": "十字路口地面",
+    "canonical_source": "llm_raw",
+    "display": "十字路口地面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见十字形深灰路面、四向浅灰道路段和斑马线条纹，支持十字路口地面判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见中心方形路面与四向道路片连接，入口处有平行浅色标线。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见薄片式十字路口地面轮廓，四个方向均有斑马线式条纹。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰中心面、浅灰道路延伸段和成组交通标线，支持同一物体识别。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "十字路口地面",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路十字路口",
+      "subtype": "带斑马线的十字路口",
+      "appearance_motifs": [
+        "十字形布局",
+        "斑马线"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路十字路口",
+      "name": "十字路口地面",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色路面",
+    "浅灰色道路段",
+    "浅灰白色斑马线",
+    "十字路口",
+    "交通标线",
+    "平面铺地"
+  ],
+  "retrieval_profile": {
+    "description": "十字路口地面；类别：其他；属性：深灰色路面、浅灰色道路段、浅灰白色斑马线、十字路口、交通标线、平面铺地",
+    "terms": [
+      "十字路口地面",
+      "其他",
+      "深灰色路面",
+      "浅灰色道路段",
+      "浅灰白色斑马线",
+      "十字路口",
+      "交通标线",
+      "平面铺地",
+      "道路十字路口",
+      "带斑马线的十字路口",
+      "十字形布局",
+      "斑马线"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-cross4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "25ccb07a2479245cec488b6df7951bda68b1ecaaefe10212bd0bda1973f19fb2"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "河岸挡墙",
+  "object_label": {
+    "raw": "河岸挡墙",
+    "raw_source": "llm",
+    "canonical": "河岸挡墙",
+    "canonical_source": "llm_raw",
+    "display": "河岸挡墙",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见水平顶板、竖直侧板和底部深灰带，符合挡墙或护岸构件而非座椅或显示器"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧同样显示顶板与竖直板连接，结构跨视角一致"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "主要可见水平矩形顶面，未见屏幕支架或底座，更像平台或挡墙顶板"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "顶面连续平整，未见可躺床面或座椅靠背，支持板状建筑构件判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "河岸挡墙",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "河岸挡墙",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.58,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "河岸挡墙",
+      "name": "河岸挡墙",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "深灰色底边",
+    "L形折板结构",
+    "护岸用途"
+  ],
+  "retrieval_profile": {
+    "description": "河岸挡墙；属性：灰色、深灰色底边、L形折板结构、护岸用途",
+    "terms": [
+      "河岸挡墙",
+      "灰色",
+      "深灰色底边",
+      "L形折板结构",
+      "护岸用途"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/river-side-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d7f15dc093e971a2e0066a4f4f34b6671b1ebf2ecd01e359289112778ec2d946"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

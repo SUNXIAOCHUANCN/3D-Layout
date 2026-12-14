@@ -1,0 +1,157 @@
+{
+  "name": "户外遮阳伞桌椅组合",
+  "object_label": {
+    "raw": "户外遮阳伞桌椅组合",
+    "raw_source": "llm",
+    "canonical": "户外遮阳伞桌椅组合",
+    "canonical_source": "llm_raw",
+    "display": "户外遮阳伞桌椅组合",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄灰放射状伞盖、棕色方桌、灰色中柱底座，以及桌旁带靠背椅子，支持户外遮阳伞桌椅组合判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧仍见同一伞盖扇形分区、桌面中柱和底座，椅子围绕桌面摆放。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见伞盖边缘厚度、棕色桌面、灰色支撑柱和多把椅子的靠背与椅腿，结构一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "伞盖覆盖桌面，多把椅子的靠背围绕桌面可见，支持遮阳伞桌椅组合判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "户外遮阳伞桌椅组合",
+      "parent_path": [
+        "家具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "户外遮阳伞桌椅组合",
+      "subtype": null,
+      "appearance_motifs": [
+        "黄灰相间伞面",
+        "方形桌面",
+        "带靠背座椅"
+      ],
+      "asset_kind": "assembly",
+      "members": [
+        "遮阳伞",
+        "桌子",
+        "椅子"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "家具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.86,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "户外遮阳伞桌椅组合",
+      "name": "户外遮阳伞桌椅组合",
+      "category_path": [
+        "家具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色",
+    "灰色",
+    "棕色",
+    "浅灰色",
+    "黄灰相间伞面",
+    "户外遮阳",
+    "桌椅组合",
+    "庭院家具"
+  ],
+  "retrieval_profile": {
+    "description": "户外遮阳伞桌椅组合；类别：家具；属性：黄色、灰色、棕色、浅灰色、黄灰相间伞面、户外遮阳、桌椅组合、庭院家具",
+    "terms": [
+      "户外遮阳伞桌椅组合",
+      "家具",
+      "黄色",
+      "灰色",
+      "棕色",
+      "浅灰色",
+      "黄灰相间伞面",
+      "户外遮阳",
+      "桌椅组合",
+      "庭院家具",
+      "方形桌面",
+      "带靠背座椅",
+      "遮阳伞",
+      "桌子",
+      "椅子"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/umbrella-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a5dab02d1752922d6a9e944370a2cd4053ff89ae6e6b29b45ac338864be99218"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

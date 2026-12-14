@@ -1,0 +1,156 @@
+{
+  "name": "工业储罐",
+  "object_label": {
+    "raw": "工业储罐",
+    "raw_source": "llm",
+    "canonical": "工业储罐",
+    "canonical_source": "llm_raw",
+    "display": "工业储罐",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色圆柱罐体、中部环带、顶部红色接口和弯管，支持工业储罐判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红色管线从顶部跨过并沿侧面下垂，支持带输送管线的储罐。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧红色管线沿罐体侧面下垂，顶部有两个红色圆形凸起。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见圆形顶盖、红色接口、黄色环带和方形底座，符合立式储罐结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工业储罐",
+      "parent_path": [
+        "道具",
+        "容器"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工业储罐",
+      "subtype": "立式圆柱形储罐",
+      "appearance_motifs": [
+        "工业管道",
+        "黄色警示环带",
+        "红色接口",
+        "方形底座"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具",
+      "容器"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工业储罐",
+      "name": "工业储罐",
+      "category_path": [
+        "道具",
+        "容器"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色罐体",
+    "黄色环带",
+    "红色管道",
+    "红色接口",
+    "深灰色底座",
+    "工业储罐",
+    "工厂设备",
+    "立式圆柱形"
+  ],
+  "retrieval_profile": {
+    "description": "工业储罐；类别：道具/容器；属性：灰色罐体、黄色环带、红色管道、红色接口、深灰色底座、工业储罐、工厂设备、立式圆柱形",
+    "terms": [
+      "工业储罐",
+      "道具",
+      "容器",
+      "灰色罐体",
+      "黄色环带",
+      "红色管道",
+      "红色接口",
+      "深灰色底座",
+      "工厂设备",
+      "立式圆柱形",
+      "立式圆柱形储罐",
+      "工业管道",
+      "黄色警示环带",
+      "方形底座"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-tank-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "8c7590ba716596524f93a4d85a9d758fe1f123670c7edafe320ecd6cca33b314"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

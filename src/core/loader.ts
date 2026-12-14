@@ -1,5 +1,6 @@
+import { parseScene } from './scene-format.mjs'
 import { validateSurface } from '../modules/terrain/surface'
-import type { ModelManifest, ModelMeta, SceneDocument, SceneIndexEntry, ViewBinding } from './types'
+import type { ModelManifest, ModelMeta, SceneIndexEntry, ViewBinding } from './types'
 
 const fetchJson = async <T>(url: string): Promise<T> => {
   const res = await fetch(url)
@@ -28,7 +29,7 @@ export const loadSceneIndex = async (): Promise<SceneIndexEntry[]> => {
 }
 
 export const loadSceneDocument = async (sceneId: string) => {
-  const doc = await fetchJson<SceneDocument>(`/scenes/${sceneId}/scene.json`)
+  const doc = parseScene(await fetchJson(`/scenes/${sceneId}/scene.json`), sceneId)
   for (const asset of doc.assets) if (asset.terrain?.surface !== undefined) validateSurface(asset.terrain.surface)
   return doc
 }

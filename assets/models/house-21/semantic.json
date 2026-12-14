@@ -1,0 +1,159 @@
+{
+  "name": "带门廊的小房屋",
+  "object_label": {
+    "raw": "带门廊的小房屋",
+    "raw_source": "llm",
+    "canonical": "房屋",
+    "canonical_source": "taxonomy_normalization",
+    "display": "带门廊的小房屋",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见青蓝色墙体、深灰色双坡屋顶、两个屋顶凸窗、烟囱、白色廊柱和灰色平台，支持小房屋判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧可见相同坡屋顶、两个老虎窗、烟囱、前廊立柱和侧墙多扇窗，支持同一房屋资产。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面视角可见大面积青蓝色墙面、多扇带窗台矩形窗和连续深灰屋顶，支持房屋而非板状或容器。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧可见屋脊、烟囱、坡屋顶、侧墙窗和局部白色廊柱，与前视一致，无冲突。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "房屋",
+      "subtype": "独栋小房屋",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "房屋"
+    ],
+    "leaf": "房屋",
+    "status": "matched",
+    "confidence": 0.98,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "房屋",
+      "name": "带门廊的小房屋",
+      "category_path": [
+        "建筑",
+        "房屋"
+      ],
+      "primary_paths": [
+        [
+          "建筑",
+          "房屋"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "房屋"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "青蓝色墙体",
+    "深灰色坡屋顶",
+    "白色廊柱",
+    "灰色门廊平台",
+    "橙黄色窗台",
+    "坡屋顶",
+    "老虎窗",
+    "烟囱",
+    "住宅用途"
+  ],
+  "retrieval_profile": {
+    "description": "带门廊的小房屋；类别：建筑/房屋；属性：青蓝色墙体、深灰色坡屋顶、白色廊柱、灰色门廊平台、橙黄色窗台、坡屋顶、老虎窗、烟囱、住宅用途",
+    "terms": [
+      "带门廊的小房屋",
+      "房屋",
+      "建筑",
+      "青蓝色墙体",
+      "深灰色坡屋顶",
+      "白色廊柱",
+      "灰色门廊平台",
+      "橙黄色窗台",
+      "坡屋顶",
+      "老虎窗",
+      "烟囱",
+      "住宅用途",
+      "独栋小房屋"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/house-21",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "83a53fbff9daf7bb11a4eab5fd6310811ebe1bcc5ab9a30335f6143aebebe9b5"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

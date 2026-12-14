@@ -1,0 +1,141 @@
+{
+  "name": "消防站",
+  "object_label": {
+    "raw": "消防站",
+    "raw_source": "llm",
+    "canonical": "消防站",
+    "canonical_source": "llm_raw",
+    "display": "消防站",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见棕色低矮建筑、深灰平屋顶、红色 FIRE DEPT 字样和红色门体结构，支持消防站判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见多个红色卷帘车库门、成排窗户和屋顶设备，符合消防站车库与办公体块"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见同一组合式平顶建筑的侧面、带状窗和屋顶细杆，整体仍为建筑体块"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧墙面窗格、平屋顶和屋顶通风块，支持建筑整体判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "消防站",
+      "subtype": "消防局建筑",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "消防站",
+      "name": "消防站",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "消防站",
+    "棕色外墙",
+    "深灰色平屋顶",
+    "红色车库门",
+    "红色消防标识",
+    "灰色窗户",
+    "米黄色边饰",
+    "屋顶设备",
+    "低矮矩形建筑"
+  ],
+  "retrieval_profile": {
+    "description": "消防站；类别：建筑/建筑物；属性：消防站、棕色外墙、深灰色平屋顶、红色车库门、红色消防标识、灰色窗户、米黄色边饰、屋顶设备、低矮矩形建筑",
+    "terms": [
+      "消防站",
+      "建筑",
+      "建筑物",
+      "棕色外墙",
+      "深灰色平屋顶",
+      "红色车库门",
+      "红色消防标识",
+      "灰色窗户",
+      "米黄色边饰",
+      "屋顶设备",
+      "低矮矩形建筑",
+      "消防局建筑"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/fire-station-w-sign-642-tris",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "326786117d861eba1875e799842254d284683e65ff62a3c74df7dc52a6f9566a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

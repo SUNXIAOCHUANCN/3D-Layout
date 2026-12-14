@@ -1,0 +1,142 @@
+{
+  "name": "方形人行道铺面",
+  "object_label": {
+    "raw": "方形人行道铺面",
+    "raw_source": "llm",
+    "canonical": "方形人行道铺面",
+    "canonical_source": "llm_raw",
+    "display": "方形人行道铺面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见单一灰色方形薄平面，无其他部件，支持方形人行道铺面判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为等宽等深的方形平面，未见支架、箱体或家具结构"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见单层灰色铺面形态，无屏幕、床架或容器结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "方形薄平面在各方向保持一致，符合人行道铺面外观"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "方形人行道铺面",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "人行道铺面",
+      "subtype": "方形铺面",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.82,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "人行道铺面",
+      "name": "方形人行道铺面",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "方形平面",
+    "薄铺面",
+    "人行道铺装"
+  ],
+  "retrieval_profile": {
+    "description": "方形人行道铺面；类别：建筑/构件；属性：灰色、方形平面、薄铺面、人行道铺装",
+    "terms": [
+      "方形人行道铺面",
+      "建筑",
+      "构件",
+      "灰色",
+      "方形平面",
+      "薄铺面",
+      "人行道铺装",
+      "人行道铺面",
+      "方形铺面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/square-sidewalk-1x1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "96db1adfe9df5e0e67894f47e1cab29e01c2baa6a6d8d74c86dc8fd3306d8172"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

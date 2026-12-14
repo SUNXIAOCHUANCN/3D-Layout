@@ -1,0 +1,43 @@
+{
+  "name": "layout-map",
+  "version": "0.1.0",
+  "description": "在 ZCode 里用地图与镜头观察 3D-Layout 场景：俯视鸟瞰、定点放大、点选飞行，用户可在 3D-Layout 面板实时跟随。只读，不改场景。",
+  "description_i18n": {
+    "en": "Observe a 3D-Layout scene from ZCode with a bird's-eye map and a pilot camera: fit, zoom, point-and-fly, with live follow in the 3D-Layout panel. Read-only.",
+    "zh-CN": "在 ZCode 里用地图与镜头观察 3D-Layout 场景：俯视鸟瞰、定点放大、点选飞行，用户可在 3D-Layout 面板实时跟随。只读，不改场景。"
+  },
+  "author": { "name": "GraduateDesign" },
+  "license": "MIT",
+  "skills": [],
+  "commands": "./commands",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": {
+    "layout-map": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"],
+      "cwd": "${CLAUDE_PROJECT_DIR}",
+      "env": {
+        "LAYOUT_ROOT": "${user_config.layout_root}",
+        "LAYOUT_SCENE_URL": "${user_config.scene_url}",
+        "LAYOUT_MAP_SESSION": "${user_config.session_id}"
+      }
+    }
+  },
+  "userConfig": {
+    "layout_root": {
+      "type": "string",
+      "default": "G:\\GraduateDesign\\Softwares\\3D-Layout",
+      "description": "3D-Layout 仓库根目录（用于读取 .data/layout-map/control-token）。"
+    },
+    "scene_url": {
+      "type": "string",
+      "default": "http://localhost:5173",
+      "description": "3D-Layout 场景服务地址。必须与浏览器实际打开的页面一致。默认用 localhost：dev 模式（vite）只绑 ::1、standalone 服务绑 127.0.0.1，localhost 两种情况都能连上。"
+    },
+    "session_id": {
+      "type": "string",
+      "default": "zcode",
+      "description": "地图会话标识。相同值的窗口共用一台地图相机；想多开互不干扰就为每个窗口设不同值。"
+    }
+  }
+}

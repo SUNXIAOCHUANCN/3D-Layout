@@ -1,0 +1,142 @@
+{
+  "name": "油罐车",
+  "object_label": {
+    "raw": "油罐车",
+    "raw_source": "llm",
+    "canonical": "油罐车",
+    "canonical_source": "llm_raw",
+    "display": "油罐车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见绿色长罐体、顶部圆形罐口、驾驶室侧窗、底盘和多组车轮，符合油罐车结构。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见前格栅、倾斜挡风玻璃、黄色前灯、后部双轴轮组和长罐体，支持油罐车判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见驾驶室正面、深色挡风玻璃、前灯、长罐体及后轮组，支持油罐车判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见罐体后端、顶部圆形罐口、驾驶室侧窗、后双轴轮组和红色尾灯，支持油罐车判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "油罐车",
+      "subtype": "罐式卡车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "油罐车",
+      "name": "油罐车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "深绿色",
+    "深灰色",
+    "黑色车窗",
+    "黄色车灯",
+    "红色尾灯",
+    "罐式运输",
+    "多轴轮组",
+    "卡车驾驶室"
+  ],
+  "retrieval_profile": {
+    "description": "油罐车；类别：车辆/汽车；属性：绿色、深绿色、深灰色、黑色车窗、黄色车灯、红色尾灯、罐式运输、多轴轮组、卡车驾驶室",
+    "terms": [
+      "油罐车",
+      "车辆",
+      "汽车",
+      "绿色",
+      "深绿色",
+      "深灰色",
+      "黑色车窗",
+      "黄色车灯",
+      "红色尾灯",
+      "罐式运输",
+      "多轴轮组",
+      "卡车驾驶室",
+      "罐式卡车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/truck-5-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "72c677a52d8fd6201adc0531f9e427a273fcb357bc206ae16b2aae28cb253ec8"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

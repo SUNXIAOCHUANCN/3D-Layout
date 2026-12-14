@@ -1,0 +1,145 @@
+{
+  "name": "工厂厂房",
+  "object_label": {
+    "raw": "工厂厂房",
+    "raw_source": "llm",
+    "canonical": "工厂厂房",
+    "canonical_source": "llm_raw",
+    "display": "工厂厂房",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色平顶厂房主体、黄色屋顶边框、三根白黄烟囱和蓝色斜向管道，符合工厂建筑。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "三根烟囱位于主体后方，屋顶有方形设备箱和蓝色管道，前侧平顶附楼带小通风口，支持工厂厂房判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧仍见同一组三根烟囱、蓝色斜管、屋顶平台和附楼，结构关系一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "三根烟囱与高灰色排气塔、厂房主体和黄色边框同时可见，支持工业建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂建筑",
+      "subtype": "厂房",
+      "appearance_motifs": [
+        "工业厂房",
+        "烟囱",
+        "屋顶设备"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.92,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂建筑",
+      "name": "工厂厂房",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色主体",
+    "黄色边框",
+    "白色烟囱",
+    "蓝色管道",
+    "深灰色屋顶",
+    "工业厂房",
+    "工厂用途"
+  ],
+  "retrieval_profile": {
+    "description": "工厂厂房；类别：建筑/建筑物；属性：灰色主体、黄色边框、白色烟囱、蓝色管道、深灰色屋顶、工业厂房、工厂用途",
+    "terms": [
+      "工厂厂房",
+      "建筑",
+      "建筑物",
+      "灰色主体",
+      "黄色边框",
+      "白色烟囱",
+      "蓝色管道",
+      "深灰色屋顶",
+      "工业厂房",
+      "工厂用途",
+      "工厂建筑",
+      "厂房",
+      "烟囱",
+      "屋顶设备"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "de58c0587522c4bd1f235df51ba445b37504711168361adc80d49a861231d3ae"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

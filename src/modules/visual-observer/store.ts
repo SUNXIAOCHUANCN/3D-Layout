@@ -14,7 +14,7 @@ interface State {
 
 export function selectFollowedObserver({ snapshot, follow }: Pick<State, 'snapshot' | 'follow'>): Observer | undefined {
   if (!snapshot.renderer.online || !follow) return undefined
-  return snapshot.observers.find(o => o.observerId === follow && o.state !== 'removed' && o.sceneId === snapshot.renderer.scene?.sceneId)
+  return snapshot.observers.find(o => o.observerId === follow && !['removed', 'ended'].includes(o.state) && o.sceneId === snapshot.renderer.scene?.sceneId)
 }
 
 export const useVisualObserver = create<State>()(persist((set) => ({

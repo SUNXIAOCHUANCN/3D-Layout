@@ -1,0 +1,141 @@
+{
+  "name": "高层建筑",
+  "object_label": {
+    "raw": "高层建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "高层建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见蓝灰楼体、橙褐竖带、多层深灰窗格和平屋顶凸起，支持高层建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧同样有规律窗格、平顶凸起和底部小突出构件，支持高层建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见窄侧面连续窗列和橙褐色墙带，符合多层建筑立面结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见转角立面、两列窗带和屋顶设备状凸起，支持高层建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "高层建筑",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "高层建筑",
+      "name": "高层建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "蓝灰色",
+    "橙褐色",
+    "深灰色",
+    "高层建筑",
+    "多层窗带",
+    "平屋顶",
+    "现代建筑"
+  ],
+  "retrieval_profile": {
+    "description": "高层建筑；类别：建筑/建筑物；属性：蓝灰色、橙褐色、深灰色、高层建筑、多层窗带、平屋顶、现代建筑",
+    "terms": [
+      "高层建筑",
+      "建筑物",
+      "建筑",
+      "蓝灰色",
+      "橙褐色",
+      "深灰色",
+      "多层窗带",
+      "平屋顶",
+      "现代建筑"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-i-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b9a6c3d60897eeb81aae397f2b4d54bda1d855b10b93aaa68640077b7969c5f1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

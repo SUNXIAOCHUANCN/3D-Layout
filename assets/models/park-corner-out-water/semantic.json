@@ -1,0 +1,131 @@
+{
+  "name": "公园水池水面",
+  "object_label": {
+    "raw": "公园水池水面",
+    "raw_source": "llm",
+    "canonical": "公园水池水面",
+    "canonical_source": "llm_raw",
+    "display": "公园水池水面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见大面积青蓝平面，后侧有灰色折角凸起，符合水池水面与池沿。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "青蓝平面右后侧出现灰色L形边缘结构，支持池沿判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "近侧可见灰色V形折边连接青蓝平面，呈水池角落边界。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "左后侧灰色折边沿平面边缘延伸，未显示其他功能部件。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园水池水面",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园水池水面",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.62,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园水池水面",
+      "name": "公园水池水面",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "青蓝色",
+    "灰色",
+    "公园水景",
+    "L形池沿",
+    "薄平面"
+  ],
+  "retrieval_profile": {
+    "description": "公园水池水面；属性：青蓝色、灰色、公园水景、L形池沿、薄平面",
+    "terms": [
+      "公园水池水面",
+      "青蓝色",
+      "灰色",
+      "公园水景",
+      "L形池沿",
+      "薄平面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-corner-out-water",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "96e16d00f1b9cd23262ee350832665e3c1f80eb7a902fc12cd7af59bf7374443"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

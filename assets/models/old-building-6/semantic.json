@@ -1,0 +1,147 @@
+{
+  "name": "旧楼",
+  "object_label": {
+    "raw": "旧楼",
+    "raw_source": "llm",
+    "canonical": "旧楼",
+    "canonical_source": "llm_raw",
+    "display": "旧楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.93,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条浅蓝立面、深灰坡屋顶、连续窗列和中央白色柱廊及台阶，支持旧楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反斜角仍见同样长条楼体、窗列、柱廊入口和台阶状平台。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条楼体、坡屋顶和中央柱廊局部，轮廓与前视图一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧连续窗列、坡屋顶和柱廊入口，支持同一建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "旧楼",
+      "subtype": "多层公共建筑",
+      "appearance_motifs": [
+        "长条形楼体",
+        "坡屋顶",
+        "柱廊入口",
+        "对称窗列"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "旧楼",
+      "name": "旧楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "浅蓝色墙体",
+    "深灰色屋顶",
+    "白色柱廊",
+    "深棕色窗户",
+    "长条形多层建筑",
+    "坡屋顶",
+    "柱廊入口",
+    "旧式公共建筑外观"
+  ],
+  "retrieval_profile": {
+    "description": "旧楼；类别：建筑/建筑物；属性：浅蓝色墙体、深灰色屋顶、白色柱廊、深棕色窗户、长条形多层建筑、坡屋顶、柱廊入口、旧式公共建筑外观",
+    "terms": [
+      "旧楼",
+      "建筑",
+      "建筑物",
+      "浅蓝色墙体",
+      "深灰色屋顶",
+      "白色柱廊",
+      "深棕色窗户",
+      "长条形多层建筑",
+      "坡屋顶",
+      "柱廊入口",
+      "旧式公共建筑外观",
+      "多层公共建筑",
+      "长条形楼体",
+      "对称窗列"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/old-building-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "f9966d33980aca0453d891b49f53d8b279e944e3b9ccf5ffd985fcb68392fee1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

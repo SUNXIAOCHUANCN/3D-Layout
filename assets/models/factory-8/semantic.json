@@ -1,0 +1,141 @@
+{
+  "name": "厂房",
+  "object_label": {
+    "raw": "厂房",
+    "raw_source": "llm",
+    "canonical": "厂房",
+    "canonical_source": "llm_raw",
+    "display": "厂房",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见白色长方体墙体、深灰平屋顶、橙色屋顶边框和两个橙色矩形凸起，支持厂房判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧面有多层水平深色条带，底部有小型突出构件，符合工业建筑侧墙结构"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧可见连续水平条带、灰色基座、屋顶设备和小型检修口状结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "端面可见小门或检修口，屋顶橙色边框和矩形设备凸起与厂房外观一致"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "厂房",
+      "subtype": "工厂建筑",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "厂房",
+      "name": "厂房",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "厂房",
+    "工业建筑",
+    "白色",
+    "深灰色",
+    "橙色",
+    "灰色",
+    "平屋顶",
+    "屋顶通风设备",
+    "长条窗带"
+  ],
+  "retrieval_profile": {
+    "description": "厂房；类别：建筑/建筑物；属性：厂房、工业建筑、白色、深灰色、橙色、灰色、平屋顶、屋顶通风设备、长条窗带",
+    "terms": [
+      "厂房",
+      "建筑",
+      "建筑物",
+      "工业建筑",
+      "白色",
+      "深灰色",
+      "橙色",
+      "灰色",
+      "平屋顶",
+      "屋顶通风设备",
+      "长条窗带",
+      "工厂建筑"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-8",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a509e5ee870619cc852a4973682f73fd51e392cf113251cd049a0a757ca43ecf"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

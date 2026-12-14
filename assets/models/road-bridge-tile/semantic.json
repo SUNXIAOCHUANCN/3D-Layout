@@ -1,0 +1,154 @@
+{
+  "name": "道路桥面模块",
+  "object_label": {
+    "raw": "道路桥面模块",
+    "raw_source": "llm",
+    "canonical": "道路桥面模块",
+    "canonical_source": "llm_raw",
+    "display": "道路桥面模块",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条深灰路面、中央白色短标线和近端浅灰色端部挡墙，支持道路桥面模块判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见同一长条铺装面，两端浅灰色平台与竖起挡墙对称分布，支持桥面片段判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰路面、白色短标线以及端部浅灰色护边，未出现与道路桥面模块冲突的结构。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见窄长桥面轮廓、中央标线和两端桥台状结构，支持道路桥面模块判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路桥面模块",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路桥面模块",
+      "subtype": "桥面片段",
+      "appearance_motifs": [
+        "道路",
+        "桥面",
+        "车道标线",
+        "桥台端部"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路桥面模块",
+      "name": "道路桥面模块",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色路面",
+    "浅灰色桥台端部",
+    "白色车道标线",
+    "道路桥面",
+    "桥梁构件",
+    "长条形"
+  ],
+  "retrieval_profile": {
+    "description": "道路桥面模块；类别：建筑/构件；属性：深灰色路面、浅灰色桥台端部、白色车道标线、道路桥面、桥梁构件、长条形",
+    "terms": [
+      "道路桥面模块",
+      "建筑",
+      "构件",
+      "深灰色路面",
+      "浅灰色桥台端部",
+      "白色车道标线",
+      "道路桥面",
+      "桥梁构件",
+      "长条形",
+      "桥面片段",
+      "道路",
+      "桥面",
+      "车道标线",
+      "桥台端部"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-bridge-tile",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "4081165e857da1cb828d8d4d5344e192d7b5e03ed1835a91bbbaf8b7a4e5aff5"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

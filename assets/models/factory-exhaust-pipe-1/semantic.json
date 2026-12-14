@@ -1,0 +1,152 @@
+{
+  "name": "工厂排气塔组合",
+  "object_label": {
+    "raw": "工厂排气塔组合",
+    "raw_source": "llm",
+    "canonical": "工厂排气塔组合",
+    "canonical_source": "llm_raw",
+    "display": "工厂排气塔组合",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.84,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两个带黑色顶口的灰色筒状塔体、红色环带和长方形底座，支持工厂排气塔组合判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "换视角后仍见双塔与中间橙色细管或支架，支持组合式工业排气装置判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "橙色细管或支架在左塔前侧更明显，双塔轮廓和底座关系一致，支持判断"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反侧看两个塔体仍并排立于底座上，橙色细管部分被遮挡，未见冲突结构"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工厂排气塔组合",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂排气塔",
+      "subtype": "双塔组合",
+      "appearance_motifs": [
+        "冷却塔造型",
+        "工业排气塔"
+      ],
+      "asset_kind": "assembly",
+      "members": [
+        "左侧排气塔",
+        "右侧排气塔"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂排气塔",
+      "name": "工厂排气塔组合",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "红色",
+    "黑色",
+    "橙色",
+    "工厂排气",
+    "冷却塔造型",
+    "双塔组合"
+  ],
+  "retrieval_profile": {
+    "description": "工厂排气塔组合；类别：道具；属性：灰色、红色、黑色、橙色、工厂排气、冷却塔造型、双塔组合",
+    "terms": [
+      "工厂排气塔组合",
+      "道具",
+      "灰色",
+      "红色",
+      "黑色",
+      "橙色",
+      "工厂排气",
+      "冷却塔造型",
+      "双塔组合",
+      "工厂排气塔",
+      "工业排气塔",
+      "左侧排气塔",
+      "右侧排气塔"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-exhaust-pipe-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b0b6e6a8db69a2b1e883d75dbcb413613f49f52647e408965cdc7255437b4a6b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

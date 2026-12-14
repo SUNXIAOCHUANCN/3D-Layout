@@ -1,0 +1,148 @@
+{
+  "name": "双层住宅房屋",
+  "object_label": {
+    "raw": "双层住宅房屋",
+    "raw_source": "llm",
+    "canonical": "房屋",
+    "canonical_source": "taxonomy_normalization",
+    "display": "双层住宅房屋",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰墙体、深灰坡屋顶、多扇带橙色窗台的窗户、烟囱及前侧入口遮檐，支持双层住宅房屋。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见屋顶交接形成的L形体块、山墙和多面窗户，支持住宅房屋。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续两层墙面、上下排列窗户、深灰屋檐和坡屋顶，支持住宅房屋。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧山墙、烟囱、多扇窗户和低矮附体，支持住宅房屋。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "住宅房屋",
+      "subtype": "双层住宅",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "房屋"
+    ],
+    "leaf": "房屋",
+    "status": "matched",
+    "confidence": 0.98,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "住宅房屋",
+      "name": "双层住宅房屋",
+      "category_path": [
+        "建筑",
+        "房屋"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "房屋"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "浅灰色墙体",
+    "深灰色坡屋顶",
+    "橙色窗台",
+    "深灰色门窗与基座",
+    "双层住宅结构",
+    "多窗住宅",
+    "烟囱",
+    "入口遮檐",
+    "住宅用途"
+  ],
+  "retrieval_profile": {
+    "description": "双层住宅房屋；类别：建筑/房屋；属性：浅灰色墙体、深灰色坡屋顶、橙色窗台、深灰色门窗与基座、双层住宅结构、多窗住宅、烟囱、入口遮檐、住宅用途",
+    "terms": [
+      "双层住宅房屋",
+      "房屋",
+      "建筑",
+      "浅灰色墙体",
+      "深灰色坡屋顶",
+      "橙色窗台",
+      "深灰色门窗与基座",
+      "双层住宅结构",
+      "多窗住宅",
+      "烟囱",
+      "入口遮檐",
+      "住宅用途",
+      "住宅房屋",
+      "双层住宅"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/house-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "1096e0d39179a40234b187d6bf26f2633731223326bcc21805c6e435c70aed8c"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

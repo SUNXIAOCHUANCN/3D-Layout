@@ -1,0 +1,136 @@
+{
+  "name": "红色小房子",
+  "object_label": {
+    "raw": "红色小房子",
+    "raw_source": "llm",
+    "canonical": "红色小房子",
+    "canonical_source": "llm_raw",
+    "display": "红色小房子",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红色墙体、深灰平屋顶、多扇带窗台黑窗、底部门洞和屋顶通风口，支持小房子判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两面红墙、黑色窗户、橙色基座和屋顶通风口，符合建筑体块特征"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见较空的红色墙面、屋顶通风口和侧边深灰小构件，符合建筑背面或侧面"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红色墙体、黑色窗户、深灰屋顶通风口和橙色基座，支持同一建筑判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "小房子",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "房屋"
+    ],
+    "leaf": "房屋",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "小房子",
+      "name": "红色小房子",
+      "category_path": [
+        "建筑",
+        "房屋"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "砖红色墙面",
+    "深灰色平屋顶",
+    "橙色基座",
+    "黑色窗户与浅黄色窗台",
+    "屋顶通风口",
+    "房屋建筑"
+  ],
+  "retrieval_profile": {
+    "description": "红色小房子；类别：建筑/房屋；属性：砖红色墙面、深灰色平屋顶、橙色基座、黑色窗户与浅黄色窗台、屋顶通风口、房屋建筑",
+    "terms": [
+      "红色小房子",
+      "建筑",
+      "房屋",
+      "砖红色墙面",
+      "深灰色平屋顶",
+      "橙色基座",
+      "黑色窗户与浅黄色窗台",
+      "屋顶通风口",
+      "房屋建筑",
+      "小房子"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/shop-7-b",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "49939696182100cc2114c4a0a0728783393b2bbec68c79ff9b99c24a61164723"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

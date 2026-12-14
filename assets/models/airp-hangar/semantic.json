@@ -1,0 +1,142 @@
+{
+  "name": "深灰蓝色平台地台",
+  "object_label": {
+    "raw": "深灰蓝色平台地台",
+    "raw_source": "llm",
+    "canonical": "深灰蓝色平台地台",
+    "canonical_source": "llm_raw",
+    "display": "深灰蓝色平台地台",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.64,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见大面积深灰顶面和蓝色低矮侧壁，轮廓为扁平矩形台体。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰顶面、蓝色侧壁及一侧灰色面板，支持厚实低矮平台。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色侧带与蓝色边框连续，顶面与45°视角一致，无结构冲突。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰顶面和蓝色侧边，边缘略弧形，支持同一平台地台。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "深灰蓝色平台地台",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "平台地台",
+      "subtype": "低矮矩形平台",
+      "appearance_motifs": [
+        "深灰顶面",
+        "蓝色包边",
+        "灰色侧板",
+        "轻微弧形边缘"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.58,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "平台地台",
+      "name": "深灰蓝色平台地台",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色顶面",
+    "蓝色侧边",
+    "灰色侧板",
+    "低矮矩形平台",
+    "铺地/地台用途",
+    "机库场景暗示"
+  ],
+  "retrieval_profile": {
+    "description": "深灰蓝色平台地台；属性：深灰色顶面、蓝色侧边、灰色侧板、低矮矩形平台、铺地/地台用途、机库场景暗示",
+    "terms": [
+      "深灰蓝色平台地台",
+      "深灰色顶面",
+      "蓝色侧边",
+      "灰色侧板",
+      "低矮矩形平台",
+      "铺地/地台用途",
+      "机库场景暗示",
+      "平台地台",
+      "深灰顶面",
+      "蓝色包边",
+      "轻微弧形边缘"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airp-hangar",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "93f05dcf4e485f7461b5fe221bc68643116594c44c281deb7a1872f3503437cb"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

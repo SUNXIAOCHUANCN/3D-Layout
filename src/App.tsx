@@ -1,7 +1,13 @@
+import { TreeInspector } from './modules/scene-tree/Inspector'
+import { SceneTreePanel } from './modules/scene-tree/Panel'
+import { TreeViewport } from './modules/scene-tree/Viewport'
+import { useTreeController } from './modules/scene-tree/controller'
+
 import { startAgentRecordingBridge } from './modules/agent-recording/bridge'
 import { startVisualObserverBridge } from './modules/visual-observer/bridge'
 import { VisualObserverPanel, ObservationBadge } from './modules/visual-observer/Panel'
 import { useVisualObserver, selectFollowedObserver } from './modules/visual-observer/store'
+import { startLayoutMapBridge, LayoutMapPanel, LayoutMapRig, useLayoutMap } from './modules/layout-map'
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import { SceneCanvas } from './components/SceneCanvas'
 import { bus } from './core/events'
@@ -52,10 +58,22 @@ function loadSizes(): { left: number; right: number } {
 }
 
 export default function App() {
+  const [treeDetails, setTreeDetails] = useState(true)
+  const [treeOn, setTreeOn] = useState(() => new URLSearchParams(location.search).get('tree') === '1')
   useEffect(startAgentRecordingBridge, [])
   useEffect(startVisualObserverBridge, [])
+  useEffect(startLayoutMapBridge, [])
   const observerFollowing = useVisualObserver(s => !!selectFollowedObserver(s))
   const [observerPanelOn, setObserverPanelOn] = useState(true)
+  // 地图面板默认收起：它是给 Agent 用的，用户需要看时才展开
+  const [mapPanelOn, setMapPanelOn] = useState(false)
+  // 插件开关只管面板 UI；关插件时必须把「镜头跟随模型」一并关掉，否则相机会继续被模型镜头接管
+  const mapAgentFollowing = useLayoutMap(s => s.followAgent)
+  const toggleMapPanel = () => {
+    // 无论开还是关都先回到自由视角：打开面板不代表要看模型镜头
+    useLayoutMap.getState().setFollowAgent(false)
+    setMapPanelOn(v => !v)
+  }
   const boot = useSceneStore(s => s.boot)
   const hasScene = useSceneStore(s => s.document !== null)
   const sceneError = useSceneStore(s => s.sceneError)
@@ -63,7 +81,7 @@ export default function App() {
   const [scenes, setScenes] = useState<SceneIndexEntry[]>([])
   // 编辑器模块开关：URL ?editor=0/1 > 场景 view.json 的 editor.enabled > 默认开
   const urlEditor = new URLSearchParams(location.search).get('editor')
-  const [buildOn, setBuildOn] = useState(() => new URLSearchParams(location.search).get('build') === '1')
+  const [buildOn, setBuildOn] = useState(() => new URLSearchParams(location.search).get('build') === '1' && !treeOn)
   const [recordingOn, setRecordingOn] = useState(false)
   const [buildTab, setBuildTab] = useState<(typeof BUILD_TABS)[number][0]>('library')
   const placing = usePlacement(state => state.ref !== null)
@@ -92,8 +110,9 @@ export default function App() {
   const hostBusyRef = useRef(() => useAgentStore.getState().phase !== 'idle' || useNewAgentStore.getState().phase !== 'idle' || usePartitionAgentStore.getState().busy)
   const coagent = useCoAgentModule(coagentOn, { isHostBusy: hostBusyRef.current })
   // 写者互斥的唯一判断来源（SPEC §1.4 清单，单测 + T13 实跑覆盖）
-  const locks = deriveHostLocks({ editorEnabled: editorOn || buildOn, agentBusy: agentPhase !== 'idle' || newAgentPhase !== 'idle' || partitionAgentBusy, coagentPhase: coagent.phase })
-  const manualEditing = locks.manualEditing
+  const locks = deriveHostLocks({ editorEnabled: editorOn || buildOn || treeOn, agentBusy: agentPhase !== 'idle' || newAgentPhase !== 'idle' || partitionAgentBusy, coagentPhase: coagent.phase })
+  const manualEditing = locks.manualEditing && !treeOn
+  const tree = useTreeController(treeOn && locks.manualEditing)
 
   useEffect(() => {
     void (async () => {
@@ -162,7 +181,7 @@ export default function App() {
     document.body.style.userSelect = 'none'
   }
 
-  useEditorModule(manualEditing && !buildOn, !buildOn && (editorOn || agentOn || newAgentOn || partitionAgentOn))
+  useEditorModule(manualEditing && !buildOn, !treeOn && !buildOn && (editorOn || agentOn || newAgentOn || partitionAgentOn))
   useManualBuildModule(manualEditing && buildOn, buildOn)
   useAgentModule(agentOn && locks.agentModuleEnabled)
   useNewAgentModule(newAgentOn && locks.agentModuleEnabled)
@@ -180,13 +199,30 @@ export default function App() {
           collapsed={leftCollapsed}
           onToggle={() => setLeftCollapsed(v => !v)}
           plugins={[
+            {
+              id: 'scene-tree',
+              name: '场景树',
+              description: '层级着色 · 鸟瞰框选 · 人工编组',
+              enabled: treeOn,
+              onToggle: () => {
+                if (!treeOn) {
+                  setBuildOn(false)
+                  useLayoutMap.getState().setFollowAgent(false)
+                  useVisualObserver.getState().setFollow(null)
+                }
+                setTreeOn(v => !v)
+              },
+              panel: tree ? <SceneTreePanel key={tree.index.root.id} {...tree.panel} /> : <div>等待场景就绪或编辑解锁</div>,
+            },
             { id: 'visual-observer', name: '观察者管理', description: '调查分组 · 镜头显隐 · 任务管理', enabled: observerPanelOn, onToggle: () => setObserverPanelOn(v => !v), panel: <VisualObserverPanel /> },
+            { id: 'layout-map', name: '场景地图', description: '俯视小地图 · 点击定位 · 跟随模型镜头', enabled: mapPanelOn, onToggle: toggleMapPanel, panel: <LayoutMapPanel /> },
             {
               id: 'manual-editor',
               name: '人工编辑',
               description: '变换 · 属性 · 保存',
               enabled: manualEditing && !buildOn,
               onToggle: () => {
+                if (treeOn) { setTreeOn(false); setEditorOn(true); return }
                 if (buildOn) {
                   setBuildOn(false)
                   setEditorOn(true)
@@ -200,6 +236,7 @@ export default function App() {
               description: '选择 · 变换 · 地形 · 素材放置',
               enabled: manualEditing && buildOn,
               onToggle: () => {
+                setTreeOn(false)
                 if (!buildOn) {
                   setEditorOn(false)
                   setBuildTab('library')
@@ -259,9 +296,10 @@ export default function App() {
         {!leftCollapsed && <div className="vresize" onMouseDown={startResize('left')} title="拖拽调整宽度" />}
         <div className={`viewport${observerFollowing ? ' visual-follow' : ''}`}>
           <ObservationBadge />
+          {mapAgentFollowing && <div className="map-follow-badge" role="status">镜头跟随模型 · 拖动已暂停（在「场景地图」里关闭跟随即可自由移动）</div>}
           {hasScene ? (
             <SceneCanvas showLightHelpers={editorOn || buildOn} honorEditorHidden={buildOn}
-              fixedView={buildOn && buildView !== 'perspective'} disableOrbitRotate={buildOn && placing}>
+              fixedView={tree?.panel.top || (buildOn && buildView !== 'perspective')} disableOrbitRotate={buildOn && placing}>
               {manualEditing && !buildOn && <EditorGizmo />}
               {manualEditing && buildOn && <>
                 {!placing && buildInteraction === 'select' && <ManualBuildGizmo />}
@@ -271,16 +309,26 @@ export default function App() {
                 <TerrainBrushLayer />
               </>}
               {buildOn && <BuildOrthoView />}
+              {tree && <TreeViewport tree={tree} />}
               <ViewportRecorder />
               {agentOn && <AgentPickHighlight />}
               {newAgentOn && <NewAgentPickHighlight />}
               {/* W04：CoAgent 渲染端口（独立相机 + 离屏捕获），关插件即卸载并释放离屏资源 */}
               {coagentOn && <CoAgentBridge runtime={coagent.runtime} />}
+              {/* 场景地图：算 AABB 交给地图桥，并在跟随时投影模型镜头 */}
+              <LayoutMapRig />
             </SceneCanvas>
           ) : (
             <div className="empty-state">{sceneError ?? '正在加载场景…'}</div>
           )}
           {hasScene && manualEditing && buildOn && <TransformToolbar />}
+          {tree && <div style={{
+            position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)',
+            background: '#17232aed', color: '#f5eee0', borderRadius: 6, padding: '7px 12px',
+            fontSize: 12, pointerEvents: 'none', maxWidth: '92%', width: 'max-content',
+          }}>
+            {tree.path.join('  ›  ') || (tree.panel.box ? '拖框选择 · Shift 追加' : '悬停查看路径 · Ctrl 多选 · 中键平移')}
+          </div>}
           <LoadingOverlay />
         </div>
         {!rightCollapsed && <div className="vresize" onMouseDown={startResize('right')} title="拖拽调整宽度" />}
@@ -289,10 +337,13 @@ export default function App() {
           collapsed={rightCollapsed}
           onToggle={() => setRightCollapsed(v => !v)}
           locked={locks.historyLocked || (buildOn && !manualEditing)}
-          tabs={buildOn && <nav className="build-tabs" aria-label="搭建工作区">
+          tabs={tree ? <nav className="build-tabs" aria-label="场景树工作区">
+            <button className="btn" aria-pressed={treeDetails} onClick={() => setTreeDetails(true)}>节点详情</button>
+            <button className="btn" aria-pressed={!treeDetails} onClick={() => setTreeDetails(false)}>历史记录</button>
+          </nav> : buildOn && <nav className="build-tabs" aria-label="搭建工作区">
             {BUILD_TABS.map(([id, label]) => <button className="btn" key={id} aria-pressed={buildTab === id} onClick={() => setBuildTab(id)}>{label}</button>)}
           </nav>}
-          content={buildOn && buildTab !== 'history'
+          content={tree && treeDetails ? <TreeInspector tree={tree} /> : buildOn && buildTab !== 'history'
             ? buildTab === 'library' && manualEditing ? <ModelLibrary revealTools={() => setLeftCollapsed(false)} />
               : buildTab === 'inspector' && manualEditing ? <div className="build-side-content"><BuildInspector /></div>
                 : <div className="inspector-empty">编辑已暂停</div>

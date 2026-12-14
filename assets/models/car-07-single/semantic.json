@@ -1,0 +1,136 @@
+{
+  "name": "橙色四门轿车",
+  "object_label": {
+    "raw": "橙色四门轿车",
+    "raw_source": "llm",
+    "canonical": "橙色四门轿车",
+    "canonical_source": "llm_raw",
+    "display": "橙色四门轿车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.98,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色车尾、红色尾灯、后保险杠、车顶、侧窗和后轮，符合轿车结构。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色车头、浅黄色前灯、灰色保险杠、前轮、侧窗和车门线。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车头灯组、前保险杠、侧面车门、轮拱和深灰车窗。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾灯、后保险杠、后轮、侧窗和橙色三厢车身轮廓。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "轿车",
+      "subtype": "四门轿车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.99,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "轿车",
+      "name": "橙色四门轿车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色车身",
+    "深灰色车窗",
+    "四门轿车",
+    "车轮与轮拱",
+    "前灯尾灯与保险杠",
+    "载客用途"
+  ],
+  "retrieval_profile": {
+    "description": "橙色四门轿车；类别：车辆/汽车；属性：橙色车身、深灰色车窗、四门轿车、车轮与轮拱、前灯尾灯与保险杠、载客用途",
+    "terms": [
+      "橙色四门轿车",
+      "车辆",
+      "汽车",
+      "橙色车身",
+      "深灰色车窗",
+      "四门轿车",
+      "车轮与轮拱",
+      "前灯尾灯与保险杠",
+      "载客用途",
+      "轿车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/car-07-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "e12bfaf292495e9d4a6e087a2e10f2634cae0f6bf46ec3fcd1be9b07c054e562"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

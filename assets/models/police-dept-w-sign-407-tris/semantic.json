@@ -1,0 +1,155 @@
+{
+  "name": "警察局建筑",
+  "object_label": {
+    "raw": "警察局建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "警察局建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见正面 POLICE 白色字样、蓝色墙带、多扇窗、屋顶天线和入口雨棚，支持警察局建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见相邻立面的 POLICE 字样、入口雨棚、多窗和屋顶设备块，支持同一建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见背侧立面的规则窗户、小门、蓝色墙带、深灰屋顶及屋顶天线和设备块，支持建筑体块判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧立面的多窗、小门、平屋顶、天线和设备块，支持警察局建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "警察局",
+      "subtype": "公共建筑",
+      "appearance_motifs": [
+        "POLICE字样",
+        "蓝灰分层",
+        "平屋顶",
+        "多窗立面"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "警察局",
+      "name": "警察局建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "蓝色外墙",
+    "深灰色屋顶与底层",
+    "白色POLICE标识",
+    "警察局用途",
+    "平屋顶",
+    "多窗立面",
+    "屋顶天线",
+    "入口雨棚",
+    "白色窗框"
+  ],
+  "retrieval_profile": {
+    "description": "警察局建筑；类别：建筑/建筑物；属性：蓝色外墙、深灰色屋顶与底层、白色POLICE标识、警察局用途、平屋顶、多窗立面、屋顶天线、入口雨棚、白色窗框",
+    "terms": [
+      "警察局建筑",
+      "建筑物",
+      "建筑",
+      "蓝色外墙",
+      "深灰色屋顶与底层",
+      "白色POLICE标识",
+      "警察局用途",
+      "平屋顶",
+      "多窗立面",
+      "屋顶天线",
+      "入口雨棚",
+      "白色窗框",
+      "警察局",
+      "公共建筑",
+      "POLICE字样",
+      "蓝灰分层"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/police-dept-w-sign-407-tris",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "ebddf1d63198866ac62fa4165c10efacd05b7395b4602ab1072c08d8ea368cb1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -150,12 +150,13 @@ export function startRecording(analysis = DEFAULT_ANALYSIS) {
   }
   sample(capture, 'start', pose, startTime)
   capture.unsubscribe = bus.on('edit:applied', event => {
+    if (event.entries.every(e => e.cmd === 'edit_tree')) return
     const time = performance.now()
     const camera = engine.readViewport() ?? data.samples.at(-1)!
     sample(capture, 'before-edit', camera, time)
     const revisionBefore = capture.revision++
     const seq = ++capture.seq
-    const changes: Change[] = event.entries.map(entry => {
+    const changes: Change[] = event.entries.filter(e => e.cmd !== 'edit_tree').map(entry => {
       const beforeSide = event.direction === 'undo' ? 'after' : 'before'
       const afterSide = event.direction === 'undo' ? 'before' : 'after'
       if ('lightId' in entry) {

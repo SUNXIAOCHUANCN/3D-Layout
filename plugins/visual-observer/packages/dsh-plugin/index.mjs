@@ -10,7 +10,7 @@ const [{SceneClient},{applyVisualBudget,freeze,images},{executeLayoutCommand},{C
 export const name='layout-visual-observer'
 export const inject=['agents','subagents','tools','attachments','systemPrompt','llm','commands','workingDirectory']
 const COMMON=['layout_camera_observe','layout_camera_control','layout_evidence_save','layout_evidence_get']
-const CHILD_ONLY=['layout_observer_checkpoint','layout_observer_report']
+const CHILD_ONLY=['layout_observer_checkpoint','layout_observer_report','layout_observer_message']
 const CHILD=[...COMMON,...CHILD_ONLY]
 const instructions='进行场景观察时，使用与你绑定的专属镜头。根据实际画面自主选择观察动作；每次镜头动作直接返回新图。相机原地转向，不环绕。使用 frameId 和左上角原点的归一化点坐标。图像过期时先重新观察。证据必须来自实际看过的图，区分确认与猜测。不要凭文字位置假装看见图像。'
 const params=properties=>({type:'object',properties,additionalProperties:false})
@@ -42,7 +42,7 @@ export function apply(ctx,config={}) {
     if(configured.has(agentCtx))return ()=>{}
     configured.add(agentCtx)
     // Add scene capabilities to the main DSH agent; never whitelist away its host tools.
-    const undos=[agentCtx.tools.restrict(role==='lead'?{deny:CHILD_ONLY}:{allow:CHILD}),agentCtx.systemPrompt.section({name:'layout-observer',order:70,text:(role==='lead'?'你仍是当前 DSH 主 Agent。场景观察是附加能力，保留本会话原有的编程、文件编辑、终端和命令能力，具体以当前可用工具及宿主权限为准；不需要为继续文件工作新开会话。以下规则仅针对场景观察。':'')+instructions+(role==='lead'?' 你绑定主镜头，初始位于鸟瞰位置。可在当前图上部署独立视觉 Subagent，综合它们的证据，自主决定是否追加任务。子观察者提前停止时返回文字阶段结果；completed=false 表示任务未完成，不能当成最终报告。子代理自然语言回复不代表报告提交成功，应检查状态中的 report；缺少报告时可发送“按已有证据提交报告，不再探索”。只有需要核查具体证据时才主动读取图片。':CHILD_INSTRUCTIONS)})]
+    const undos=[agentCtx.tools.restrict(role==='lead'?{deny:CHILD_ONLY}:{allow:CHILD}),agentCtx.systemPrompt.section({name:'layout-observer',order:70,text:(role==='lead'?'你仍是当前 DSH 主 Agent。场景观察是附加能力，保留本会话原有的编程、文件编辑、终端和命令能力，具体以当前可用工具及宿主权限为准；不需要为继续文件工作新开会话。以下规则仅针对场景观察。':'')+instructions+(role==='lead'?' 你绑定主镜头，初始位于鸟瞰位置。可在当前图上部署独立视觉 Subagent，综合它们的证据，自主决定是否追加任务。子观察者提前停止时返回文字阶段结果；completed=false 表示任务未完成，不能当成最终报告。子代理自然语言回复不代表报告提交成功，应检查状态中的 report；缺少报告时可发送“按已有证据提交报告，不再探索”。只有需要核查具体证据时才主动读取图片。暂停用 layout_observer_pause，确定不再需要观察者时用 layout_observer_end 立即结束并取回已有结果；等待进度用 wait/status，不为查询进度而暂停。收到子观察者 replay=true 的消息时，通过 layout_observer_send 回应；replay=false 无需回应，避免纯确认和往返闲聊。':CHILD_INSTRUCTIONS)})]
     const release=()=>{if(!setups.has(agentCtx))return;setups.delete(agentCtx);configured.delete(agentCtx);for(const undo of undos.reverse())undo()}
     setups.set(agentCtx,release)
     return release
@@ -67,6 +67,10 @@ export function apply(ctx,config={}) {
       return decision
     }
     if(!binding)return next()
+    if(binding.role==='observer'){
+      const snapshot=await client.status(),observer=snapshot.observers.find(o=>o.observerId===binding.observerId)
+      if(observer && ['waiting_parent','ended','removed','paused'].includes(observer.state))return {kind:'reject'}
+    }
     const pending=pendingChildren.get(agent.id)
     if(pending)await pending.ready
     signal.throwIfAborted()
@@ -96,7 +100,7 @@ export function apply(ctx,config={}) {
     agent.followup(message([{type:'text',text:task},...await contentFor(frame)]));return frame
   },async restore(){
     const snapshot=await client.status()
-    for(const o of snapshot.observers)if(o.state!=='removed'){
+    for(const o of snapshot.observers)if(!['removed','ended'].includes(o.state)){
       bindings.set(o.hostSessionId,{...bindings.get(o.hostSessionId),observerId:o.observerId,role:o.role,sessionId:o.hostSessionId,taskId:o.taskId,parentSessionId:snapshot.observers.find(p=>p.observerId===o.parentId)?.hostSessionId})
       const agent=ctx.agents.get(o.hostSessionId)
       if(agent)setup(agent.ctx,o.role)
@@ -160,10 +164,31 @@ export function apply(ctx,config={}) {
     do{exec.signal.throwIfAborted();snapshot=await call(exec.agent,'observer.status');const found=snapshot.observers.find(o=>o.observerId===args.observerId);if(found && !['running','preparing'].includes(found.state))return {observer:found};await sleep(150)}while(Date.now()<deadline)
     return {state:'waiting',observer:snapshot.observers.find(o=>o.observerId===args.observerId)??null}
   })
-  for(const operation of ['pause','remove'])register('layout_observer_'+operation,operation==='pause'?'停止当前探索，保留原会话与镜头，返回文字阶段结果和未完成事项，不附图片。':'移除完整观察者并归档证据，返回文字阶段结果，不附图片。',params({observerId:str}),async(args,exec)=>{
+  for(const operation of ['pause','end','remove'])register('layout_observer_'+operation,operation==='pause'?'停止当前探索，保留原会话与镜头，返回文字阶段结果和未完成事项，不附图片。':operation==='end'?'立即正式结束观察者，返回已有报告或文字阶段结果。不能恢复，后续需重新部署。':'移除完整观察者并归档证据，返回文字阶段结果，不附图片。',params({observerId:str}),async(args,exec)=>{
     const binding=[...bindings.values()].find(b=>b.observerId===args.observerId),result=await call(exec.agent,'observer.'+operation,args,exec)
-    if(binding){binding.stopDelivered=true;ctx.subagents.interrupt(binding.sessionId,{kind:'ancestor',agent:exec.agent});await ctx.agents.get(binding.sessionId)?.whenIdle();if(operation==='remove'){await binding.activation?.dispose();bindings.delete(binding.sessionId)}}
+    if(binding && !(operation==='end' && binding.endDisposed)){binding.stopDelivered=true;ctx.subagents.interrupt(binding.sessionId,{kind:'ancestor',agent:exec.agent});await ctx.agents.get(binding.sessionId)?.whenIdle();if(operation!=='pause'){await binding.activation?.dispose();if(operation==='end')binding.endDisposed=true;else bindings.delete(binding.sessionId)}}
     return {observerId:result.observerId,taskId:result.taskId,state:result.state,partialResult:result.partialResult}
+  })
+  register('layout_observer_message','主动向主 Agent 发送文字和/或图片。frameIds 指定自己已观察过的图；replay=true 时等待主 Agent 回应，false 时继续工作。仅在有新信息或需要协调时发送，避免重复消息和纯确认。', {...params({text:str,frameIds:{type:'array',items:str},replay:{type:'boolean'}}),required:['replay']},async(args,exec)=>{
+    const binding=bindings.get(exec.agent.id)
+    check(binding?.role==='observer','只有子观察者可向主 Agent 发消息')
+    const parent=binding.parent??ctx.agents.get(binding.parentSessionId)
+    check(parent,'主 Agent 尚未恢复，请稍后重试')
+    const content=[{type:'text',text:`视觉观察者 ${binding.observerId} 发来消息（replay=${args.replay}）：${args.text??''}`}]
+    for(const frameId of args.frameIds??[]){
+      const frame=await call(exec.agent,'evidence.get',{frameId},exec)
+      check(frame.observerId===binding.observerId,'只能发送自己观察过的图片')
+      content.push(...await contentFor(frame))
+    }
+    const record=await call(exec.agent,'message.send',args,exec)
+    try {
+      if(args.replay)await ctx.subagents.sendMessage(exec.agent,parent.id,content,{signal:exec.signal})
+      else parent.inject(message(content))
+    }catch(error){
+      await call(exec.agent,'message.failed',{messageId:record.messageId,error:error.message}).catch(()=>{})
+      throw error
+    }
+    return {messageId:record.messageId,state:args.replay?'waiting_parent':'sent',next:args.replay?'等待主 Agent 回应，停止本轮执行；不要继续探索或重复催问。':'消息已交付，继续当前任务；无需发送纯确认消息。'}
   })
   register('layout_observer_checkpoint','保存简短文字阶段记录：已发现什么、尚未解决什么及当前任务的证据编号。不会结束探索。',params({summary:str,unresolved:{type:'array',items:str},evidence:{type:'array',items:str}}),async(args,exec)=>call(exec.agent,'progress.checkpoint',args,exec))
   register('layout_observer_report','提交实际观察结果和证据，然后结束本轮回复。区分已确认现象与猜测。',params({location:str,phenomenon:str,certainty:{type:'string',enum:['confirmed','uncertain']},evidence:{type:'array',items:str},followup:str}),async(args,exec)=>call(exec.agent,'report.submit',args,exec))
@@ -177,9 +202,9 @@ export function apply(ctx,config={}) {
       const snapshot=await client.status()
       for(const binding of bindings.values()) {
         const observer=snapshot.observers.find(o=>o.observerId===binding.observerId)
-        if(!observer || !['paused','removed'].includes(observer.state))continue
-        if(binding.role==='lead')continue
-        const removed=observer.state==='removed'
+        if(!observer || !['paused','removed','ended'].includes(observer.state))continue
+        if(binding.role==='lead' || (binding.endDisposed && observer.state==='ended'))continue
+        const removed=['removed','ended'].includes(observer.state)
         if(!removed && (!binding.started || binding.stopDelivered || !observer.partialResult))continue
         const parent=binding.parent??ctx.agents.get(binding.parentSessionId)
         if(!parent && !removed)continue
@@ -212,7 +237,7 @@ export function apply(ctx,config={}) {
   ctx.on('dispose',async()=>{
     disposed=true
     clearInterval(stopWatcher)
-    for(const binding of bindings.values())if(binding.role==='observer'){
+    for(const binding of bindings.values())if(binding.role==='observer' && !binding.endDisposed){
       const parent=binding.parent??ctx.agents.get(binding.parentSessionId)
       if(parent){
         await call(parent,'observer.pause',{observerId:binding.observerId}).catch(()=>{})

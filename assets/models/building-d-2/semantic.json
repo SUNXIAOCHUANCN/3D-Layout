@@ -1,0 +1,154 @@
+{
+  "name": "公寓楼",
+  "object_label": {
+    "raw": "公寓楼",
+    "raw_source": "llm",
+    "canonical": "公寓楼",
+    "canonical_source": "llm_raw",
+    "display": "公寓楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色多层立面、多列深灰窗、底层门和深灰平屋顶上的凸起，支持公寓楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一正面角度仍见规则窗列、底层门和屋顶凸起，支持同一多层住宅建筑。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见无窗的大面积侧墙或背墙、平屋顶和屋顶凸起，支持建筑体块判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色侧墙、深灰平屋顶及屋顶设备，支持公寓楼外观判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公寓楼",
+      "subtype": "多层住宅楼",
+      "appearance_motifs": [
+        "橙色立面",
+        "深灰平屋顶",
+        "规则矩形窗",
+        "屋顶凸起"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.94,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公寓楼",
+      "name": "公寓楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色立面",
+    "深灰色屋顶",
+    "白色边角线",
+    "住宅建筑",
+    "平顶",
+    "矩形窗格",
+    "屋顶凸起设备",
+    "入口门"
+  ],
+  "retrieval_profile": {
+    "description": "公寓楼；类别：建筑/建筑物；属性：橙色立面、深灰色屋顶、白色边角线、住宅建筑、平顶、矩形窗格、屋顶凸起设备、入口门",
+    "terms": [
+      "公寓楼",
+      "建筑",
+      "建筑物",
+      "橙色立面",
+      "深灰色屋顶",
+      "白色边角线",
+      "住宅建筑",
+      "平顶",
+      "矩形窗格",
+      "屋顶凸起设备",
+      "入口门",
+      "多层住宅楼",
+      "深灰平屋顶",
+      "规则矩形窗",
+      "屋顶凸起"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-d-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "713bc43d76bbc6f8693cd016f0b78a304eb591cd08ef12a626c602148e14a897"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

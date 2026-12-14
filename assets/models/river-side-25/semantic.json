@@ -1,0 +1,134 @@
+{
+  "name": "河岸护板",
+  "object_label": {
+    "raw": "河岸护板",
+    "raw_source": "llm",
+    "canonical": "河岸护板",
+    "canonical_source": "llm_raw",
+    "display": "河岸护板",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.58,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长矩形顶面、下折竖直面和深灰底带，支持折边护板判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "同一折边结构从相反斜角仍可见，短斜线状细节位置一致，支持单体板状构件。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "只见完整长方形平面，未见支架、底座、床面支撑或车轮，反驳显示器、床和车辆判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面仍为平整长方形板面，轮廓与护板一致。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "河岸护板",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "河岸护板",
+      "subtype": "折边护板",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.55,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "河岸护板",
+      "name": "河岸护板",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "浅灰褐色",
+    "深灰色",
+    "长条形",
+    "折边板",
+    "护岸构件"
+  ],
+  "retrieval_profile": {
+    "description": "河岸护板；属性：灰色、浅灰褐色、深灰色、长条形、折边板、护岸构件",
+    "terms": [
+      "河岸护板",
+      "灰色",
+      "浅灰褐色",
+      "深灰色",
+      "长条形",
+      "折边板",
+      "护岸构件",
+      "折边护板"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/river-side-25",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b63886ec5cc4de46cbccd2d3de3b720a8035f1b196dc501a42a68d786b27882d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

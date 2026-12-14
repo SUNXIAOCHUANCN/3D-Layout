@@ -1,0 +1,680 @@
+/* 场景树面板：只引用 tokens 变量。
+   缩进步长随侧栏宽度伸缩（容器查询单位），窄栏里深层节点不至于把名字挤没。 */
+.scene-tree-panel {
+  --st-step: clamp(8px, 3.6cqw, 11px);
+  --st-row: 22px;
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font: 12px var(--font-ui);
+  color: var(--ink);
+}
+.st-icon {
+  display: block;
+  flex: none;
+}
+
+/* ------------------------------- 顶栏 ------------------------------- */
+
+.st-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+@container (max-width: 225px) {
+  .st-top .st-level > span { display: none; }
+  .st-top .st-btn { padding-inline: 5px; }
+  .st-top .seg button { padding-inline: 4px; }
+  .st-bar .st-icon { display: none; }
+}
+.st-top .seg {
+  flex: none;
+}
+.st-top .seg button {
+  min-width: 30px;
+  padding: 0 6px;
+}
+.st-level {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-left: auto;
+}
+.st-level > span {
+  flex: none;
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.st-select {
+  min-width: 0;
+  height: 27px;
+  padding: 0 4px;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font: 11.5px var(--font-ui);
+  box-shadow: var(--bevel);
+  cursor: pointer;
+}
+
+/* 按钮：比全局 .btn 再矮一点，侧栏里能多留一行给树 */
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  box-shadow: var(--bevel);
+  font: 500 11px var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform 80ms var(--ease);
+}
+.st-btn:hover:not(:disabled) {
+  background: var(--paper-3);
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+.st-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.st-btn:disabled {
+  box-shadow: none;
+  opacity: 0.42;
+  cursor: default;
+}
+.st-btn.is-on {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: none;
+}
+.st-btn.is-primary {
+  border-color: var(--accent-2);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.st-btn.is-primary:hover:not(:disabled) {
+  background: var(--accent-2);
+  color: var(--accent-ink);
+}
+.st-btn.is-danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.st-iconbtn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+.st-iconbtn:hover:not(:disabled) {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.st-iconbtn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.scene-tree-panel :is(button, input, select):focus-visible,
+.st-float :is(button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* ------------------------------- 搜索 ------------------------------- */
+
+.st-search {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.st-field {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 5px;
+  color: var(--ink-3);
+  cursor: text;
+}
+.st-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 11.5px var(--font-ui);
+}
+.st-field input::placeholder {
+  color: var(--ink-3);
+}
+.st-field .st-iconbtn {
+  width: 18px;
+  height: 18px;
+}
+.st-status {
+  color: var(--ink-3);
+  font-size: 10.5px;
+}
+.st-status b {
+  color: var(--ink-2);
+  font: 11px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------- 树 ------------------------------- */
+
+/* 高度扣掉顶栏、侧栏头、面板自身各行，让下面的操作区留在视野里 */
+.st-scroll {
+  max-height: max(160px, calc(100vh - 410px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.st-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--st-row);
+  padding: 0 3px 0 calc(var(--d) * var(--st-step) + 2px);
+  color: var(--ink-2);
+  white-space: nowrap;
+  user-select: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--st-row);
+}
+/* 层级参考线：与各级折叠箭头的中心对齐 */
+.st-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--d) - 1) * var(--st-step) + 9px);
+  width: max(0px, calc((var(--d) - 1) * var(--st-step)));
+  background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px var(--st-step));
+  pointer-events: none;
+}
+.st-row:hover,
+.st-row.is-hot {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.st-row.is-picked {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--ink);
+}
+.st-row.is-picked:hover,
+.st-row.is-picked.is-hot {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.st-row[aria-readonly] > .st-name {
+  color: var(--ink-3);
+}
+.st-row[data-kind='Area'] > .st-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.st-row[data-kind='Block'] > .st-name {
+  font-weight: 500;
+}
+.st-row[data-tier] > .st-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.st-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-3);
+}
+button.st-toggle {
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+button.st-toggle:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+.st-toggle .st-icon {
+  transition: transform var(--dur-1) var(--ease);
+}
+.st-toggle[aria-expanded='false'] .st-icon {
+  transform: rotate(-90deg);
+}
+.st-toggle.is-static {
+  opacity: 0.55;
+}
+
+/* 色块：形状随层级变（区域最大，物体是一个点，收纳是虚线框），颜色即视口里的着色 */
+.st-swatch {
+  --c: var(--ink-3);
+  --s: 10px;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: linear-gradient(var(--c), var(--c)) center / var(--s) var(--s) no-repeat;
+}
+.st-swatch[data-kind='Block'] {
+  --s: 8px;
+}
+.st-swatch[data-kind='Group'] {
+  --s: 7px;
+  border-radius: 2px;
+}
+.st-swatch[data-kind='Object'] {
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--c) 0 100%) center / 6px 6px no-repeat;
+}
+.st-swatch[data-kind='Bucket'] {
+  --c: transparent;
+  border: 1px dashed var(--ink-3);
+}
+.st-swatch[data-paint='none'] {
+  --c: transparent;
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+}
+.st-row[data-tier] > .st-swatch {
+  box-shadow:
+    0 0 0 1px var(--paper),
+    0 0 0 2px var(--c);
+}
+
+.st-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1;
+  text-overflow: ellipsis;
+}
+.st-name mark {
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  text-underline-offset: 2px;
+}
+.st-count {
+  flex: none;
+  color: var(--ink-3);
+  font: 10px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.st-lock {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--ink-3);
+}
+/* 定位按钮平时隐身，占位不变，悬停或选中时才出现 */
+.st-aim {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-3);
+  opacity: 0;
+  cursor: pointer;
+  transition:
+    opacity var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+.st-row:hover > .st-aim,
+.st-row.is-hot > .st-aim,
+.st-row.is-picked > .st-aim,
+.st-row:focus-within > .st-aim {
+  opacity: 1;
+}
+.st-aim:hover {
+  background: var(--paper-3);
+  color: var(--accent);
+}
+
+.st-empty {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  justify-items: center;
+  min-height: 132px;
+  padding: 20px 14px;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+.st-empty b {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ------------------------------- 路径与操作区 ------------------------------- */
+
+.st-path {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  font-size: 10.5px;
+}
+.st-path::-webkit-scrollbar {
+  display: none;
+}
+.st-path-label {
+  position: sticky;
+  z-index: 1;
+  flex: none;
+  padding-right: 5px;
+  background: var(--paper);
+  letter-spacing: 0.08em;
+}
+.st-crumb {
+  flex: none;
+  color: var(--ink-3);
+}
+.st-path button {
+  flex: none;
+  max-width: 14ch;
+  padding: 1px 3px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.st-path button:hover {
+  background: var(--paper-2);
+  color: var(--accent);
+}
+.st-path button.is-last {
+  color: var(--ink-2);
+}
+
+.st-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.st-sum {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.st-sum b {
+  color: var(--ink);
+  font: 11px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.st-hint {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.st-hint b {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.st-hint kbd {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid var(--rule-2);
+  border-bottom-width: 2px;
+  border-radius: 2px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font: 10px var(--font-mono);
+  line-height: 14px;
+}
+.st-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 4px 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.st-error > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.st-error .st-iconbtn {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+.st-error .st-iconbtn:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: inherit;
+}
+
+/* ------------------------------- 浮层（菜单 / 命名 / 移至） ------------------------------- */
+
+.st-float {
+  position: fixed;
+  z-index: 120;
+  top: 0;
+  left: 0;
+  width: min(268px, calc(100vw - 16px));
+  padding: 4px;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  background: var(--paper-2);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+  font: 12px var(--font-ui);
+}
+.st-float:focus {
+  outline: none;
+}
+.st-items {
+  display: grid;
+  gap: 1px;
+}
+.st-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 12px var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.st-item > .st-icon {
+  color: var(--ink-3);
+}
+.st-item > small {
+  margin-left: auto;
+  color: var(--ink-3);
+  font: 10px var(--font-mono);
+}
+.st-item:hover:not(:disabled),
+.st-item:focus-visible {
+  background: var(--paper-3);
+}
+.st-item:disabled {
+  opacity: 0.62;
+  color: var(--ink-3);
+  cursor: default;
+}
+.st-item.is-danger:hover:not(:disabled),
+.st-item.is-danger:hover:not(:disabled) > .st-icon {
+  color: var(--danger);
+}
+.st-sep {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--rule);
+}
+.st-note {
+  padding: 6px 6px 3px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.st-note.is-bad {
+  color: var(--ochre);
+}
+
+.st-form {
+  display: grid;
+  gap: 7px;
+  padding: 2px;
+}
+.st-form-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.st-form-head > .st-count {
+  margin-left: auto;
+}
+.st-form .input {
+  width: 100%;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 3px;
+}
+.st-form-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 0 2px;
+}
+.st-pick {
+  display: grid;
+  gap: 1px;
+  max-height: min(280px, 46vh);
+  padding: 2px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--field);
+}
+.st-pick-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.st-pick-item:hover,
+.st-pick-item:focus-visible {
+  background: var(--paper-3);
+}
+.st-pick-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-pick-item small {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 10px;
+}
+.st-pick-item small.is-now {
+  color: var(--ochre);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-tree-panel *,
+  .st-float * {
+    transition: none;
+  }
+}

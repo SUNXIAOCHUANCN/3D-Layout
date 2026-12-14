@@ -1,0 +1,131 @@
+{
+  "name": "方形公园水面地块",
+  "object_label": {
+    "raw": "方形公园水面地块",
+    "raw_source": "llm",
+    "canonical": "方形公园水面地块",
+    "canonical_source": "llm_raw",
+    "display": "方形公园水面地块",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见一块青蓝色方形水平面，边界为直边，无支架、边框或附属物"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为同一青蓝色方形平面，未见池壁、栏杆或其他结构"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续平整表面，宽深比例接近，符合水面地块表现"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "四边直边且无可见部件，支持单一水面平面判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "方形公园水面地块",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园水面地块",
+      "subtype": "方形水面平面",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园水面地块",
+      "name": "方形公园水面地块",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "青蓝色",
+    "公园水面",
+    "方形平面",
+    "场景铺地"
+  ],
+  "retrieval_profile": {
+    "description": "方形公园水面地块；属性：青蓝色、公园水面、方形平面、场景铺地",
+    "terms": [
+      "方形公园水面地块",
+      "青蓝色",
+      "公园水面",
+      "方形平面",
+      "场景铺地",
+      "公园水面地块",
+      "方形水面平面"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/square-park-water-1x1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "4f8110e9c48b8998ed646bfafec0bb25477177eeb3071e9f06fb27af9698294a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

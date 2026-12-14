@@ -1,0 +1,143 @@
+{
+  "name": "警车",
+  "object_label": {
+    "raw": "警车",
+    "raw_source": "llm",
+    "canonical": "警车",
+    "canonical_source": "llm_raw",
+    "display": "警车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.98,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾、车侧、车顶警灯、尾灯和车轮，符合警车外观"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车头、前灯、格栅、车侧车门和车顶警灯，支持警车判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧车头、前灯、车门把手、警灯和车轮，支持轿车警车结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾、尾灯、后保险杠、车侧和警灯，支持警车判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "警车",
+      "subtype": "轿车",
+      "appearance_motifs": [
+        "红蓝警灯",
+        "黑白警车涂装"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.99,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "警车",
+      "name": "警车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "警车",
+    "执法用途",
+    "轿车造型",
+    "白色车身",
+    "深灰色车身",
+    "红蓝警灯",
+    "橙色车灯",
+    "灰色车轮"
+  ],
+  "retrieval_profile": {
+    "description": "警车；类别：车辆/汽车；属性：警车、执法用途、轿车造型、白色车身、深灰色车身、红蓝警灯、橙色车灯、灰色车轮",
+    "terms": [
+      "警车",
+      "车辆",
+      "汽车",
+      "执法用途",
+      "轿车造型",
+      "白色车身",
+      "深灰色车身",
+      "红蓝警灯",
+      "橙色车灯",
+      "灰色车轮",
+      "轿车",
+      "黑白警车涂装"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/police-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "5460a76e1cee550d63074c600efac33a5de8f58752a2ff30e880c6f805b26b70"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

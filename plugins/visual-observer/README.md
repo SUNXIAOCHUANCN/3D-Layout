@@ -2,6 +2,14 @@
 
 本模块将 DSH 的真实主会话和子会话与 3D-Layout 的专属镜头绑定。主、子 Agent 的模型调用和聊天记录由 DSH 管理；场景服务负责相机、截图、拾取和证据。DSH 插件直接调用共享场景客户端，MCP 服务用于通用场景工具接入。
 
+## 主子 Agent 通信与结束
+
+- 主 Agent 使用 `layout_observer_pause({observerId})` 暂停，保留会话和镜头，可通过 `layout_observer_send` 继续。
+- `layout_observer_end({observerId})` 立即停止并正式结束观察者，直接向调用方返回已有报告或阶段发现，不另开模型调用。`completed=false` 表示尚未完成；历史、报告和证据保留，结束后不能追加任务，需重新部署。面板也提供“结束”按钮，结束后的镜头不再显示。
+- 子 Agent 使用 `layout_observer_message({text?, frameIds?, replay})` 主动发送自由文字、图片或两者。图片编号来自自己已观察过的帧，实际图片附件会送入主 Agent 上下文，而不是只发送路径。`replay` 沿用此参数拼写，不区分消息类型或限制主题。
+- `replay=true` 会唤醒主 Agent，并让子 Agent 等待；主 Agent 通过原有 `layout_observer_send` 回应，继续原任务和上下文。`replay=false` 注入主 Agent 下一步骤的消息队列，不单独唤醒空闲主 Agent，子 Agent 继续工作。
+- 避免滥用主要依靠提示词：普通过程记 checkpoint，有新信息或需要协调时才发消息，不重复催问、不发送纯确认；未引入额外开关、消息分类或复杂限流。图片继续使用已有视觉上下文预算。
+
 ## 使用本机 DSH
 
 已验证桌面版内置 DSH **0.2.2-rc.5**。使用桌面版自带启动器，避免与 npm 缓存中的旧 CLI 混用。无需 DeepSeek Harness for Codex 插件，也不要求 DeepSeek 官方 API。

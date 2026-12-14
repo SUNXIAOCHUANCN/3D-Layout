@@ -1,0 +1,151 @@
+{
+  "name": "木栅栏",
+  "object_label": {
+    "raw": "木栅栏",
+    "raw_source": "llm",
+    "canonical": "木栅栏",
+    "canonical_source": "llm_raw",
+    "display": "木栅栏",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见尖头竖板、横向连接条和左端深色立柱，符合木栅栏"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧可见连续板条与横杆连接，端柱仍在端部"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角显示板条背面和右端深色立柱，结构一致"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条围挡轮廓、尖头板列和端柱，符合木栅栏判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "木栅栏",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "木栅栏",
+      "subtype": "尖头木栅栏",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "木栅栏",
+      "name": "木栅栏",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "木质",
+    "尖头板条",
+    "横向连接木条",
+    "深灰色端柱",
+    "围栏用途"
+  ],
+  "retrieval_profile": {
+    "description": "木栅栏；类别：建筑/构件；属性：灰色、木质、尖头板条、横向连接木条、深灰色端柱、围栏用途",
+    "terms": [
+      "木栅栏",
+      "建筑",
+      "构件",
+      "灰色",
+      "木质",
+      "尖头板条",
+      "横向连接木条",
+      "深灰色端柱",
+      "围栏用途",
+      "尖头木栅栏"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/fence-wood-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "2452c1dbe561e5e2294f2af8fb7c41520d245be944cc4d473ec818d9ca00ae5b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "name": "单车道道路模块",
+  "object_label": {
+    "raw": "单车道道路模块",
+    "raw_source": "llm",
+    "canonical": "单车道道路模块",
+    "canonical_source": "llm_raw",
+    "display": "单车道道路模块",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰矩形面与深灰矩形面沿长边相接，中间有窄条，整体为薄片铺装"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向斜视仍见两色矩形铺面与窄条，边缘平直，符合道路模块"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "视角旋转后深灰面与浅灰面位置互换，仍为同一薄片铺装结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长方形铺面轮廓和中间窄条，未见支架、厚箱体或车轮"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "单车道道路模块",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路路面",
+      "subtype": "单车道直行道路模块",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路路面",
+      "name": "单车道道路模块",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "道路路面",
+    "单车道",
+    "深灰色",
+    "浅灰色",
+    "扁平矩形",
+    "窄条过渡带"
+  ],
+  "retrieval_profile": {
+    "description": "单车道道路模块；类别：其他；属性：道路路面、单车道、深灰色、浅灰色、扁平矩形、窄条过渡带",
+    "terms": [
+      "单车道道路模块",
+      "其他",
+      "道路路面",
+      "单车道",
+      "深灰色",
+      "浅灰色",
+      "扁平矩形",
+      "窄条过渡带",
+      "单车道直行道路模块"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-1-lane-direct-side-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "2092c4219df9a3461c1b0612d7864d6c4caae8270cae5f97429f75a54395b6e2"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

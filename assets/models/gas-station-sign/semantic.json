@@ -1,0 +1,145 @@
+{
+  "name": "加油站标牌",
+  "object_label": {
+    "raw": "加油站标牌",
+    "raw_source": "llm",
+    "canonical": "加油站标牌",
+    "canonical_source": "llm_raw",
+    "display": "加油站标牌",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见正面绿色 FUEL 字样、上下绿色横边和底部两个小支脚，支持加油站标牌判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "正面仍可见 FUEL 字母、绿色边框和底部支脚，结构与标牌一致"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面为空白浅灰板面，带上下绿色边框和底部支脚，符合标牌背板结构"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面平整无文字，底部支脚和绿色边框可见，不反驳标牌身份"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "加油站标牌",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "加油站标牌",
+      "subtype": "竖立式标牌",
+      "appearance_motifs": [
+        "FUEL字样",
+        "绿白配色",
+        "竖长招牌版式"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "加油站标牌",
+      "name": "加油站标牌",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "加油站标牌",
+    "FUEL字样",
+    "白色",
+    "绿色",
+    "竖立式标牌",
+    "空白背板"
+  ],
+  "retrieval_profile": {
+    "description": "加油站标牌；类别：道具；属性：加油站标牌、FUEL字样、白色、绿色、竖立式标牌、空白背板",
+    "terms": [
+      "加油站标牌",
+      "道具",
+      "FUEL字样",
+      "白色",
+      "绿色",
+      "竖立式标牌",
+      "空白背板",
+      "绿白配色",
+      "竖长招牌版式"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/gas-station-sign",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "21f00cdcb345a086d5cf674a9b53190cde3934087ca3ca345cb5dafd18a1c624"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

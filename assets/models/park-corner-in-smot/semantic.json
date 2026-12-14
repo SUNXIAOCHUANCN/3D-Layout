@@ -1,0 +1,140 @@
+{
+  "name": "公园角落地面",
+  "object_label": {
+    "raw": "公园角落地面",
+    "raw_source": "llm",
+    "canonical": "公园角落地面",
+    "canonical_source": "llm_raw",
+    "display": "公园角落地面",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色方形地面、转角弧形矮边和内侧绿色面，支持公园角落地面判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色区域从灰色地面转角处伸出，灰色弧形边连续，支持草地与铺装转角。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见折角挡边围合绿色内角，整体为薄地面构件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色铺装占大面积，绿色区域在另一侧，弧形边分隔两者。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园角落地面",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园角落地面",
+      "subtype": "草地铺装转角地面",
+      "appearance_motifs": [
+        "公园角落",
+        "弧形路缘",
+        "草地铺装"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.55,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园角落地面",
+      "name": "公园角落地面",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "绿色",
+    "公园地面",
+    "草地",
+    "弧形路缘",
+    "铺装地面"
+  ],
+  "retrieval_profile": {
+    "description": "公园角落地面；属性：灰色、绿色、公园地面、草地、弧形路缘、铺装地面",
+    "terms": [
+      "公园角落地面",
+      "灰色",
+      "绿色",
+      "公园地面",
+      "草地",
+      "弧形路缘",
+      "铺装地面",
+      "草地铺装转角地面",
+      "公园角落",
+      "草地铺装"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-corner-in-smot",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "9bdcc7faf86b799b38cb55528aa132700ae4f0700b7d3bdaeab5f1489ef90fc3"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

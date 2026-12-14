@@ -1,0 +1,17 @@
+{
+  "name": "dev-3d-layout-scene-tree",
+  "plugins": [
+    {
+      "name": "scene-tree",
+      "source": "./scene-tree",
+      "version": "0.2.0",
+      "description": "Browse a 3D-Layout scene tree level by level: scene listing, summary, skeleton, expand, node detail and reverse lookup, plus cross-level search, aggregation, batch reads and saved selections, and a restricted custom Python query. Read-only.",
+      "displayName": "3D-Layout 场景树检索",
+      "displayName_i18n": { "zh-CN": "3D-Layout 场景树检索" },
+      "description_i18n": {
+        "zh-CN": "按层级检索 3D-Layout 场景树：列场景、概况、骨架、展开、节点、反查，加跨层级搜索、聚合统计、批量读取和结果集，外加受限的自定义 Python 查询。只读，不改场景。"
+      },
+      "category": "developer-tools"
+    }
+  ]
+}

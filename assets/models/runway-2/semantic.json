@@ -1,0 +1,142 @@
+{
+  "name": "飞机跑道段",
+  "object_label": {
+    "raw": "飞机跑道段",
+    "raw_source": "llm",
+    "canonical": "飞机跑道段",
+    "canonical_source": "llm_raw",
+    "display": "飞机跑道段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰矩形面、两侧浅灰边带、两条白色短标线和橙红小点，支持跑道段判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "旋转后仍见同一矩形铺面、边带和白色虚线，支持跑道段判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长矩形铺面和跑道标线，结构与前一视角一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰边带、白色短标线和小橙红点，支持跑道段判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "飞机跑道段",
+      "parent_path": [
+        "建筑",
+        "构件"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "飞机跑道段",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "构件"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "飞机跑道段",
+      "name": "飞机跑道段",
+      "category_path": [
+        "建筑",
+        "构件"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰色边带",
+    "白色虚线标线",
+    "橙红色小标记",
+    "飞机跑道用途"
+  ],
+  "retrieval_profile": {
+    "description": "飞机跑道段；类别：建筑/构件；属性：深灰色、浅灰色边带、白色虚线标线、橙红色小标记、飞机跑道用途",
+    "terms": [
+      "飞机跑道段",
+      "建筑",
+      "构件",
+      "深灰色",
+      "浅灰色边带",
+      "白色虚线标线",
+      "橙红色小标记",
+      "飞机跑道用途"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/runway-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "524227b253c33900560712b629683444347ae3874519b996ec675ce2e8a8dcbd"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

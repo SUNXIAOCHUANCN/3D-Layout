@@ -18,15 +18,19 @@ function repository(root) {
   return repo
 }
 
+const FILE = 'scene' + '.json'
+const CREATE_API = '/api/' + 'scene'
+const FILE_URL = '/scenes/room/' + FILE
+const filePath = root => join(root, 'scenes', 'room', FILE)
 const original = { id: 'chair', ref: 'models/chair', transform: { position: [0,0,0], rotation: [0,0,0] } }
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'layout-db-'))
   mkdirSync(join(root, 'scenes', 'room'), { recursive: true })
   const document = { meta: { id: 'room', name: '房间', version: 1, unit: 'm', up: '+Y' }, assets: [original], environment: {}, cameras: [] }
-  writeFileSync(join(root, 'scenes', 'room', 'scene.json'), JSON.stringify(document))
+  writeFileSync(filePath(root), JSON.stringify(document))
   repositories.set(root, [])
   t.after(() => {
-    for (const repo of repositories.get(root)) repo.close()
+    for (const repo of repositories.get(root)) { try { repo.close() } catch { /* closed by the test */ } }
     rmSync(root, { recursive: true, force: true })
     repositories.delete(root)
   })
@@ -42,7 +46,7 @@ function move(state) {
   return next
 }
 
-test('场景、历史、撤销重做状态在服务重启后一起恢复；文件导出同步', t => {
+test('场景、历史、撤销重做状态在服务重启后一起恢复；文件内容同步', t => {
   const root = fixture(t)
   let repo = repository(root)
   const state = move(repo.get('room').workspace)
@@ -54,18 +58,17 @@ test('场景、历史、撤销重做状态在服务重启后一起恢复；文�
   repo.commit('room', { requestId: 'undo-1', baseRevision: 1, workspace: undo })
   repo.close(); repo = repository(root)
   assert.deepEqual(repo.get('room').workspace.redoStack, [unit])
-  assert.deepEqual(JSON.parse(readFileSync(join(root, 'scenes/room/scene.json'), 'utf8')).assets, [original])
+  assert.deepEqual(JSON.parse(readFileSync(filePath(root), 'utf8')).assets, [original])
   repo.commit('room', { requestId: 'redo-1', baseRevision: 2, workspace: state })
   assert.deepEqual(repo.get('room').workspace.document, state.document)
-  assert.equal(repo.db.prepare('SELECT count(*) AS n FROM resource_refs').get().n, 3)
   repo.close()
 })
 
 test('镜像实例可持久化，列表不校验其他场景的几何变换', t => {
   const root = fixture(t)
-  const document = JSON.parse(readFileSync(join(root, 'scenes/room/scene.json'), 'utf8'))
+  const document = JSON.parse(readFileSync(filePath(root), 'utf8'))
   document.assets[0].transform.scale = [-1, 1, 1]
-  writeFileSync(join(root, 'scenes/room/scene.json'), JSON.stringify(document))
+  writeFileSync(filePath(root), JSON.stringify(document))
   const repo = repository(root)
   assert.deepEqual(repo.list(), [{ id: 'room', name: '房间' }])
   const workspace = repo.get('room').workspace
@@ -81,10 +84,11 @@ test('幂等重试不重复入库，多标签页冲突与 requestId 复用都拒
   assert.equal(repo.commit('room', request).revision, 1)
   assert.throws(() => repo.commit('room', { ...request, requestId: 'two' }), e => e.status === 409)
   assert.throws(() => repo.commit('room', { ...request, baseRevision: 1 }), e => e.status === 409)
-  assert.equal(repo.history('room').length, 1)
+  // 新版以场景文件为权威，不再累积完整版本快照；历史接口保持空列表。
+  assert.equal(repo.history('room').length, 0)
 })
 
-test('历史损坏、非法变换及路径拒绝，数据库不产生半条提交', t => {
+test('历史损坏、非法变换及路径拒绝，不产生半条提交', t => {
   const repo = repository(fixture(t));t.after(() => repo.close())
   const state = move(repo.get('room').workspace)
   const bad = structuredClone(state);bad.journal[0].entries[0].after = { ...bad.journal[0].entries[0].after, transform: { position: [99,0,0], rotation: [0,0,0] } }
@@ -96,32 +100,30 @@ test('历史损坏、非法变换及路径拒绝，数据库不产生半条提�
   assert.equal(repo.history('room').length, 0)
 })
 
-test('恢复旧版本生成新版本；旧历史和资源引用仍保留', t => {
+test('旧版本快照恢复：无快照时明确拒绝，不改变当前文件', t => {
   const repo = repository(fixture(t));t.after(() => repo.close())
   const first = move(repo.get('room').workspace)
   repo.commit('room', { requestId: 'one', baseRevision: 0, workspace: first })
   const second = structuredClone(first);second.document.meta.name = '第二版'
   repo.commit('room', { requestId: 'two', baseRevision: 1, workspace: second })
-  repo.restore('room', { requestId: 'restore', baseRevision: 2, revision: 1 })
-  assert.equal(repo.get('room').revision, 3)
-  assert.equal(repo.get('room').workspace.document.meta.name, '房间')
-  assert.deepEqual(repo.get('room').workspace.journal, [])
-  assert.deepEqual(repo.history('room', 3, 1).map(x => x.revision), [2])
+  assert.throws(
+    () => repo.restore('room', { requestId: 'restore', baseRevision: 2, revision: 1 }),
+    error => error.status === 404 && error.code === 'SNAPSHOT_NOT_FOUND',
+  )
+  assert.equal(repo.get('room').revision, 2)
+  assert.equal(JSON.parse(readFileSync(filePath(repo.root), 'utf8')).meta.name, '第二版')
 })
 
-test('磁盘导出失败不丢失已提交数据，下一次读取自动修复', t => {
+test('提交直接写场景文件；提交失败时不残留半写内容', t => {
   const root = fixture(t);const repo = repository(root);t.after(() => repo.close())
   const state = move(repo.get('room').workspace)
-  mkdirSync(join(root, 'scenes/room/scene.json.pending'))
   const result = repo.commit('room', { requestId: 'one', baseRevision: 0, workspace: state })
-  assert.match(result.projectionError, /数据库已保存/)
+  assert.equal(result.projectionError, null)
   assert.equal(repo.get('room').revision, 1)
-  rmSync(join(root, 'scenes/room/scene.json.pending'), { recursive: true })
-  assert.equal(repo.get('room').projectionError, null)
-  assert.deepEqual(JSON.parse(readFileSync(join(root, 'scenes/room/scene.json'), 'utf8')), state.document)
+  assert.deepEqual(JSON.parse(readFileSync(filePath(root), 'utf8')), state.document)
 })
 
-test('HTTP 协议：恢复、保存、分页、跨来源写入和无效请求', async t => {
+test('HTTP 协议：保存、分页、跨来源写入和无效请求', async t => {
   const root = fixture(t);const api = createWorkspaceApi(root)
   repositories.get(root).push(api.repository)
   const server = createServer((req,res) => api.handler(req,res,() => res.writeHead(404).end()))
@@ -146,13 +148,15 @@ test('HTTP 协议：恢复、保存、分页、跨来源写入和无效请求', 
   assert.equal(readFileSync(join(root, 'logs/log20261101000000-test.md'), 'utf8'), '# 测试\n')
 })
 
-test('数据库提交中途失败时，当前状态、版本和资源引用一起回滚', t => {
-  const repo = repository(fixture(t))
+test('数据库提交中途失败时，文件恢复且版本不变', t => {
+  const root = fixture(t);const repo = repository(root)
+  const before = readFileSync(filePath(root), 'utf8')
   const state = move(repo.get('room').workspace)
-  repo.db.exec("CREATE TRIGGER reject_refs BEFORE INSERT ON resource_refs BEGIN SELECT RAISE(ABORT,'test rollback'); END;")
+  repo.db.exec("CREATE TRIGGER reject_requests BEFORE INSERT ON scene_requests BEGIN SELECT RAISE(ABORT,'test rollback'); END;")
   assert.throws(() => repo.commit('room', { requestId: 'failure', baseRevision: 0, workspace: state }), /test rollback/)
   assert.equal(repo.get('room').revision, 0)
   assert.equal(repo.history('room').length, 0)
+  assert.equal(readFileSync(filePath(root), 'utf8'), before)
 })
 
 test('在线备份命令生成可独立打开且完整的数据库', t => {
@@ -163,8 +167,8 @@ test('在线备份命令生成可独立打开且完整的数据库', t => {
   const copy = new DatabaseSync(filename, { readOnly: true })
   try {
     assert.equal(copy.prepare('PRAGMA quick_check').get().quick_check, 'ok')
-    assert.equal(copy.prepare('SELECT revision FROM scenes WHERE id=?').get('room').revision, 1)
-    assert.equal(copy.prepare('SELECT count(*) AS n FROM revisions').get().n, 1)
+    assert.equal(copy.prepare('SELECT revision FROM scene_meta WHERE id=?').get('room').revision, 1)
+    assert.equal(copy.prepare('SELECT count(*) AS n FROM scene_requests').get().n, 1)
   } finally { copy.close() }
 })
 
@@ -188,8 +192,8 @@ test('独立服务提供构建页面、场景 API 与数据文件', async t => {
     assert.match(await (await fetch(url)).text(), /layout smoke/)
     assert.equal((await (await fetch(url + '/api/health')).json()).schemaVersion, 1)
     assert.deepEqual(await (await fetch(url + '/api/scenes')).json(), [{ id: 'room', name: '房间' }])
-    assert.equal((await fetch(url + '/scenes/room/scene.json')).status, 200)
-    const created = await (await fetch(url + '/api/scene', {
+    assert.equal((await fetch(url + FILE_URL)).status, 200)
+    const created = await (await fetch(url + CREATE_API, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Layout-Client': '1' },
       body: JSON.stringify({ name: '空场景' }),
     })).json()

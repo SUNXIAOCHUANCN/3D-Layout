@@ -28,12 +28,12 @@ export class ObservationService {
     this.controlToken=readFileSync(this.tokenPath,'utf8').trim()
     this.observers=new Map();this.requests=new Map();this.frames=new Map();this.commands=new Map();this.queues=new Map();this.listeners=new Set();this.timeout=timeout;this.leaseMs=leaseMs
     const statePath=join(this.directory,'state.json')
-    if(existsSync(statePath))for(const observer of JSON.parse(readFileSync(statePath,'utf8')).observers??[])this.observers.set(observer.observerId,{...observer,state:['removed','preparing'].includes(observer.state)?'removed':'recovering',generation:(observer.generation??0)+1})
+    if(existsSync(statePath))for(const observer of JSON.parse(readFileSync(statePath,'utf8')).observers??[])this.observers.set(observer.observerId,{...observer,state:['removed','ended','waiting_parent'].includes(observer.state)?observer.state:observer.state==='preparing'?'removed':'recovering',generation:(observer.generation??0)+1})
     this.leaseTimer=setInterval(()=>{
       this.sweepExploration()
       if(this.renderer && !this.online() && !this.renderer.expired){
         this.renderer.expired=true
-        for(const observer of this.observers.values())if(observer.state!=='removed')this.stop(observer,'renderer_offline')
+        for(const observer of this.observers.values())if(!['removed','ended'].includes(observer.state))this.stop(observer,'renderer_offline')
         for(const command of [...this.commands.values()])command.reject(new ObservationError('RENDERER_OFFLINE','渲染页面已断线',503))
         this.persist();this.publish('renderer.offline')
       }
@@ -43,18 +43,23 @@ export class ObservationService {
   online() { return !!this.renderer && Date.now()-this.renderer.lastSeen<this.leaseMs }
   snapshot() {return clean({protocolVersion:PROTOCOL_VERSION,renderer:{online:this.online(),...(this.renderer?{scene:this.renderer.scene}:{})},observers:[...this.observers.values()].map(publicObserver)})}
   stop(observer,reason,state='paused') {
+    if(observer.state==='ended')return publicObserver(observer)
     if(reason==='cancelled' && observer.state==='paused' && observer.partialResult)reason=observer.partialResult.reason
     observer.generation++;observer.state=state
     if(observer.role==='observer')observer.partialResult=stoppedResult(observer,reason)
     return publicObserver(observer)
   }
   manage({observerId,action}) {
-    assert(['pause','remove'].includes(action),'INVALID_ARGUMENT','未知管理操作')
+    assert(['pause','end','remove'].includes(action),'INVALID_ARGUMENT','未知管理操作')
     const target=this.observers.get(observerId)
     assert(target,'NOT_FOUND','观察者不存在',404)
+    assert(action!=='end' || target.role==='observer','INVALID_ARGUMENT','只能结束子观察者')
     // A lead represents the whole investigation; child operations affect only that child.
     const targets=target.role==='lead'?[...this.observers.values()].filter(o=>o.investigationId===target.investigationId):[target]
-    for(const observer of targets)if(observer.state!=='removed' && (action==='remove' || observer.state!=='paused'))this.stop(observer,action==='remove'?'removed':'user_paused',action==='remove'?'removed':'paused')
+    for(const observer of targets)if(observer.state!=='removed' && (action==='remove' || (action==='end'?observer.state!=='ended':!['paused','ended'].includes(observer.state)))) {
+      if(action==='remove' && observer.state==='ended')observer.state='removed'
+      else this.stop(observer,action==='remove'?'removed':action==='end'?'ended':'user_paused',action==='remove'?'removed':action==='end'?'ended':'paused')
+    }
     this.persist();this.publish('observers.managed',{observerId,action})
     return this.snapshot()
   }
@@ -72,7 +77,7 @@ export class ObservationService {
     const previous=this.renderer
     this.renderer={owner,token:previous?.owner===owner?previous.token:randomBytes(24).toString('hex'),lastSeen:Date.now(),expired:false,scene:clean(scene)}
     if(changed && previous) {
-      for(const observer of this.observers.values())if(observer.state!=='removed')this.stop(observer,'scene_changed')
+      for(const observer of this.observers.values())if(!['removed','ended'].includes(observer.state))this.stop(observer,'scene_changed')
       for(const command of this.commands.values())command.reject(new ObservationError('SCENE_CHANGED','渲染页面或场景内容已改变，请刷新观察',409))
       this.commands.clear();this.persist()
     }
@@ -165,14 +170,17 @@ export class ObservationService {
       assert(this.online(),'RENDERER_OFFLINE','请先打开 3D-Layout 观察页面',503)
       let observer=[...this.observers.values()].find(o=>o.hostSessionId===sessionId && o.state!=='removed')
       if(!observer)observer=this.newObserver(sessionId,'lead',null,args.label,this.renderer.scene.home)
+      assert(observer.role==='lead','FORBIDDEN_CAMERA','子观察者不能重新接入主镜头',403)
       observer.state='running';const generation=observer.generation;return this.serial(observer,()=>this.capture(observer,observer.camera,undefined,undefined,generation))
     }
     const observer=this.bound(sessionId)
+    assert(observer.state!=='ended','OBSERVER_ENDED','观察者已正式结束，请重新部署',409)
     if(operation==='scene.idle'){if(observer.state==='running')observer.state='ready';this.persist();this.publish();return {state:observer.state}}
     if(operation==='camera.cancel'){const result=this.stop(observer,'cancelled');this.persist();this.publish();return {state:'paused',partialResult:result.partialResult}}
     if(operation==='observer.status'){const snapshot=this.snapshot();snapshot.observers=snapshot.observers.filter(o=>o.investigationId===observer.investigationId);return snapshot}
     if(['camera.observe','camera.control'].includes(operation) && observer.role==='observer') {
       this.sweepExploration()
+      assert(observer.state!=='waiting_parent','WAITING_PARENT','正在等待主 Agent 回应',409)
       if(observer.state==='paused' && observer.partialResult)return {stopped:true,...observer.partialResult}
     }
     if(operation==='camera.observe'){const generation=observer.generation;return this.serial(observer,async()=>{assert(observer.generation===generation,'CANCELLED','观察已取消',409);observer.state='running';return this.capture(observer,observer.camera,undefined,args.quality,generation)})}
@@ -194,7 +202,7 @@ export class ObservationService {
     if(operation==='observer.prepare') {
       this.lead(sessionId);validatePoint(args)
       assert(typeof args.task==='string' && args.task.trim() && args.task.length<12000,'INVALID_ARGUMENT','缺少观察任务')
-      assert([...this.observers.values()].filter(o=>o.parentId===observer.observerId && o.state!=='removed').length<8,'CAPACITY_REACHED','最多保留八个视觉观察者',409)
+      assert([...this.observers.values()].filter(o=>o.parentId===observer.observerId && !['removed','ended'].includes(o.state)).length<8,'CAPACITY_REACHED','最多保留八个视觉观察者',409)
       const policy=explorationPolicy(args.exploration)
       const generation=observer.generation
       return this.serial(observer,async()=>{
@@ -209,10 +217,12 @@ export class ObservationService {
     }
     if(operation.startsWith('observer.')) {
       this.lead(sessionId);const child=this.child(observer,args)
+      assert(child.state!=='ended' || ['observer.end','observer.remove','observer.settled'].includes(operation),'OBSERVER_ENDED','观察者已正式结束，请重新部署',409)
       if(operation==='observer.activate'){child.state='running';if(child.progress)child.progress.startedAt=Date.now()}
       else if(operation==='observer.task'){
         assert(typeof args.task==='string' && args.task.trim(),'INVALID_ARGUMENT','缺少追加任务')
-        if(child.state==='running') {
+        if(['running','waiting_parent'].includes(child.state)) {
+          child.state='running';delete child.waitingMessageId
           ;(child.steering??=[]).push({taskId:child.taskId,text:args.task,createdAt:new Date().toISOString()})
           this.persist();this.publish();return {...publicObserver(child),steered:true}
         }
@@ -221,9 +231,10 @@ export class ObservationService {
         child.taskId=id('task');child.report=undefined;child.state='running';child.task=args.task;child.steering=[];beginProgress(child)
       }
       else if(operation==='observer.pause')this.stop(child,args.reason??'paused')
-      else if(operation==='observer.remove')this.stop(child,'removed','removed')
+      else if(operation==='observer.end')this.stop(child,'ended','ended')
+      else if(operation==='observer.remove'){if(child.state==='ended')child.state='removed';else this.stop(child,'removed','removed')}
       else if(operation==='observer.settled'){
-        if(child.taskId===args.taskId && !['paused','removed'].includes(child.state)){
+        if(child.taskId===args.taskId && !['paused','removed','ended','waiting_parent'].includes(child.state)){
           child.state=args.failed?'failed':'ready'
           if(!child.report){
             if(typeof args.summary==='string' && args.summary.trim())checkpoint(child,{summary:'子代理最后文字（尚未形成最终报告）：'+args.summary.slice(0,12000),unresolved:['原任务尚未提交最终报告，需要核查完成情况。'],source:'model'})
@@ -233,6 +244,25 @@ export class ObservationService {
       }
       else throw new ObservationError('UNKNOWN_OPERATION','未知观察者操作')
       this.persist();this.publish();return publicObserver(child)
+    }
+    if(operation==='message.failed') {
+      assert(observer.role==='observer','FORBIDDEN_CAMERA','只有子观察者可更新消息',403)
+      const record=observer.messages?.find(m=>m.messageId===args.messageId)
+      assert(record,'NOT_FOUND','消息不存在',404);record.deliveryError=String(args.error)
+      if(observer.state==='waiting_parent' && observer.waitingMessageId===record.messageId){observer.state='running';delete observer.waitingMessageId}
+      this.persist();this.publish();return clean(record)
+    }
+    if(operation==='message.send') {
+      assert(observer.role==='observer','FORBIDDEN_CAMERA','只有子观察者可向主 Agent 发消息',403)
+      assert(['running','ready'].includes(observer.state),'OBSERVER_PAUSED','观察者当前不能发送消息',409)
+      assert(typeof args.replay==='boolean','INVALID_ARGUMENT','replay 必须是布尔值')
+      assert(typeof (args.text??'')==='string' && Array.isArray(args.frameIds??[]),'INVALID_ARGUMENT','消息需要文字或图片编号')
+      assert(args.text?.trim() || args.frameIds?.length,'INVALID_ARGUMENT','消息不能为空')
+      for(const frameId of args.frameIds??[])assert(this.frame(frameId).observerId===observer.observerId,'FORBIDDEN_CAMERA','只能发送自己观察过的图片',403)
+      const record={messageId:id('message'),observerId:observer.observerId,taskId:observer.taskId,text:args.text??'',frameIds:args.frameIds??[],replay:args.replay,createdAt:new Date().toISOString()}
+      ;(observer.messages??=[]).push(record)
+      if(args.replay){observer.generation++;observer.state='waiting_parent';observer.waitingMessageId=record.messageId}
+      this.persist();this.publish('message.ready',{observerId:observer.observerId,messageId:record.messageId});return clean(record)
     }
     if(operation==='evidence.save') {
       const frame=this.frame(args.frameId);assert(frame.observerId===observer.observerId,'FORBIDDEN_CAMERA','只能归档自己的帧',403)

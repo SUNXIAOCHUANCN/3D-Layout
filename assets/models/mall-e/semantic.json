@@ -1,0 +1,145 @@
+{
+  "name": "商场建筑",
+  "object_label": {
+    "raw": "商场建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "商场建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅蓝色外墙、深灰色平屋顶、绿色 MALL 字样及屋顶矩形开口，支持商场建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见 L 形连接体量、另一侧绿色 MALL 字样和屋顶开口，支持商场建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见 L 形转角、侧面栅格状开口和屋顶设施，支持建筑用途判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色 MALL 字样、侧面栅格状开口及两段体块连接关系，支持商场建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "商场建筑",
+      "subtype": "购物中心",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.92,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "商场建筑",
+      "name": "商场建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "商场建筑",
+    "购物中心",
+    "浅蓝色",
+    "深灰色",
+    "绿色",
+    "L形平面",
+    "平屋顶",
+    "屋顶开口",
+    "门窗洞口"
+  ],
+  "retrieval_profile": {
+    "description": "商场建筑；类别：建筑/建筑物；属性：商场建筑、购物中心、浅蓝色、深灰色、绿色、L形平面、平屋顶、屋顶开口、门窗洞口",
+    "terms": [
+      "商场建筑",
+      "建筑物",
+      "建筑",
+      "购物中心",
+      "浅蓝色",
+      "深灰色",
+      "绿色",
+      "L形平面",
+      "平屋顶",
+      "屋顶开口",
+      "门窗洞口"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/mall-e",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a06b097e36b487a0710cae61fd22052e61dc1afb8bc40bd33291a66b0affa33d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

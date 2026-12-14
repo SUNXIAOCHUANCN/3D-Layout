@@ -1,0 +1,142 @@
+{
+  "name": "机场牵引车",
+  "object_label": {
+    "raw": "机场牵引车",
+    "raw_source": "llm",
+    "canonical": "机场牵引车",
+    "canonical_source": "llm_raw",
+    "display": "机场牵引车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长车身、两个侧轮、端部黑色窗面和橙色端部，支持车辆判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见端部黑色窗面、黄色小灯、橙色端部块面和双轮，支持牵引车判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见端部驾驶窗、中央灰色平台面和侧面双轮，支持低矮车辆而非床。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见侧面双轮、狭长灰色平台面和斜切橙色端部，支持机场牵引车判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "机场牵引车",
+      "parent_path": [
+        "车辆"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "机场牵引车",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "机场牵引车",
+      "name": "机场牵引车",
+      "category_path": [
+        "车辆"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色车身",
+    "橙色端部",
+    "灰色平台面",
+    "黑色挡风玻璃",
+    "车轮",
+    "机场地勤车辆",
+    "低矮平板造型"
+  ],
+  "retrieval_profile": {
+    "description": "机场牵引车；类别：车辆；属性：黄色车身、橙色端部、灰色平台面、黑色挡风玻璃、车轮、机场地勤车辆、低矮平板造型",
+    "terms": [
+      "机场牵引车",
+      "车辆",
+      "黄色车身",
+      "橙色端部",
+      "灰色平台面",
+      "黑色挡风玻璃",
+      "车轮",
+      "机场地勤车辆",
+      "低矮平板造型"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Cartoon",
+  "rendering_style": "卡通渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airp-truck",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "868637bf3c9ca7f140ec3077274ccfb47821f318ffbab64e56ac254403c49fae"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

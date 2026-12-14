@@ -1,0 +1,146 @@
+{
+  "name": "橙色厢式面包车",
+  "object_label": {
+    "raw": "橙色厢式面包车",
+    "raw_source": "llm",
+    "canonical": "橙色厢式面包车",
+    "canonical_source": "llm_raw",
+    "display": "橙色厢式面包车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.91,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见后部深灰后窗、尾灯、深灰保险杠、右侧车轮和连续橙色车顶，支持厢式汽车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前挡风玻璃、前灯、格栅、保险杠、侧窗、门把手和车轮。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧前脸、前灯、侧窗、车轮和厢式高顶车身。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见后窗、尾灯、后保险杠、左侧车轮和车顶轮廓。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "汽车",
+      "subtype": "厢式面包车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.93,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "汽车",
+      "name": "橙色厢式面包车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [
+        [
+          "车辆",
+          "汽车"
+        ]
+      ],
+      "name_paths": [],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色车身",
+    "深灰色车窗",
+    "灰色车轮与保险杠",
+    "厢式面包车造型",
+    "汽车用途",
+    "白色腰线",
+    "黄色前灯"
+  ],
+  "retrieval_profile": {
+    "description": "橙色厢式面包车；类别：车辆/汽车；属性：橙色车身、深灰色车窗、灰色车轮与保险杠、厢式面包车造型、汽车用途、白色腰线、黄色前灯",
+    "terms": [
+      "橙色厢式面包车",
+      "车辆",
+      "汽车",
+      "橙色车身",
+      "深灰色车窗",
+      "灰色车轮与保险杠",
+      "厢式面包车造型",
+      "汽车用途",
+      "白色腰线",
+      "黄色前灯",
+      "厢式面包车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/car-33-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "913a43944b841619dd78d9fefa0c58217654176f62aceac5dcf85a890bc148ee"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

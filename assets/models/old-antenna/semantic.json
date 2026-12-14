@@ -1,0 +1,142 @@
+{
+  "name": "老式电视天线",
+  "object_label": {
+    "raw": "老式电视天线",
+    "raw_source": "llm",
+    "canonical": "老式电视天线",
+    "canonical_source": "llm_raw",
+    "display": "老式电视天线",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见中央竖杆、顶部交叉横杆、下方两个盒体和底部方形安装块，符合电视天线结构。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "横杆阵列从另一侧展开，竖杆连接上部横杆与下部盒体，底部小方座清晰可见。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见多根横杆与竖杆组成的开放式阵列，盒体侧面和底座与主杆相连。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "交叉横杆阵列、中央竖杆、两个并排盒体和底部方形块均可见，支持天线判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "老式电视天线",
+      "parent_path": [
+        "电子设备"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "电视天线",
+      "subtype": "室外天线",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "电子设备"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.82,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "电视天线",
+      "name": "老式电视天线",
+      "category_path": [
+        "电子设备"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "电视信号接收",
+    "横杆阵列",
+    "竖杆支撑",
+    "盒状部件",
+    "旧式天线造型"
+  ],
+  "retrieval_profile": {
+    "description": "老式电视天线；类别：电子设备；属性：深灰色、电视信号接收、横杆阵列、竖杆支撑、盒状部件、旧式天线造型",
+    "terms": [
+      "老式电视天线",
+      "电子设备",
+      "深灰色",
+      "电视信号接收",
+      "横杆阵列",
+      "竖杆支撑",
+      "盒状部件",
+      "旧式天线造型",
+      "电视天线",
+      "室外天线"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/old-antenna",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "65909af7156e6cc87c6fb85004ebb8941e561ae21e1862a154115835c0471316"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -16,12 +16,22 @@ interface EventMap {
     entries: readonly HistoryEntry[]
   }
   'scene:changed': { sceneId: string | null }
+  /** 场景文件被外部修改并已载入；撤销/重做历史已由后端重置 */
+  'scene:file-applied': {
+    sceneId: string
+    revision: number
+    fileHash: string
+    workspace: import('./workspaceTypes').Workspace
+  }
+  /** 外部改动被保留在当前会话之外（如本地未提交冲突），供 UI 提示与恢复 */
+  'scene:file-rejected': { sceneId: string; reason: 'conflict' | 'invalid' | 'missing'; message: string }
   /** 场景索引变化（新建/删除场景）：顶栏下拉据此重新拉取 scenes/index.json */
   'scene:index-changed': Record<string, never>
   'asset:selected': { assetId: string | null }
   'asset:loaded': { assetId: string; ref: string }
   'command:dispatched': { type: string }
   'history:changed': Record<string, never>
+  'tree:hover': { id: string | null }
   'asset:clicked': { assetId: string; additive?: boolean }
   'light:clicked': { lightId: string }
   'viewport:empty-click': Record<string, never>

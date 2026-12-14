@@ -1,0 +1,144 @@
+{
+  "name": "圆形机场航站楼",
+  "object_label": {
+    "raw": "圆形机场航站楼",
+    "raw_source": "llm",
+    "canonical": "圆形机场航站楼",
+    "canonical_source": "llm_raw",
+    "display": "圆形机场航站楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见环形灰色外壳、蓝色边缘、中央橙色环台和一条伸出通道，支持圆形机场航站楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见两条向外延伸的坡道和环形内部通道，支持交通建筑或航站楼式布局。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍见同一环形体量、中央塔台和坡道，结构跨视角一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见蓝色外缘、灰色环形建筑体和中央塔台，支持建筑身份而非显示器或集装箱。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "机场建筑",
+      "subtype": "航站楼",
+      "appearance_motifs": [
+        "圆形环形布局",
+        "中央塔台",
+        "坡道通道"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "机场建筑",
+      "name": "圆形机场航站楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "蓝色",
+    "橙色",
+    "圆形环形建筑",
+    "中央塔台",
+    "坡道通道",
+    "机场航站楼"
+  ],
+  "retrieval_profile": {
+    "description": "圆形机场航站楼；类别：建筑/建筑物；属性：灰色、蓝色、橙色、圆形环形建筑、中央塔台、坡道通道、机场航站楼",
+    "terms": [
+      "圆形机场航站楼",
+      "建筑",
+      "建筑物",
+      "灰色",
+      "蓝色",
+      "橙色",
+      "圆形环形建筑",
+      "中央塔台",
+      "坡道通道",
+      "机场航站楼",
+      "机场建筑",
+      "航站楼",
+      "圆形环形布局"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "中",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airport-building",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "f68851f292bca74acc2040d3ab92c2c0df1365422be53d3e3d3372d69eb5b269"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

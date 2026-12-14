@@ -1,0 +1,134 @@
+{
+  "name": "单车道道路内转角模块",
+  "object_label": {
+    "raw": "单车道道路内转角模块",
+    "raw_source": "llm",
+    "canonical": "单车道道路内转角模块",
+    "canonical_source": "llm_raw",
+    "display": "单车道道路内转角模块",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见浅灰褐色大平面形成转角，内角处有深灰色矩形路面和两条浅色窄边条，支持道路内转角判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "旋转后深灰色路面从一侧接入内角，浅灰褐色平面连续包围，支持转角道路模块。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "深灰色矩形位于两片浅灰褐色路面夹角处，两侧窄条保持平行，支持单车道通道。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "深灰色路面从另一侧伸出，浅灰褐色路面形成对应 L 形边界，支持同一内转角结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "单车道道路内转角模块",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路内转角",
+      "subtype": "单车道内侧转角",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.68,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路内转角",
+      "name": "单车道道路内转角模块",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "道路内转角",
+    "单车道",
+    "灰褐色",
+    "深灰色",
+    "铺地模块",
+    "路缘边"
+  ],
+  "retrieval_profile": {
+    "description": "单车道道路内转角模块；属性：道路内转角、单车道、灰褐色、深灰色、铺地模块、路缘边",
+    "terms": [
+      "单车道道路内转角模块",
+      "道路内转角",
+      "单车道",
+      "灰褐色",
+      "深灰色",
+      "铺地模块",
+      "路缘边",
+      "单车道内侧转角"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-1-lane-corner-in",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "42ddcb6ea1a3e0992a22c2cbf574e5c389a72c997337ed68f8de58cc8249f690"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

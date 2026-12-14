@@ -1,0 +1,149 @@
+{
+  "name": "花坛",
+  "object_label": {
+    "raw": "花坛",
+    "raw_source": "llm",
+    "canonical": "花坛",
+    "canonical_source": "llm_raw",
+    "display": "花坛",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见近圆形多边形灰色围边，内部为绿色底和粉红、白色花草斑点，支持花坛判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧仍见同一低矮围边和花草覆盖顶面，支持花坛而非普通平板。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧边厚度较薄且连续围合，顶面花草纹理延续，支持花坛判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "宽深相近的圆形轮廓与灰色边框一致，支持花坛判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "花坛",
+      "parent_path": [
+        "道具",
+        "容器"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "花坛",
+      "subtype": "圆形浅花坛",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具",
+      "容器"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.8,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "花坛",
+      "name": "花坛",
+      "category_path": [
+        "道具",
+        "容器"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色围边",
+    "绿色植被",
+    "粉色花朵",
+    "红色花朵",
+    "白色花朵",
+    "圆形花坛",
+    "园艺种植",
+    "低矮浅盘状"
+  ],
+  "retrieval_profile": {
+    "description": "花坛；类别：道具/容器；属性：灰色围边、绿色植被、粉色花朵、红色花朵、白色花朵、圆形花坛、园艺种植、低矮浅盘状",
+    "terms": [
+      "花坛",
+      "道具",
+      "容器",
+      "灰色围边",
+      "绿色植被",
+      "粉色花朵",
+      "红色花朵",
+      "白色花朵",
+      "圆形花坛",
+      "园艺种植",
+      "低矮浅盘状",
+      "圆形浅花坛"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/flowerbed-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d36cc823de57c77b3612b1143ac019ae978595d669b3dde9f5564d9ca6f02909"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "name": "公园转角铺地",
+  "object_label": {
+    "raw": "公园转角铺地",
+    "raw_source": "llm",
+    "canonical": "公园转角铺地",
+    "canonical_source": "llm_raw",
+    "display": "公园转角铺地",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见灰色L形铺装、绿色矩形草坪区域和内侧窄灰色边条，支持转角铺地判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "绿色区域从灰色铺装转角处伸出，灰色边条沿转角连续，符合公园转角地面。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "灰色大面积铺装在前，绿色区域在后侧，两条灰色边条形成内角。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "灰色L形铺装与绿色区域在不同遮挡关系下仍保持一致的薄片地面结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园转角铺地",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园转角铺地",
+      "subtype": "转角铺地模块",
+      "appearance_motifs": [
+        "公园角落",
+        "草地",
+        "L形铺装"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园转角铺地",
+      "name": "公园转角铺地",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "绿色",
+    "公园地面",
+    "L形转角铺装",
+    "薄片铺地",
+    "窄边条"
+  ],
+  "retrieval_profile": {
+    "description": "公园转角铺地；类别：其他；属性：灰色、绿色、公园地面、L形转角铺装、薄片铺地、窄边条",
+    "terms": [
+      "公园转角铺地",
+      "其他",
+      "灰色",
+      "绿色",
+      "公园地面",
+      "L形转角铺装",
+      "薄片铺地",
+      "窄边条",
+      "转角铺地模块",
+      "公园角落",
+      "草地",
+      "L形铺装"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-corner-in",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "59b9cad95176568e559f7e72c6744e2e00f5e5bb2a530bfe721ba29c2aef33f3"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

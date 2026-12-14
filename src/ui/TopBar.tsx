@@ -4,7 +4,7 @@ import { engine } from '../core/engine'
 import { createScene, deleteScene } from '../core/io'
 import { useSceneStore } from '../core/store'
 import { exportWorkspace } from '../core/edit'
-import { discardPending, flushWorkspace, usePersistence } from '../core/persistence'
+import { flushWorkspace, reloadWorkspaceFromFile, usePersistence } from '../core/persistence'
 import type { SceneIndexEntry } from '../core/types'
 import { ThemeSwitch } from './ThemeSwitch'
 import { BrandMark } from './icons'
@@ -22,7 +22,7 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
   const selectedLightName = useSceneStore(s => s.document?.lights?.find(light => light.id === s.selectedLightId)?.name)
   const sceneError = useSceneStore(s => s.sceneError)
   const loading = useSceneStore(s => s.loading)
-  const { status, message } = usePersistence()
+  const { status, message, externalRevision } = usePersistence()
   const labels: Record<typeof status, string> = {
     loading: '加载中',
     saving: '保存中',
@@ -32,6 +32,14 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
     error: '保存失败',
   }
   const needsAttention = status === 'offline' || status === 'conflict' || status === 'error'
+  /** 冲突/失败时优先放弃本标签页队列并载入文件内容；导出按钮始终先给出本地副本。 */
+  const reloadFromFile = () => {
+    if (!window.confirm('放弃当前标签页尚未提交的修改，并载入 scenes/ 下的最新场景文件？建议先导出本地副本。')) return
+    void reloadWorkspaceFromFile().catch(error => {
+      setMsg(`载入失败：${error instanceof Error ? error.message : error}`)
+      setTimeout(() => setMsg(''), 6000)
+    })
+  }
   const recovery = () => {
     const workspace = exportWorkspace()
     if (!workspace) return
@@ -155,7 +163,7 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
         role="status"
       >
         {labels[status]}
-        {message && status === 'saved' ? '（文件同步待重试）' : ''}
+        {externalRevision !== null ? '（文件已外部更新）' : ''}
       </span>
       {needsAttention && (
         <>
@@ -167,12 +175,8 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
           </button>
           <button
             className="btn"
-            title="放弃本标签页未提交的修改，加载服务器版本"
-            onClick={() => {
-              if (window.confirm('放弃当前标签页尚未提交的修改，并加载服务器版本？建议先导出本地副本。')) {
-                void discardPending().then(() => window.location.reload())
-              }
-            }}
+            title="放弃本标签页未提交的修改，载入 scenes/ 下的最新场景文件"
+            onClick={reloadFromFile}
           >
             重新加载
           </button>

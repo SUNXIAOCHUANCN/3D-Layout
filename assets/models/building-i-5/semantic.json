@@ -1,0 +1,138 @@
+{
+  "name": "公寓楼",
+  "object_label": {
+    "raw": "公寓楼",
+    "raw_source": "llm",
+    "canonical": "公寓楼",
+    "canonical_source": "llm_raw",
+    "display": "公寓楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见粉紫色转角墙、黄色墙柱、三排深灰窗、平屋顶及屋顶凸起，支持公寓楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见成排窗、入口雨棚和小门，以及屋顶通风口，支持多层住宅建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色与粉紫色墙面、三排横向窗和屋顶设备，支持同一建筑体块。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续横向窗带、窄竖窗和平屋顶凸起，支持建筑立面判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公寓楼",
+      "subtype": "多层住宅楼",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公寓楼",
+      "name": "公寓楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "粉紫色",
+    "黄色",
+    "深灰色",
+    "平屋顶",
+    "成排窗户",
+    "屋顶设备",
+    "住宅用途"
+  ],
+  "retrieval_profile": {
+    "description": "公寓楼；类别：建筑/建筑物；属性：粉紫色、黄色、深灰色、平屋顶、成排窗户、屋顶设备、住宅用途",
+    "terms": [
+      "公寓楼",
+      "建筑",
+      "建筑物",
+      "粉紫色",
+      "黄色",
+      "深灰色",
+      "平屋顶",
+      "成排窗户",
+      "屋顶设备",
+      "住宅用途",
+      "多层住宅楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-i-5",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "767972c6354bd8e67e42eb2465f943c2a3ab616ff6fbeafe74429b3c3f51075d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

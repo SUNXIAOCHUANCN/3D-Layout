@@ -1,0 +1,137 @@
+{
+  "name": "绿色平板卡车",
+  "object_label": {
+    "raw": "绿色平板卡车",
+    "raw_source": "llm",
+    "canonical": "绿色平板卡车",
+    "canonical_source": "llm_raw",
+    "display": "绿色平板卡车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色驾驶室、深灰挡风玻璃、长底盘、多组车轮和红色尾灯，支持卡车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前脸格栅、黄色前灯、绿色驾驶室和后方裸露平板底盘，支持平板卡车判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见驾驶室前脸与侧面、长平板底盘和后部双轮结构，支持卡车判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见驾驶室侧窗、后部平板架、尾灯和多轮底盘，支持卡车判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "卡车",
+      "subtype": "平板卡车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "卡车",
+      "name": "绿色平板卡车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "深灰色",
+    "平板货台",
+    "多轮卡车底盘",
+    "前灯与尾灯",
+    "运输用途"
+  ],
+  "retrieval_profile": {
+    "description": "绿色平板卡车；类别：车辆/汽车；属性：绿色、深灰色、平板货台、多轮卡车底盘、前灯与尾灯、运输用途",
+    "terms": [
+      "绿色平板卡车",
+      "车辆",
+      "汽车",
+      "绿色",
+      "深灰色",
+      "平板货台",
+      "多轮卡车底盘",
+      "前灯与尾灯",
+      "运输用途",
+      "卡车",
+      "平板卡车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/truck-1-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "fb0d1f2a31a6cc207b3491e2489876ac615ad234f863e287cc376c467f425f27"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

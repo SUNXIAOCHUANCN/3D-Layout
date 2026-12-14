@@ -1,0 +1,140 @@
+{
+  "name": "厢式货车",
+  "object_label": {
+    "raw": "厢式货车",
+    "raw_source": "llm",
+    "canonical": "厢式货车",
+    "canonical_source": "llm_raw",
+    "display": "厢式货车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见蓝色长方体货箱侧面、深灰顶面、驾驶室侧窗和多个车轮，支持厢式货车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车头正面挡风玻璃、黄色车灯、灰色保险杠及后方货箱，支持车辆货运结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧车头、前灯、车轮和货箱连续连接，支持厢式货车。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见货箱后侧大面积封闭面、深灰顶面和前部驾驶室局部，支持封闭货箱货车。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "厢式货车",
+      "subtype": "封闭货箱式",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "厢式货车",
+      "name": "厢式货车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "蓝色车身",
+    "灰色底盘",
+    "深灰色车顶",
+    "黄色车灯",
+    "封闭货箱",
+    "货运用途",
+    "车轮",
+    "驾驶室"
+  ],
+  "retrieval_profile": {
+    "description": "厢式货车；类别：车辆/汽车；属性：蓝色车身、灰色底盘、深灰色车顶、黄色车灯、封闭货箱、货运用途、车轮、驾驶室",
+    "terms": [
+      "厢式货车",
+      "车辆",
+      "汽车",
+      "蓝色车身",
+      "灰色底盘",
+      "深灰色车顶",
+      "黄色车灯",
+      "封闭货箱",
+      "货运用途",
+      "车轮",
+      "驾驶室",
+      "封闭货箱式"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/truck-3-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "f2c5610cb72866d02f7eb987c4794dea990276cb2a9ca0126386d75ce31ab3d1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

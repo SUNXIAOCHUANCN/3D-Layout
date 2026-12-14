@@ -1,0 +1,136 @@
+{
+  "name": "工厂排气管",
+  "object_label": {
+    "raw": "工厂排气管",
+    "raw_source": "llm",
+    "canonical": "工厂排气管",
+    "canonical_source": "llm_raw",
+    "display": "工厂排气管",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见细长灰色圆柱管从黄色顶面的方形底座中心竖直伸出，顶部有深色圆形端面"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为高细直管与方形底座组合，底座顶面黄色清晰可见"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "管身保持竖直圆柱形态，底部方座与管身中心连接关系一致"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "顶部深色端面和底部黄色顶面方座再次可见，支持排气管判断"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工厂排气管",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂排气管",
+      "subtype": "直立烟囱式排气管",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.58,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂排气管",
+      "name": "工厂排气管",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "黄色",
+    "黑色",
+    "细长圆柱形",
+    "方形底座",
+    "工厂排气",
+    "工业管道"
+  ],
+  "retrieval_profile": {
+    "description": "工厂排气管；属性：灰色、黄色、黑色、细长圆柱形、方形底座、工厂排气、工业管道",
+    "terms": [
+      "工厂排气管",
+      "灰色",
+      "黄色",
+      "黑色",
+      "细长圆柱形",
+      "方形底座",
+      "工厂排气",
+      "工业管道",
+      "直立烟囱式排气管"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-exhaust-pipe-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "cdece30aeca7ed16bae993fd46f9b90c367d289ffb1bcc794a71d626c8b78978"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

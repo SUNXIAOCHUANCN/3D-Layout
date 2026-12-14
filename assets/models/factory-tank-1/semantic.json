@@ -1,0 +1,161 @@
+{
+  "name": "工业储罐组",
+  "object_label": {
+    "raw": "工业储罐组",
+    "raw_source": "llm",
+    "canonical": "工业储罐组",
+    "canonical_source": "llm_raw",
+    "display": "工业储罐组",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见三个红色矮圆柱罐体、灰色圆顶盖、橙色弯管和灰色长底座，符合储罐组判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧可见三个罐体沿底座排列，红色罐身与灰色顶盖关系一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见三个相同圆柱罐体及橙色弯管，整体仍为组合式储罐设备。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见三个罐体、灰色顶面和绿色小接口，支持工业储罐组识别。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工业储罐组",
+      "parent_path": [
+        "道具",
+        "容器"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "储罐",
+      "subtype": "三罐组合",
+      "appearance_motifs": [
+        "工业设备",
+        "管道"
+      ],
+      "asset_kind": "assembly",
+      "members": [
+        "红色储罐1",
+        "红色储罐2",
+        "红色储罐3",
+        "灰色底座"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具",
+      "容器"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.78,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "储罐",
+      "name": "工业储罐组",
+      "category_path": [
+        "道具",
+        "容器"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "红色罐身",
+    "灰色顶盖",
+    "橙色弯管",
+    "绿色接口",
+    "灰色长方形底座",
+    "工业储罐",
+    "三罐组合"
+  ],
+  "retrieval_profile": {
+    "description": "工业储罐组；类别：道具/容器；属性：红色罐身、灰色顶盖、橙色弯管、绿色接口、灰色长方形底座、工业储罐、三罐组合",
+    "terms": [
+      "工业储罐组",
+      "道具",
+      "容器",
+      "红色罐身",
+      "灰色顶盖",
+      "橙色弯管",
+      "绿色接口",
+      "灰色长方形底座",
+      "工业储罐",
+      "三罐组合",
+      "储罐",
+      "工业设备",
+      "管道",
+      "红色储罐1",
+      "红色储罐2",
+      "红色储罐3",
+      "灰色底座"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-tank-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "789a8cf7d8d9cad989b85b5986f127f3b74e7bd1f20b04205e6031feb2ebd4c0"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

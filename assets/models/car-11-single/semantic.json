@@ -1,0 +1,138 @@
+{
+  "name": "轿车",
+  "object_label": {
+    "raw": "轿车",
+    "raw_source": "llm",
+    "canonical": "轿车",
+    "canonical_source": "llm_raw",
+    "display": "轿车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾红色尾灯、后保险杠、后轮、侧窗和车顶，符合轿车后侧视角。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前灯、格栅、前轮、侧门和深色车窗，符合轿车前侧视角。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前脸、前灯、引擎盖、侧窗和车轮布局，支持轿车判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见尾部、竖向尾灯、后保险杠、后轮和侧窗，符合轿车后侧视角。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "轿车",
+      "subtype": "四门三厢轿车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "轿车",
+      "name": "轿车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "银灰色车身",
+    "深灰色车窗",
+    "黑色轮胎",
+    "红色尾灯",
+    "黄色前灯",
+    "四门轿车",
+    "汽车用途"
+  ],
+  "retrieval_profile": {
+    "description": "轿车；类别：车辆/汽车；属性：银灰色车身、深灰色车窗、黑色轮胎、红色尾灯、黄色前灯、四门轿车、汽车用途",
+    "terms": [
+      "轿车",
+      "车辆",
+      "汽车",
+      "银灰色车身",
+      "深灰色车窗",
+      "黑色轮胎",
+      "红色尾灯",
+      "黄色前灯",
+      "四门轿车",
+      "汽车用途",
+      "四门三厢轿车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/car-11-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "516a30829ce415eead07d61ead6c52472b96a9e3b5c0a2a21d18ac8dfe77e440"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

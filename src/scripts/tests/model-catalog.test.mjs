@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, renameSync, cpSync } from 'node:fs'
@@ -79,4 +80,26 @@ test('rejects duplicate stable identities in different folders', t => {
   const { root } = fixture(t)
   cpSync(join(root, 'AF-test'), join(root, 'duplicate'), { recursive: true })
   assert.throws(() => buildModelCatalog(root), /Duplicate asset ID/)
+})
+
+test('semantic overrides change search results only and stale or broken overrides are ignored', t => {
+  const { root, path } = fixture(t)
+  const before = buildModelCatalog(root).models['models/AF-test']
+  const file = join(root, 'AF-test', 'semantic.json')
+  const doc = {
+    mode: 'semantic', name: '透明水杯', extended_tags: ['玻璃'],
+    validation: { valid: true }, source: { source_sha256: createHash('sha256').update('model bytes').digest('hex') },
+    semantic_category: { path: ['用品', '水杯'] }, dimensions: { h: 100 }, id: 'wrong',
+  }
+  writeFileSync(file, JSON.stringify(doc))
+  const updated = buildModelCatalog(root).models['models/AF-test']
+  assert.equal(updated.name, '透明水杯')
+  assert.equal(updated.category, '用品/水杯')
+  assert.ok(updated.tags.includes('玻璃'))
+  for (const key of ['id', 'dimensions', 'bounds', 'source', 'normalized']) assert.deepEqual(updated[key], before[key])
+  writeFileSync(file, '{')
+  assert.deepEqual(buildModelCatalog(root).models['models/AF-test'], before)
+  writeFileSync(file, JSON.stringify(doc))
+  writeFileSync(join(path, '../model/AF-test.glb'), 'different model')
+  assert.deepEqual(buildModelCatalog(root).models['models/AF-test'], before)
 })

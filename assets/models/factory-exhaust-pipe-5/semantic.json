@@ -1,0 +1,143 @@
+{
+  "name": "工厂排气管",
+  "object_label": {
+    "raw": "工厂排气管",
+    "raw_source": "llm",
+    "canonical": "工厂排气管",
+    "canonical_source": "llm_raw",
+    "display": "工厂排气管",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见细长白色管身、黄色上环、深灰顶口和方形底座，符合工厂排气管。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓与前一视角一致，管身竖直且顶部有环状出口结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "底部方形基座和分段管身清楚可见，未见与排气管判断冲突的部件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "再次显示同轴圆柱管、黄色环带、深灰顶口和方形底座。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "工厂排气管",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "工厂排气管",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.62,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "工厂排气管",
+      "name": "工厂排气管",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "白色",
+    "深灰色",
+    "黄色",
+    "细长圆柱管",
+    "方形底座",
+    "顶部排气口",
+    "工厂排气设施",
+    "分段涂装"
+  ],
+  "retrieval_profile": {
+    "description": "工厂排气管；属性：白色、深灰色、黄色、细长圆柱管、方形底座、顶部排气口、工厂排气设施、分段涂装",
+    "terms": [
+      "工厂排气管",
+      "白色",
+      "深灰色",
+      "黄色",
+      "细长圆柱管",
+      "方形底座",
+      "顶部排气口",
+      "工厂排气设施",
+      "分段涂装"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/factory-exhaust-pipe-5",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "d2d97898c2fd590593765c3b28f8d684cf52df0abdaa876fe94b10d29ad8a86d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

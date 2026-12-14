@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve, sep, extname } from 'node:path'
 
@@ -16,6 +17,39 @@ function artifactUrl(directory, relative) {
   return `/assets/models/${encodeURIComponent(directory.split(/[\\/]/).pop())}/${relative.split('/').map(encodeURIComponent).join('/')}`
 }
 
+// A tag-only pass must never replace the file, bounds, identity or conversion factors.
+function withSemantics(dir, model) {
+  const sidecar = join(dir, 'semantic.json')
+  if (!existsSync(sidecar) || model.source?.type !== 'glb') return model
+  try {
+    const data = json(sidecar)
+    if (data.mode !== 'semantic' || data.validation?.valid !== true) return model
+    const hash = createHash('sha256').update(readFileSync(artifactPath(dir, model.source.file))).digest('hex')
+    if (data.source?.source_sha256 !== hash) return model
+    const strings = items => Array.isArray(items) ? items.filter(x => typeof x === 'string' && x.trim()) : []
+    const path = strings(data.semantic_category?.path)
+    const terms = strings(data.retrieval_profile?.terms)
+    const tags = strings(data.extended_tags)
+    const result = { ...model,
+      tags: [...new Set([...(model.tags ?? []), ...tags, ...terms])],
+      retrievalTerms: [...new Set([...(model.retrievalTerms ?? []), ...terms])],
+    }
+    if (typeof data.name === 'string' && data.name.trim()) result.name = data.name
+    if (path.length && path[0] !== '未分类') {
+      result.categoryPath = path
+      result.category = path.join('/')
+    }
+    if (typeof data.retrieval_profile?.description === 'string' && data.retrieval_profile.description) {
+      result.description = data.retrieval_profile.description
+    }
+    if (typeof data.object_label?.status === 'string') result.labelStatus = data.object_label.status
+    return result
+  } catch (error) {
+    console.warn('Ignoring unreadable semantic.json:', dir, error.message)
+    return model
+  }
+}
+
 /** Adapt workflow bundles to the editor's meter-based catalog without changing the bundles. */
 export function buildModelCatalog(modelsDir, builtins = {}) {
   const models = { ...builtins }
@@ -26,7 +60,7 @@ export function buildModelCatalog(modelsDir, builtins = {}) {
     const manifestPath = join(dir, 'layout_manifest.json')
     if (!existsSync(manifestPath)) {
       const legacy = join(dir, 'meta.json')
-      if (existsSync(legacy)) models[`models/${entry.name}`] = json(legacy)
+      if (existsSync(legacy)) models[`models/${entry.name}`] = withSemantics(dir, json(legacy))
       continue
     }
     const manifest = json(manifestPath)
@@ -55,7 +89,7 @@ export function buildModelCatalog(modelsDir, builtins = {}) {
     assetIds.add(id)
     // asset_id is stable workflow identity; directory/ref is the editor's readable location.
     if (models[`models/${entry.name}`]) throw new Error(`Duplicate model reference: models/${entry.name}`)
-    models[`models/${entry.name}`] = {
+    models[`models/${entry.name}`] = withSemantics(dir, {
       id, name: label?.display ?? label?.canonical ?? tags.name ?? id,
       category: category?.path?.join('/') ?? category?.leaf ?? 'uncategorized',
       categoryPath: category?.path ?? [],
@@ -75,7 +109,7 @@ export function buildModelCatalog(modelsDir, builtins = {}) {
                quality: tags.modeling_quality ?? null, precision: tags.modeling_precision ?? null },
       thumbnail: manifest.artifacts.thumbnail ? artifactUrl(dir, manifest.artifacts.thumbnail) : undefined,
       manifestUrl: `/assets/models/${encodeURIComponent(entry.name)}/layout_manifest.json`,
-    }
+    })
   }
   return { generatedAt: new Date().toISOString(), models }
 }

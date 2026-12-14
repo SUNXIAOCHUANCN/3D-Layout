@@ -1,0 +1,159 @@
+{
+  "name": "加油站建筑",
+  "object_label": {
+    "raw": "加油站建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "加油站建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.93,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见低矮长方形墙体、平屋顶、侧墙矩形窗和窄门，支持建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧长墙、两个窄开口或门以及屋顶两个方形凸起，支持同一建筑体量。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧墙连续多扇窗、入口开口和屋顶凸起，符合公共建筑或站房外观。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见转角处连续窗带、门洞和屋顶设备凸起，支持建筑而非车辆或家具。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑",
+      "subtype": "加油站建筑",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "建筑",
+      "name": "加油站建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑"
+        ],
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体对应多个词表节点，需要消歧",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "加油站站房",
+    "白色墙体",
+    "绿色水平饰带",
+    "深灰色平屋顶",
+    "灰色屋顶凸起",
+    "矩形窗带",
+    "长方形建筑体量"
+  ],
+  "retrieval_profile": {
+    "description": "加油站建筑；类别：建筑/建筑物；属性：加油站站房、白色墙体、绿色水平饰带、深灰色平屋顶、灰色屋顶凸起、矩形窗带、长方形建筑体量",
+    "terms": [
+      "加油站建筑",
+      "建筑物",
+      "建筑",
+      "加油站站房",
+      "白色墙体",
+      "绿色水平饰带",
+      "深灰色平屋顶",
+      "灰色屋顶凸起",
+      "矩形窗带",
+      "长方形建筑体量"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/gas-station-building",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "178dd65081a6efb6ce5a8f0ede78315df8f9f9825fd049b48af3bd0f2cd0b78b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体对应多个词表节点，需要消歧"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

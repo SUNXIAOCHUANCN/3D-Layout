@@ -80,6 +80,22 @@
     "name": "theCity · 备份 2026-11-28"
   },
   {
+    "id": "thecity-detail",
+    "name": "theCity · 场景树详细版"
+  },
+  {
+    "id": "thecity-fixed",
+    "name": "theCity · 布局修复版"
+  },
+  {
+    "id": "thecity-simple",
+    "name": "theCity · 场景树简化版"
+  },
+  {
+    "id": "thecity-simple-v1",
+    "name": "theCity · 场景树简化版"
+  },
+  {
     "id": "tri-biome",
     "name": "三地貌·雪山森林沙漠"
   },

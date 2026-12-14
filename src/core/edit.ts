@@ -1,7 +1,7 @@
 import { bus } from './events'
 import { useSceneStore } from './store'
-import type { SceneAsset, SceneLight, Transform } from './types'
-import { queueWorkspace } from './persistence'
+import type { SceneAsset, SceneLight, Transform, SemanticNode } from './types'
+import { queueWorkspace, setEditInteraction } from './persistence'
 import type { Workspace } from './workspaceTypes'
 import { assetHierarchy, followTransform, validHierarchy } from './assetHierarchy'
 import { dataEqual } from './dataEqual'
@@ -21,7 +21,7 @@ export type EditSource = 'human' | 'agent'
 
 type AssetEditCommand = 'set_transform' | 'add_asset' | 'remove_asset' | 'update_asset'
 type LightEditCommand = 'add_light' | 'remove_light' | 'update_light'
-export type EditCommand = AssetEditCommand | LightEditCommand
+export type EditCommand = AssetEditCommand | LightEditCommand | 'edit_tree'
 
 interface HistoryMetadata {
   source: EditSource
@@ -32,6 +32,7 @@ interface HistoryMetadata {
 
 /** 撤销/重做写回对象的完整前态或后态。 */
 export type HistoryEntry = HistoryMetadata & (
+  | { cmd: 'edit_tree'; before: SemanticNode | null; after: SemanticNode }
   | { cmd: AssetEditCommand; assetId: string; before: SceneAsset | null; after: SceneAsset | null }
   | { cmd: LightEditCommand; lightId: string; before: SceneLight | null; after: SceneLight | null }
 )
@@ -93,6 +94,10 @@ function applySide(entry: HistoryEntry, side: 'before' | 'after'): void {
   const s = useSceneStore.getState()
   const doc = s.document
   if (!doc) return
+  if (entry.cmd === 'edit_tree') {
+    useSceneStore.setState({ document: { ...doc, semanticTree: entry[side] ?? undefined } })
+    return
+  }
   if ('lightId' in entry) {
     useSceneStore.setState({ document: { ...doc, lights: replaceObject(doc.lights ?? [], entry.lightId, entry[side]) } })
     if (entry[side] === null && s.selectedLightId === entry.lightId) s.select(null)
@@ -154,6 +159,7 @@ export function restoreHistory(workspace: Workspace): void {
   redoStack = workspace.redoStack
   txCounter = workspace.txCounter
   openTx = null
+  setEditInteraction(false)
   bus.emit('history:changed', {})
 }
 
@@ -163,6 +169,12 @@ export function exportWorkspace(): Workspace | null {
 }
 
 export const edit = {
+  setSemanticTree(after: SemanticNode, label: string) {
+    const doc = useSceneStore.getState().document
+    if (!doc || !canWrite() || dataEqual(doc.semanticTree, after)) return false
+    record({ cmd: 'edit_tree', before: doc.semanticTree ?? null, after, source: 'human', txId: ++txCounter, label, time: Date.now() })
+    return true
+  },
   /** Apply a complete, prevalidated scene change as one history step. */
   applyAssets(changes: readonly AssetChange[], label: string, meta?: EditMeta): boolean {
     if (!canWrite(meta)) return false
@@ -346,6 +358,7 @@ export const edit = {
         if (openTx?.handle.id !== id) return
         const compact = new Map<string, HistoryEntry>()
         for (const entry of unit.entries) {
+          if (entry.cmd === 'edit_tree') throw new Error('场景树操作必须独立提交')
           if ('lightId' in entry) {
             const key = `light:${entry.lightId}`
             const first = compact.get(key)
@@ -358,6 +371,7 @@ export const edit = {
         }
         unit.entries = [...compact.values()].filter(e => !dataEqual(e.before, e.after))
         for (const entry of unit.entries) {
+          if (entry.cmd === 'edit_tree') continue
           if ('lightId' in entry) entry.cmd = entry.before === null ? 'add_light' : entry.after === null ? 'remove_light' : 'update_light'
           else entry.cmd = entry.before === null ? 'add_asset' : entry.after === null ? 'remove_asset'
             : entry.cmd === 'update_asset' ? 'update_asset' : 'set_transform'
@@ -365,6 +379,7 @@ export const edit = {
         if (unit.entries.length > 0) journal.push(unit)
         else redoStack = previousRedo
         openTx = null
+        setEditInteraction(false)
         if (unit.entries.length) bus.emit('edit:applied', { ...unit, direction: 'commit' })
         bus.emit('history:changed', {})
         if (unit.entries.length) persist(label)
@@ -374,10 +389,12 @@ export const edit = {
         for (const e of [...unit.entries].reverse()) applySide(e, 'before')
         openTx = null
         redoStack = previousRedo
+        setEditInteraction(false)
         bus.emit('history:changed', {})
       },
     }
     openTx = { handle, unit }
+    setEditInteraction(true)
     return handle
   },
 

@@ -1,0 +1,142 @@
+{
+  "name": "喷气式客机",
+  "object_label": {
+    "raw": "喷气式客机",
+    "raw_source": "llm",
+    "canonical": "喷气式客机",
+    "canonical_source": "llm_raw",
+    "display": "喷气式客机",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见黄色细长机身、深灰后掠翼、尾翼、舷窗和机腹起落架，符合客机轮廓。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见机头驾驶舱窗、机身侧面连续舷窗、机翼下发动机和起落架。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧可见尖机头、多排舷窗、主翼发动机、垂直尾翼和水平尾翼。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见后掠翼、常规尾翼、机腹轮子、舷窗和翼尖红色标记，结构与其他视角一致。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "喷气式客机",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "客机",
+      "subtype": "喷气式客机",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.0,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "客机",
+      "name": "喷气式客机",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "黄色机身",
+    "深灰色机翼和尾翼",
+    "黑色舷窗和驾驶舱窗",
+    "红色翼尖",
+    "喷气发动机",
+    "起落架",
+    "航空运输用途"
+  ],
+  "retrieval_profile": {
+    "description": "喷气式客机；属性：黄色机身、深灰色机翼和尾翼、黑色舷窗和驾驶舱窗、红色翼尖、喷气发动机、起落架、航空运输用途",
+    "terms": [
+      "喷气式客机",
+      "黄色机身",
+      "深灰色机翼和尾翼",
+      "黑色舷窗和驾驶舱窗",
+      "红色翼尖",
+      "喷气发动机",
+      "起落架",
+      "航空运输用途",
+      "客机"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/plane-4",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b80d6eee222a70c4c3553d0b4c0ed426c37f327e8d949d6e139c4599b83377b4"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

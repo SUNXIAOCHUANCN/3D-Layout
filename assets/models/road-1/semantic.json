@@ -1,0 +1,140 @@
+{
+  "name": "道路段",
+  "object_label": {
+    "raw": "道路段",
+    "raw_source": "llm",
+    "canonical": "道路段",
+    "canonical_source": "llm_raw",
+    "display": "道路段",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见深灰色长条路面、中央浅色短标线和两端浅灰色连接片，符合道路段。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反方向仍可见同一细长路面、中央短标线及两端浅色铺地片。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓与45°视角一致，显示扁平道路面和浅色车道标记。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续长条铺地结构，中央短标线和两端过渡片与道路段判断一致。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "道路段",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "道路段",
+      "subtype": "带车道标线的道路段",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "道路段",
+      "name": "道路段",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "道路段",
+    "深灰色",
+    "浅灰色",
+    "灰褐色",
+    "车道标线",
+    "场景铺地"
+  ],
+  "retrieval_profile": {
+    "description": "道路段；类别：其他；属性：道路段、深灰色、浅灰色、灰褐色、车道标线、场景铺地",
+    "terms": [
+      "道路段",
+      "其他",
+      "深灰色",
+      "浅灰色",
+      "灰褐色",
+      "车道标线",
+      "场景铺地",
+      "带车道标线的道路段"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a1e0c6c02da4cec4cf95c0de40d1861f44239c3b43b6b0c40f1cf913588900b3"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

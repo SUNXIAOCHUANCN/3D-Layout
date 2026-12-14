@@ -1,0 +1,151 @@
+{
+  "name": "长条形多层楼房",
+  "object_label": {
+    "raw": "长条形多层楼房",
+    "raw_source": "llm",
+    "canonical": "长条形多层楼房",
+    "canonical_source": "llm_raw",
+    "display": "长条形多层楼房",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧多排窗、深灰平顶、绿色墙体和中部入口，支持多层楼房判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧长窗带、端部竖窗和屋顶凸起，支持同一建筑判断"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见端面竖窗与长侧连续窗格，支持长方体多层建筑判断"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧窗格、平顶凸起和端部竖窗，支持建筑判断"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑物",
+      "subtype": "长条形多层楼房",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "建筑物",
+      "name": "长条形多层楼房",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色外墙",
+    "深灰色屋顶",
+    "深灰色窗户",
+    "浅灰色窗框",
+    "黄色底边",
+    "长条形多层建筑",
+    "平屋顶",
+    "屋顶凸起",
+    "入口门",
+    "办公/公共建筑外观"
+  ],
+  "retrieval_profile": {
+    "description": "长条形多层楼房；类别：建筑/建筑物；属性：绿色外墙、深灰色屋顶、深灰色窗户、浅灰色窗框、黄色底边、长条形多层建筑、平屋顶、屋顶凸起、入口门、办公/公共建筑外观",
+    "terms": [
+      "长条形多层楼房",
+      "建筑",
+      "建筑物",
+      "绿色外墙",
+      "深灰色屋顶",
+      "深灰色窗户",
+      "浅灰色窗框",
+      "黄色底边",
+      "长条形多层建筑",
+      "平屋顶",
+      "屋顶凸起",
+      "入口门",
+      "办公/公共建筑外观"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-j-5",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "2d1df26cd110650d1180d0fbf69dd38ca7052055fe3b93ca28eaefc44e76c1da"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

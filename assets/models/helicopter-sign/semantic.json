@@ -1,0 +1,145 @@
+{
+  "name": "直升机停机坪标志",
+  "object_label": {
+    "raw": "直升机停机坪标志",
+    "raw_source": "llm",
+    "canonical": "直升机停机坪标志",
+    "canonical_source": "llm_raw",
+    "display": "直升机停机坪标志",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.93,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见扁圆盘轮廓、灰色顶面、红色边缘和中央红色H形，支持直升机停机坪标志判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "旋转后仍见同一薄盘和H形图案，未见屏幕支架或箱体结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "盘体厚度薄，红色边缘与中央H形保持一致，支持贴地标志判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "顶面平整且H符号清晰，符合直升机停机坪标识的可见结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "直升机停机坪标志",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "直升机停机坪标志",
+      "subtype": "H形停机坪标志",
+      "appearance_motifs": [
+        "H形图案",
+        "直升机停机坪"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.82,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "直升机停机坪标志",
+      "name": "直升机停机坪标志",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色顶面",
+    "红色边缘",
+    "红色H形图案",
+    "直升机停机坪标志",
+    "扁平圆盘",
+    "地面标识"
+  ],
+  "retrieval_profile": {
+    "description": "直升机停机坪标志；类别：道具；属性：灰色顶面、红色边缘、红色H形图案、直升机停机坪标志、扁平圆盘、地面标识",
+    "terms": [
+      "直升机停机坪标志",
+      "道具",
+      "灰色顶面",
+      "红色边缘",
+      "红色H形图案",
+      "扁平圆盘",
+      "地面标识",
+      "H形停机坪标志",
+      "H形图案",
+      "直升机停机坪"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/helicopter-sign",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "e6693420bebe56f24a422a497219dd5fa7872cf0acc988cd367bbe8525553b9a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

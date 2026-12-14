@@ -1,0 +1,137 @@
+{
+  "name": "多层公寓楼",
+  "object_label": {
+    "raw": "多层公寓楼",
+    "raw_source": "llm",
+    "canonical": "多层公寓楼",
+    "canonical_source": "llm_raw",
+    "display": "多层公寓楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见三面橙棕色墙体、多列深灰窗户和深灰平屋顶，支持多层公寓楼判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见正面两列窗户及底部小型入口和台阶结构，支持住宅楼入口判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见侧立面窗户、深灰屋顶和屋顶凸起，轮廓与同一楼体一致。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见两个相邻立面的重复窗列和折线屋顶边缘，支持多层建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公寓楼",
+      "subtype": "多层住宅楼",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "房屋"
+    ],
+    "leaf": "房屋",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公寓楼",
+      "name": "多层公寓楼",
+      "category_path": [
+        "建筑",
+        "房屋"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "住宅用途",
+    "橙棕色外墙",
+    "深灰色平屋顶",
+    "深灰色窗户",
+    "白色窗框",
+    "多层建筑"
+  ],
+  "retrieval_profile": {
+    "description": "多层公寓楼；类别：建筑/房屋；属性：住宅用途、橙棕色外墙、深灰色平屋顶、深灰色窗户、白色窗框、多层建筑",
+    "terms": [
+      "多层公寓楼",
+      "建筑",
+      "房屋",
+      "住宅用途",
+      "橙棕色外墙",
+      "深灰色平屋顶",
+      "深灰色窗户",
+      "白色窗框",
+      "多层建筑",
+      "公寓楼",
+      "多层住宅楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-f-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "dc654c05d2d92a029815aa742c8a36f8903a9b67d081ae19ba2f8b63379e9e86"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "name": "小型厢式汽车",
+  "object_label": {
+    "raw": "小型厢式汽车",
+    "raw_source": "llm",
+    "canonical": "汽车",
+    "canonical_source": "taxonomy_normalization",
+    "display": "小型厢式汽车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾红色尾灯、后保险杠、侧窗和车轮，支持汽车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车头竖条格栅、前灯、引擎盖和车轮布局，支持汽车判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧车头格栅、前灯、车窗和车轮，轮廓与其他视角一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见车尾尾灯、车顶、侧窗和车轮，未见床品结构。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "汽车",
+      "subtype": "小型厢式车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "consistent",
+      "primary": "汽车",
+      "name": "小型厢式汽车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [
+        [
+          "车辆",
+          "汽车"
+        ]
+      ],
+      "name_paths": [
+        [
+          "车辆",
+          "汽车"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": false,
+      "action": "keep",
+      "reason": "主物体与类别相同或存在上下位关系；未发现名称冲突",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "白色饰条",
+    "红色尾灯",
+    "黄色车灯",
+    "四轮结构",
+    "前格栅",
+    "方正厢式车身",
+    "代步交通工具"
+  ],
+  "retrieval_profile": {
+    "description": "小型厢式汽车；类别：车辆/汽车；属性：深灰色、白色饰条、红色尾灯、黄色车灯、四轮结构、前格栅、方正厢式车身、代步交通工具",
+    "terms": [
+      "小型厢式汽车",
+      "汽车",
+      "车辆",
+      "深灰色",
+      "白色饰条",
+      "红色尾灯",
+      "黄色车灯",
+      "四轮结构",
+      "前格栅",
+      "方正厢式车身",
+      "代步交通工具",
+      "小型厢式车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": null,
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/car-05-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "ab2fc7dffc9f9815f8951ec77e27cd40d1e96906225595b37a91554f34d2cd3f"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "renderingStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "三层绿色楼房",
+  "object_label": {
+    "raw": "三层绿色楼房",
+    "raw_source": "llm",
+    "canonical": "三层绿色楼房",
+    "canonical_source": "llm_raw",
+    "display": "三层绿色楼房",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见三层水平窗带、绿色边框、顶部小体块及侧面深色小矩形开口，支持楼房判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一方向仍见连续窗格、屋顶平台和顶部小体块，支持建筑判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "背面为整片绿色墙面，三层分层和底部灰色支柱清楚，支持多层建筑判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见连续深灰窗格、绿色楼板边框和屋顶深灰设备块，支持楼房判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "楼房",
+      "subtype": "三层楼房",
+      "appearance_motifs": [
+        "现代建筑",
+        "绿色外墙",
+        "深灰窗带",
+        "平屋顶设备间"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "楼房",
+      "name": "三层绿色楼房",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色外墙",
+    "深灰色窗带",
+    "三层建筑",
+    "平屋顶设备间",
+    "灰色支柱",
+    "现代建筑造型"
+  ],
+  "retrieval_profile": {
+    "description": "三层绿色楼房；类别：建筑/建筑物；属性：绿色外墙、深灰色窗带、三层建筑、平屋顶设备间、灰色支柱、现代建筑造型",
+    "terms": [
+      "三层绿色楼房",
+      "建筑",
+      "建筑物",
+      "绿色外墙",
+      "深灰色窗带",
+      "三层建筑",
+      "平屋顶设备间",
+      "灰色支柱",
+      "现代建筑造型",
+      "楼房",
+      "三层楼房",
+      "现代建筑",
+      "深灰窗带"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-c-2",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "e80fffb3531ec7971ad63aab0e967aa1ce31e98124b1130e896439d22e57941d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "摩天楼",
+  "object_label": {
+    "raw": "摩天楼",
+    "raw_source": "llm",
+    "canonical": "摩天楼",
+    "canonical_source": "llm_raw",
+    "display": "摩天楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅蓝色边角、灰白竖向条带立面、深色顶部平台和细杆，支持摩天楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧同样呈现细高塔身、密集竖向条带和顶部细杆，支持同一建筑体量。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "方形塔身轮廓、深色屋顶面和沿立面延伸的竖向条带清晰可见。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "浅蓝色边框与深灰竖向条带交替出现，顶部细杆再次可见，支持塔楼外观。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "摩天楼",
+      "subtype": "塔楼",
+      "appearance_motifs": [
+        "塔楼造型",
+        "竖向条纹立面"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "摩天楼",
+      "name": "摩天楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "建筑",
+    "摩天楼",
+    "浅蓝色",
+    "深灰色",
+    "灰白色",
+    "屋顶天线",
+    "竖向条纹立面"
+  ],
+  "retrieval_profile": {
+    "description": "摩天楼；类别：建筑/建筑物；属性：建筑、摩天楼、浅蓝色、深灰色、灰白色、屋顶天线、竖向条纹立面",
+    "terms": [
+      "摩天楼",
+      "建筑",
+      "建筑物",
+      "浅蓝色",
+      "深灰色",
+      "灰白色",
+      "屋顶天线",
+      "竖向条纹立面",
+      "塔楼",
+      "塔楼造型"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-l-6",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "3e95957d441d32e4237ad493ff767e6cf5fe7a0445cb0faca0e64bfe125a304e"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

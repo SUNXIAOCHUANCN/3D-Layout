@@ -1,0 +1,134 @@
+{
+  "name": "公园水池",
+  "object_label": {
+    "raw": "公园水池",
+    "raw_source": "llm",
+    "canonical": "公园水池",
+    "canonical_source": "llm_raw",
+    "display": "公园水池",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见青蓝色矩形面位于前景，后方有灰色长条边沿及灰色相邻平面。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "青蓝色矩形面在前景展开，灰色长条横贯其后缘，符合水池边界结构。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "青蓝色平面位于左上，灰色长条沿其右下边延伸，旁边可见灰色平面。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "灰色平面在前景，灰色长条分隔其与青蓝色平面，支持水面与池沿判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "公园水池",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公园水池",
+      "subtype": "矩形水池",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.55,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公园水池",
+      "name": "公园水池",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "青蓝色",
+    "灰色",
+    "矩形平面",
+    "池沿",
+    "公园水景用途"
+  ],
+  "retrieval_profile": {
+    "description": "公园水池；属性：青蓝色、灰色、矩形平面、池沿、公园水景用途",
+    "terms": [
+      "公园水池",
+      "青蓝色",
+      "灰色",
+      "矩形平面",
+      "池沿",
+      "公园水景用途",
+      "矩形水池"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/park-direct-water",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "abcd79609a5e3044289942d2dd4ede3712b33fb12f80e7db2ba32da3d50cc6da"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 2,
+      "corrected": true,
+      "errors_before_success": [
+        "The read operation timed out"
+      ]
+    },
+    "normalization_issues": [],
+    "recovery": "corrected-retry"
+  }
+}

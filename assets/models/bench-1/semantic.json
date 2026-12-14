@@ -1,0 +1,139 @@
+{
+  "name": "靠背长椅",
+  "object_label": {
+    "raw": "靠背长椅",
+    "raw_source": "llm",
+    "canonical": "靠背长椅",
+    "canonical_source": "llm_raw",
+    "display": "靠背长椅",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见棕色长座面、后侧靠背以及座面下方两个灰色块状支腿"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见座面与靠背沿长边连接，整体为长椅比例"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "从背面可见整片靠背和两端支撑，符合靠背长椅结构"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "从另一侧可见靠背、部分座面和灰色支腿，结构与其他视角一致"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "靠背长椅",
+      "parent_path": [
+        "家具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "长椅",
+      "subtype": "靠背长椅",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "家具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "长椅",
+      "name": "靠背长椅",
+      "category_path": [
+        "家具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "棕色",
+    "灰色",
+    "靠背结构",
+    "坐具",
+    "简约造型"
+  ],
+  "retrieval_profile": {
+    "description": "靠背长椅；类别：家具；属性：棕色、灰色、靠背结构、坐具、简约造型",
+    "terms": [
+      "靠背长椅",
+      "家具",
+      "棕色",
+      "灰色",
+      "靠背结构",
+      "坐具",
+      "简约造型",
+      "长椅"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/bench-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "b8014dc25800a59cd5e19868a44c07bc1e9bdc1494cc621f79a1e9f770842465"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

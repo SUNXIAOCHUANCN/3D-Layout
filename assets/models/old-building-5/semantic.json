@@ -1,0 +1,169 @@
+{
+  "name": "橙色坡屋顶建筑",
+  "object_label": {
+    "raw": "橙色坡屋顶建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "橙色坡屋顶建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见橙色墙体、灰色多坡屋顶、入口白色柱廊和灰色平台，支持建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见规则排列的窗户、坡屋顶和柱廊平台，支持同一建筑体量。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长侧墙多窗、外挑屋檐和入口柱廊，支持建筑外观判断。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧橙色墙面、深灰窗格、屋顶烟囱和白色柱廊，支持建筑判断。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "建筑",
+      "subtype": "坡屋顶建筑",
+      "appearance_motifs": [
+        "坡屋顶",
+        "古典柱廊",
+        "烟囱",
+        "多窗立面"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "建筑",
+      "name": "橙色坡屋顶建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [
+        [
+          "建筑"
+        ],
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [
+        {
+          "field": "primary_category",
+          "compatible": true
+        },
+        {
+          "field": "primary_name",
+          "compatible": true
+        }
+      ],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体对应多个词表节点，需要消歧",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色墙体",
+    "灰色屋顶",
+    "白色柱廊",
+    "深灰色窗户",
+    "坡屋顶",
+    "多窗立面",
+    "烟囱",
+    "古典柱廊",
+    "建筑用途"
+  ],
+  "retrieval_profile": {
+    "description": "橙色坡屋顶建筑；类别：建筑/建筑物；属性：橙色墙体、灰色屋顶、白色柱廊、深灰色窗户、坡屋顶、多窗立面、烟囱、古典柱廊、建筑用途",
+    "terms": [
+      "橙色坡屋顶建筑",
+      "建筑物",
+      "建筑",
+      "橙色墙体",
+      "灰色屋顶",
+      "白色柱廊",
+      "深灰色窗户",
+      "坡屋顶",
+      "多窗立面",
+      "烟囱",
+      "古典柱廊",
+      "建筑用途",
+      "坡屋顶建筑"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/old-building-5",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "78255f6f4d7e1d5e01e3533a07074e68fc3508f0a9b8ba75ccd57503b427e008"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体对应多个词表节点，需要消歧"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

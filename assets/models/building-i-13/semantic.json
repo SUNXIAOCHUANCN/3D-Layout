@@ -1,0 +1,139 @@
+{
+  "name": "公寓楼",
+  "object_label": {
+    "raw": "公寓楼",
+    "raw_source": "llm",
+    "canonical": "公寓楼",
+    "canonical_source": "llm_raw",
+    "display": "公寓楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见青蓝与黄色相间的高层楼体、成排深灰窗户和深灰平屋顶，符合公寓楼外观。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一立面同样显示多排窗、黄色竖向墙带和屋顶矩形凸起，支持多层住宅楼判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "黄色主立面与侧面窄窗带连续排列，楼层结构规则，符合公寓楼立面特征。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "转角处青蓝与黄色立面、连续窗列和屋顶矩形结构均可见，与其他视角一致。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "公寓楼",
+      "subtype": "多层住宅楼",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "公寓楼",
+      "name": "公寓楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "公寓楼",
+    "多层住宅",
+    "青蓝色外墙",
+    "黄色外墙",
+    "深灰色窗户",
+    "深灰色平屋顶",
+    "规则窗格",
+    "城市建筑"
+  ],
+  "retrieval_profile": {
+    "description": "公寓楼；类别：建筑/建筑物；属性：公寓楼、多层住宅、青蓝色外墙、黄色外墙、深灰色窗户、深灰色平屋顶、规则窗格、城市建筑",
+    "terms": [
+      "公寓楼",
+      "建筑",
+      "建筑物",
+      "多层住宅",
+      "青蓝色外墙",
+      "黄色外墙",
+      "深灰色窗户",
+      "深灰色平屋顶",
+      "规则窗格",
+      "城市建筑",
+      "多层住宅楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Voxel",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-i-13",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "8880c09ccca090fd26b24f6caa01ff54a29d275173a7dce6b9f5d838b6ccb125"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "name": "街道杂物组合",
+  "object_label": {
+    "raw": "街道杂物组合",
+    "raw_source": "llm",
+    "canonical": "街道杂物组合",
+    "canonical_source": "llm_raw",
+    "display": "街道杂物组合",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.42,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见左下细高灰白树状/杆状轮廓，中部有黄色小片、彩色小点和深灰色小型立起物，支持街道杂物组合判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见左上细高灰白轮廓，中部有黄色小片和彩色小点，右下有深灰色小物，物体彼此分离。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见右上细高灰白轮廓，中部有彩色小点和黄色小片，左下有深灰色小型立起物。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见右下细高灰白轮廓，左上和中部有黄色小片、彩色小点及深灰色小物，保持分散组合关系。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "街道杂物组合",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "街道杂物组合",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "assembly",
+      "members": [
+        "细高灰白色树状/杆状物",
+        "黄色片状物",
+        "彩色小点状物",
+        "深灰色小型立起物"
+      ],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.35,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "街道杂物组合",
+      "name": "街道杂物组合",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰白色",
+    "黄色",
+    "深灰色",
+    "彩色点缀",
+    "街道杂物",
+    "多件分散组合"
+  ],
+  "retrieval_profile": {
+    "description": "街道杂物组合；属性：灰白色、黄色、深灰色、彩色点缀、街道杂物、多件分散组合",
+    "terms": [
+      "街道杂物组合",
+      "灰白色",
+      "黄色",
+      "深灰色",
+      "彩色点缀",
+      "街道杂物",
+      "多件分散组合",
+      "细高灰白色树状/杆状物",
+      "黄色片状物",
+      "彩色小点状物",
+      "深灰色小型立起物"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/street-misc",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "e4e99c705b9c006509bcd210cb542df858d652d7be819af980de07fdd055af4d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

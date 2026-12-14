@@ -1,0 +1,134 @@
+{
+  "name": "多边形喷泉",
+  "object_label": {
+    "raw": "多边形喷泉",
+    "raw_source": "llm",
+    "canonical": "多边形喷泉",
+    "canonical_source": "llm_raw",
+    "display": "多边形喷泉",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见闭合多边形池沿、青蓝色水面和中央短柱，支持喷泉名称。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从另一侧仍见同一中心基座与短柱，水面被池沿包围，支持水池式喷泉判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓与中心结构位置保持一致，支持同一喷泉资产的多视角一致性。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰色池沿围绕青蓝色水面，中央短柱状结构持续存在，支持喷泉判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "多边形喷泉",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "喷泉",
+      "subtype": "多边形水池式",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.6,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "喷泉",
+      "name": "多边形喷泉",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "喷泉",
+    "水景设施",
+    "青蓝色",
+    "浅灰色",
+    "多边形池沿",
+    "中央短柱"
+  ],
+  "retrieval_profile": {
+    "description": "多边形喷泉；属性：喷泉、水景设施、青蓝色、浅灰色、多边形池沿、中央短柱",
+    "terms": [
+      "多边形喷泉",
+      "喷泉",
+      "水景设施",
+      "青蓝色",
+      "浅灰色",
+      "多边形池沿",
+      "中央短柱",
+      "多边形水池式"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/fountain-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "65b488f9b8f7fd1ed73eab7a89dbf394c9f900439079c084d4f8944fcae3e6a5"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

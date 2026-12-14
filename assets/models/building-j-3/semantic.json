@@ -1,0 +1,139 @@
+{
+  "name": "长条形办公楼",
+  "object_label": {
+    "raw": "长条形办公楼",
+    "raw_source": "llm",
+    "canonical": "长条形办公楼",
+    "canonical_source": "llm_raw",
+    "display": "长条形办公楼",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长边多排矩形窗、短端竖向窗带、平屋顶凸起和中部入口结构，支持办公楼判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧长边同样有连续窗带，短端竖向窗带和中部突出入口可见。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条形多层立面、短端竖向窗带和屋顶小型凸起，支持完整建筑而非门或窗构件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长边多排窗格、短端竖向窗带及中部入口突出，支持同一建筑单体。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "办公楼",
+      "subtype": "多层办公楼",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.95,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "办公楼",
+      "name": "长条形办公楼",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "办公楼用途",
+    "白色",
+    "深灰色",
+    "长条形",
+    "平屋顶",
+    "规则窗带",
+    "入口结构"
+  ],
+  "retrieval_profile": {
+    "description": "长条形办公楼；类别：建筑/建筑物；属性：办公楼用途、白色、深灰色、长条形、平屋顶、规则窗带、入口结构",
+    "terms": [
+      "长条形办公楼",
+      "建筑",
+      "建筑物",
+      "办公楼用途",
+      "白色",
+      "深灰色",
+      "长条形",
+      "平屋顶",
+      "规则窗带",
+      "入口结构",
+      "办公楼",
+      "多层办公楼"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-j-3",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "936057a3b8c910e5593cc2aa3ef8abc5bf31f28f27211d6c064a0ecb1bdf3a6a"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

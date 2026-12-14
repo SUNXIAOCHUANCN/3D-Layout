@@ -1,0 +1,132 @@
+{
+  "name": "河道内角护岸墙",
+  "object_label": {
+    "raw": "河道内角护岸墙",
+    "raw_source": "llm",
+    "canonical": "河道内角护岸墙",
+    "canonical_source": "llm_raw",
+    "display": "河道内角护岸墙",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.72,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见浅灰色 L 形顶面，边缘向下接中灰垂直侧壁，支持护岸转角构件判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见内凹折角墙面，顶部平台沿两臂展开，底部深灰带连续，支持内角构件判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见另一侧折角侧壁和顶面，结构与前视角一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "俯视主要可见两段矩形面形成的折角轮廓，支持转角平面结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "河道内角护岸墙",
+      "parent_path": [],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "河道内角护岸墙",
+      "subtype": "内角",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [],
+    "leaf": null,
+    "status": "unmatched",
+    "confidence": 0.62,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "河道内角护岸墙",
+      "name": "河道内角护岸墙",
+      "category_path": [],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "灰色",
+    "L形转角",
+    "河道内角构件",
+    "垂直侧壁",
+    "深灰底边"
+  ],
+  "retrieval_profile": {
+    "description": "河道内角护岸墙；属性：灰色、L形转角、河道内角构件、垂直侧壁、深灰底边",
+    "terms": [
+      "河道内角护岸墙",
+      "灰色",
+      "L形转角",
+      "河道内角构件",
+      "垂直侧壁",
+      "深灰底边",
+      "内角"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/river-corner-in",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "15d2cea2a5fed81a562b853365de1fe2c08e7819059086e4c437bb38e767c4eb"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

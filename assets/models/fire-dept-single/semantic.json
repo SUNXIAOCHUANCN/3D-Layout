@@ -1,0 +1,142 @@
+{
+  "name": "云梯消防车",
+  "object_label": {
+    "raw": "云梯消防车",
+    "raw_source": "llm",
+    "canonical": "云梯消防车",
+    "canonical_source": "llm_raw",
+    "display": "云梯消防车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.94,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红色长车身、侧面白条、三组车轮和顶部长梯架，支持云梯消防车判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见前部格栅、车灯、挡风玻璃和红蓝警灯，支持消防车驾驶室与救援车辆身份。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧前脸、车轮排列和车顶梯架一致，支持同一辆消防车。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见后部红色车厢、灰色后保险杠和梯架支撑座，支持云梯消防车结构。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "消防车",
+      "subtype": "云梯消防车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆",
+      "汽车"
+    ],
+    "leaf": "汽车",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "消防车",
+      "name": "云梯消防车",
+      "category_path": [
+        "车辆",
+        "汽车"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "红色",
+    "灰色",
+    "白色",
+    "黑色",
+    "蓝色",
+    "云梯",
+    "警灯",
+    "消防救援用途",
+    "多轮底盘"
+  ],
+  "retrieval_profile": {
+    "description": "云梯消防车；类别：车辆/汽车；属性：红色、灰色、白色、黑色、蓝色、云梯、警灯、消防救援用途、多轮底盘",
+    "terms": [
+      "云梯消防车",
+      "车辆",
+      "汽车",
+      "红色",
+      "灰色",
+      "白色",
+      "黑色",
+      "蓝色",
+      "云梯",
+      "警灯",
+      "消防救援用途",
+      "多轮底盘",
+      "消防车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Cartoon",
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/fire-dept-single",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "cc5a350a232a2d44c30fa2d0335514ca51c309249a7aaf6ba263f42a9b0cfa2e"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

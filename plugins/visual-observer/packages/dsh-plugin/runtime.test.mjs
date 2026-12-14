@@ -18,7 +18,7 @@ async function fixture(t,exploration={}) {
   const listeners=new Map(),tools=new Map(['read_file','write_file','exec_command'].map(name=>[name,{name}])),agents=new Map(),interrupts=[],prompts=[],delivered=[],disposals=[],commands=new Map([['help',{}],['model',{}]])
   const agent=id=>{
     const restrictions=new Set()
-    return {id,restrictions,visibleTools:()=>[...tools.keys()].filter(name=>[...restrictions].every(filter=>(!filter.allow || filter.allow.includes(name)) && !filter.deny?.includes(name))),ctx:{tools:{restrict:filter=>{restrictions.add(filter);return ()=>restrictions.delete(filter)}},systemPrompt:{section:value=>{prompts.push(value.text);return ()=>{}}}},session:{snapshotEvents:()=>[]},followup:message=>delivered.push({id,message}),whenIdle:async()=>{}}
+    return {id,restrictions,visibleTools:()=>[...tools.keys()].filter(name=>[...restrictions].every(filter=>(!filter.allow || filter.allow.includes(name)) && !filter.deny?.includes(name))),ctx:{tools:{restrict:filter=>{restrictions.add(filter);return ()=>restrictions.delete(filter)}},systemPrompt:{section:value=>{prompts.push(value.text);return ()=>{}}}},session:{snapshotEvents:()=>[]},followup:message=>delivered.push({id,message}),inject:message=>delivered.push({id,message,wakeup:false}),whenIdle:async()=>{}}
   }
   let plugin
   const ctx={
@@ -30,6 +30,7 @@ async function fixture(t,exploration={}) {
     agents:{get:id=>agents.get(id)},
     subagents:{
       startActivation:async({childId})=>{const child=agent(childId);agents.set(childId,child);await listeners.get('agent/created')({agent:child});listeners.get('agent/status')({agent:child,status:'running'});return {dispose:async()=>{disposals.push(childId)}}},
+      sendMessage:async(sender,id,content)=>{delivered.push({id,message:{content},sender:sender.id,wakeup:true})},
       interrupt:(id,reason)=>interrupts.push({id,reason}),
     },
   }
@@ -68,7 +69,7 @@ test('binding a main camera preserves existing and subsequently registered host 
   const before=lead.visibleTools(),beforeCommands=[...commands.keys()]
   await plugin.attach(lead,'观察场景后继续编辑文件')
   const after=lead.visibleTools()
-  assert.deepEqual(before.filter(name=>!['layout_observer_checkpoint','layout_observer_report'].includes(name)),after)
+  assert.deepEqual(before.filter(name=>!['layout_observer_checkpoint','layout_observer_report','layout_observer_message'].includes(name)),after)
   assert.deepEqual([...commands.keys()],beforeCommands)
   tools.set('host_tool_added_later',{name:'host_tool_added_later'})
   assert.ok(lead.visibleTools().includes('host_tool_added_later'))
@@ -96,19 +97,19 @@ test('child isolation and restored main-camera setup do not remove the parent co
   assert.ok(!lead.visibleTools().includes('layout_observer_report'))
 })
 
-for(const action of ['pause','remove'])test(`panel ${action} synchronizes native children without interrupting parent coding`,async t=>{
+for(const action of ['pause','end','remove'])test(`panel ${action} synchronizes native children without interrupting parent coding`,async t=>{
   const {plugin,lead,service,tools,interrupts,disposals,delivered}=await fixture(t)
   const frame=await plugin.attach(lead,'检查场景')
   const deployed=await tools.get('layout_observer_deploy').execute({frameId:frame.frameId,point:[0.5,0.5],task:'观察局部'},{agent:lead,signal:new AbortController().signal,callId:'deploy'})
   const child=service.observers.get(deployed.observerId)
   await plugin.client.call(child.hostSessionId,'progress.checkpoint',{summary:'通道尚未验证',evidence:[child.frameId]})
-  service.manage({observerId:frame.observerId,action})
+  service.manage({observerId:action==='end'?child.observerId:frame.observerId,action})
   const deadline=Date.now()+4000
-  while(Date.now()<deadline && (!interrupts.length || (action==='remove' && plugin.bindings.size)))await new Promise(resolve=>setTimeout(resolve,25))
+  while(Date.now()<deadline && (!interrupts.length || (action==='remove' && plugin.bindings.size) || (action==='end' && !disposals.length)))await new Promise(resolve=>setTimeout(resolve,25))
   assert.deepEqual(interrupts.map(x=>x.id),[child.hostSessionId])
   assert.ok(lead.visibleTools().includes('write_file'))
-  assert.equal(disposals.length,action==='remove'?1:0)
-  assert.equal(plugin.bindings.size,action==='remove'?0:2)
+  assert.equal(disposals.length,action!=='pause'?1:0)
+  assert.equal(plugin.bindings.size,action==='remove'?0:action==='end'?1:2)
   const notices=delivered.filter(x=>x.message.content.some(b=>b.text?.includes('视觉观察者已停止')))
   assert.equal(notices.length,1)
   assert.match(notices[0].message.content[0].text,/通道尚未验证/)
@@ -117,5 +118,45 @@ for(const action of ['pause','remove'])test(`panel ${action} synchronizes native
     const next=await plugin.attach(lead,'新调查')
     assert.notEqual(next.observerId,frame.observerId)
     assert.equal(plugin.bindings.size,1)
+  }
+})
+
+
+test('end interrupts and disposes the child once and returns existing findings to the caller',async t=>{
+  const {plugin,lead,service,tools,interrupts,disposals,listeners,agents}=await fixture(t)
+  const frame=await plugin.attach(lead,'观察')
+  const exec={agent:lead,signal:new AbortController().signal,callId:'deploy'}
+  const deployed=await tools.get('layout_observer_deploy').execute({frameId:frame.frameId,point:[0.5,0.5],task:'观察'},exec)
+  const child=service.observers.get(deployed.observerId)
+  await plugin.client.call(child.hostSessionId,'progress.checkpoint',{summary:'通道尚未核实',evidence:[child.frameId]})
+  const result=await tools.get('layout_observer_end').execute({observerId:child.observerId},{...exec,callId:'end'})
+  assert.equal(result.state,'ended');assert.match(result.partialResult.summary,/通道尚未核实/)
+  await tools.get('layout_observer_end').execute({observerId:child.observerId},{...exec,callId:'end-again'})
+  assert.deepEqual(disposals,[child.hostSessionId]);assert.deepEqual(interrupts.map(x=>x.id),[child.hostSessionId])
+  const decision=await listeners.get('agent/pre-step')({agent:agents.get(child.hostSessionId),signal:exec.signal},()=>{throw new Error('must not infer')})
+  assert.equal(decision.kind,'reject')
+  await new Promise(resolve=>setTimeout(resolve,1100))
+  assert.equal(disposals.length,1);assert.equal(interrupts.length,1)
+})
+
+for(const replay of [false,true])test(`child message delivers real image blocks and replay=${replay} controls waiting`,async t=>{
+  const {plugin,lead,service,tools,agents,listeners,delivered}=await fixture(t)
+  const frame=await plugin.attach(lead,'观察')
+  const exec={agent:lead,signal:new AbortController().signal,callId:'deploy'}
+  const deployed=await tools.get('layout_observer_deploy').execute({frameId:frame.frameId,point:[0.5,0.5],task:'观察'},exec)
+  const child=service.observers.get(deployed.observerId),agent=agents.get(child.hostSessionId)
+  assert.ok(agent.visibleTools().includes('layout_observer_message'))
+  assert.ok(!lead.visibleTools().includes('layout_observer_message'))
+  const result=await tools.get('layout_observer_message').execute({text:'请看这张图',frameIds:[child.frameId],replay},{...exec,agent,callId:'message'})
+  const notice=delivered.at(-1)
+  assert.equal(notice.id,lead.id);assert.equal(notice.wakeup,replay)
+  assert.ok(notice.message.content.some(block=>block.type==='image' && block.attachment.attachmentId))
+  assert.equal(child.state,replay?'waiting_parent':'running')
+  if(replay){
+    assert.equal(result.state,'waiting_parent')
+    const decision=await listeners.get('agent/pre-step')({agent,signal:exec.signal},()=>{throw new Error('must wait')})
+    assert.equal(decision.kind,'reject')
+    const reply=await tools.get('layout_observer_send').execute({observerId:child.observerId,task:'继续看右侧'},{...exec,callId:'reply'})
+    assert.equal(reply.taskId,deployed.taskId);assert.equal(reply.steered,true);assert.equal(child.state,'running')
   }
 })

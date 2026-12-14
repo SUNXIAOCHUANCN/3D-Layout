@@ -1,0 +1,145 @@
+{
+  "name": "高层建筑",
+  "object_label": {
+    "raw": "高层建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "高层建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见高耸塔身、重复深灰窗格、蓝色竖框和屋顶细杆，支持高层建筑判断"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "相邻立面同样具有连续窗格和屋顶天线，支持同一建筑体量"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧面蓝色墙体与窗带连续，排除显示器或电脑主机等薄屏/箱体物体"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见平屋顶、浅灰檐边、天线和多层窗格，符合高层建筑外观"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "高层建筑",
+      "subtype": "塔楼",
+      "appearance_motifs": [
+        "深色窗格",
+        "屋顶天线",
+        "蓝色立面"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.96,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "高层建筑",
+      "name": "高层建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "蓝色立面",
+    "深灰色窗格",
+    "浅灰色屋顶檐边",
+    "屋顶天线",
+    "高层建筑",
+    "塔楼造型"
+  ],
+  "retrieval_profile": {
+    "description": "高层建筑；类别：建筑/建筑物；属性：蓝色立面、深灰色窗格、浅灰色屋顶檐边、屋顶天线、高层建筑、塔楼造型",
+    "terms": [
+      "高层建筑",
+      "建筑物",
+      "建筑",
+      "蓝色立面",
+      "深灰色窗格",
+      "浅灰色屋顶檐边",
+      "屋顶天线",
+      "塔楼造型",
+      "塔楼",
+      "深色窗格"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/building-g-5",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "42b4283abdff152ec9a2130b2ea5235b8ebf8b4c49cd2d81c0c5c9b43ddfe39b"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

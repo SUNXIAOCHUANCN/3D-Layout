@@ -1,0 +1,147 @@
+{
+  "name": "油罐车",
+  "object_label": {
+    "raw": "油罐车",
+    "raw_source": "llm",
+    "canonical": "油罐车",
+    "canonical_source": "llm_raw",
+    "display": "油罐车",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.96,
+    "evidence": [
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见长橙色罐体、红色侧条纹、驾驶室黑色窗面、深灰底盘和多组车轮，符合油罐车。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "正面驾驶室、黑色挡风玻璃、黄色车灯、前轮与罐体连接关系清晰，支持油罐车判断。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "另一侧可见驾驶室、长罐体、顶部罐盖和后部双轴车轮，结构一致。"
+      },
+      {
+        "view": "unspecified",
+        "role": "supports",
+        "detail": "可见尾部圆形罐体端面、顶部红色罐盖、尾部反光块和车轮，支持罐式车辆判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "油罐车",
+      "parent_path": [
+        "车辆"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "油罐车",
+      "subtype": "罐式卡车",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "车辆"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "油罐车",
+      "name": "油罐车",
+      "category_path": [
+        "车辆"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "橙色车身",
+    "红色条纹",
+    "深灰色底盘",
+    "黑色挡风玻璃",
+    "黄色车灯",
+    "油罐运输用途",
+    "卡车结构",
+    "顶部红色罐盖",
+    "尾部反光条"
+  ],
+  "retrieval_profile": {
+    "description": "油罐车；类别：车辆；属性：橙色车身、红色条纹、深灰色底盘、黑色挡风玻璃、黄色车灯、油罐运输用途、卡车结构、顶部红色罐盖、尾部反光条",
+    "terms": [
+      "油罐车",
+      "车辆",
+      "橙色车身",
+      "红色条纹",
+      "深灰色底盘",
+      "黑色挡风玻璃",
+      "黄色车灯",
+      "油罐运输用途",
+      "卡车结构",
+      "顶部红色罐盖",
+      "尾部反光条",
+      "罐式卡车"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/airp-fuel",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "a0d25bb1c9c1a3daafd00c4d76cf4f6d6c4eac9177865a4e12df7e92c7ed98af"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

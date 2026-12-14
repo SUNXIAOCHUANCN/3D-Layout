@@ -1,0 +1,140 @@
+{
+  "name": "斑马线",
+  "object_label": {
+    "raw": "斑马线",
+    "raw_source": "llm",
+    "canonical": "斑马线",
+    "canonical_source": "llm_raw",
+    "display": "斑马线",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条薄片、中央深灰底上的多条平行浅灰横条，以及两端灰褐色矩形面，符合斑马线。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "从相反斜视角仍可见同样的平行横条阵列和两端矩形铺面，支持人行横道标线判断。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓保持长而扁的贴地形态，中央条纹与两端灰褐色面连续，未见与判断冲突的部件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见规则浅灰横条位于深灰中央区域内，整体为道路标线式薄片。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "斑马线",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "人行横道标线",
+      "subtype": "斑马线",
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.7,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "人行横道标线",
+      "name": "斑马线",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色",
+    "浅灰色",
+    "灰褐色",
+    "人行横道标线",
+    "道路地面铺装",
+    "扁平长条形"
+  ],
+  "retrieval_profile": {
+    "description": "斑马线；类别：其他；属性：深灰色、浅灰色、灰褐色、人行横道标线、道路地面铺装、扁平长条形",
+    "terms": [
+      "斑马线",
+      "其他",
+      "深灰色",
+      "浅灰色",
+      "灰褐色",
+      "人行横道标线",
+      "道路地面铺装",
+      "扁平长条形"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/road-cross",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "44998f4bf1b988d6421f857704657ca10f2e305d1885f0ffa885af3352ca3ff1"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

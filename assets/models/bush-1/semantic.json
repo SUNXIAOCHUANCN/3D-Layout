@@ -1,0 +1,144 @@
+{
+  "name": "绿色立方体",
+  "object_label": {
+    "raw": "绿色立方体",
+    "raw_source": "llm",
+    "canonical": "绿色立方体",
+    "canonical_source": "llm_raw",
+    "display": "绿色立方体",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.86,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见绿色立方体的顶面和两个侧面，未见灌木枝叶。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "轮廓仍为规则立方体，表面均匀绿色，无植物分叉。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见封闭六面体块体，没有容器开口或家具功能面。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "四视角一致的立方体轮廓支持绿色立方体判断，反驳灌木判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "绿色立方体",
+      "parent_path": [
+        "其他"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "绿色立方体",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "其他"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.72,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "绿色立方体",
+      "name": "绿色立方体",
+      "category_path": [
+        "其他"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "绿色",
+    "立方体造型",
+    "抽象几何体",
+    "无纹理纯色表面",
+    "场景占位块"
+  ],
+  "retrieval_profile": {
+    "description": "绿色立方体；类别：其他；属性：绿色、立方体造型、抽象几何体、无纹理纯色表面、场景占位块",
+    "terms": [
+      "绿色立方体",
+      "其他",
+      "绿色",
+      "立方体造型",
+      "抽象几何体",
+      "无纹理纯色表面",
+      "场景占位块"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/bush-1",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c91a8ecae3e250981e2986433a60e27d4d822d09dcd4f4dc8d610d12dd12d675"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [
+      {
+        "field": "visualStyle",
+        "issue": "missing",
+        "result": null
+      }
+    ],
+    "recovery": "none"
+  }
+}

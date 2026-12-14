@@ -1,0 +1,138 @@
+{
+  "name": "消防栓",
+  "object_label": {
+    "raw": "消防栓",
+    "raw_source": "llm",
+    "canonical": "消防栓",
+    "canonical_source": "llm_raw",
+    "display": "消防栓",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见红色竖直主体、顶部截锥形帽、左右对称凸起和宽底座，符合消防栓轮廓。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "旋转后仍见同一柱状主体与两侧短粗凸起，侧凸起符合消防栓接口形态。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见宽底座支撑竖直主体，顶部帽盖与主体连接关系一致。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧视角仍显示双侧凸起、顶帽和底座，没有出现座椅、屏幕或床面结构。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "消防栓",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "消防栓",
+      "subtype": null,
+      "appearance_motifs": [],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.88,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "消防栓",
+      "name": "消防栓",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "红色",
+    "消防设施",
+    "侧接口",
+    "顶部帽盖",
+    "宽底座"
+  ],
+  "retrieval_profile": {
+    "description": "消防栓；类别：道具；属性：红色、消防设施、侧接口、顶部帽盖、宽底座",
+    "terms": [
+      "消防栓",
+      "道具",
+      "红色",
+      "消防设施",
+      "侧接口",
+      "顶部帽盖",
+      "宽底座"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/hydrant",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "eba6c52ae50b836270d7ee176a6036ab41e2abf5306b19db3f547d809ce7b30f"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

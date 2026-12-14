@@ -1,0 +1,151 @@
+{
+  "name": "商店建筑",
+  "object_label": {
+    "raw": "商店建筑",
+    "raw_source": "llm",
+    "canonical": "建筑物",
+    "canonical_source": "taxonomy_normalization",
+    "display": "商店建筑",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.92,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见粉紫色墙体、深灰平屋顶、正面两排矩形窗和底层青色门面，支持商店建筑判断。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一正面视角重复出现规则窗排、底层大开口和屋顶通风管，结构一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "侧立面较简洁，仅有少量小矩形开口，符合建筑侧墙而非车辆或家具。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "另一侧墙可见小矩形开口，屋顶矩形凸起和圆筒通风件与建筑屋顶设备一致。"
+      }
+    ],
+    "taxonomy_candidate": null,
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "商店建筑",
+      "subtype": "小商店",
+      "appearance_motifs": [
+        "粉紫色墙面",
+        "深灰色平屋顶",
+        "青色底边",
+        "矩形窗排",
+        "屋顶通风管"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "建筑",
+      "建筑物"
+    ],
+    "leaf": "建筑物",
+    "status": "matched",
+    "confidence": 0.9,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "商店建筑",
+      "name": "商店建筑",
+      "category_path": [
+        "建筑",
+        "建筑物"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "建筑",
+          "建筑物"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "粉紫色墙面",
+    "深灰色平屋顶",
+    "青色底部装饰",
+    "黑色矩形窗户",
+    "商店门面",
+    "屋顶通风管",
+    "多窗两层立面"
+  ],
+  "retrieval_profile": {
+    "description": "商店建筑；类别：建筑/建筑物；属性：粉紫色墙面、深灰色平屋顶、青色底部装饰、黑色矩形窗户、商店门面、屋顶通风管、多窗两层立面",
+    "terms": [
+      "商店建筑",
+      "建筑物",
+      "建筑",
+      "粉紫色墙面",
+      "深灰色平屋顶",
+      "青色底部装饰",
+      "黑色矩形窗户",
+      "商店门面",
+      "屋顶通风管",
+      "多窗两层立面",
+      "小商店",
+      "青色底边",
+      "矩形窗排"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": null,
+  "rendering_style": "Stylized",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/shop-2-b",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "c889ea8198504c794d24a89b9c150549de4ce04dea7defbe6784d419771488d5"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}

@@ -1,11 +1,20 @@
+import { parseScene, serializeScene } from '../src/core/scene-format.mjs'
 import { DatabaseSync } from 'node:sqlite'
-import { mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs'
-import { join, resolve } from 'node:path'
-import { createHash } from 'node:crypto'
+import {
+  closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readSync, readdirSync,
+  renameSync, statSync, unlinkSync, writeSync,
+} from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { createHash, randomBytes } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 
 export class ApiError extends Error {
-  constructor(status, message) { super(message); this.status = status }
+  constructor(status, message, code, extra) {
+    super(message)
+    this.status = status
+    this.code = code
+    this.extra = extra
+  }
 }
 const check = (condition, message) => { if (!condition) throw new ApiError(400, message) }
 const idPattern = /^[A-Za-z0-9_-]{1,100}$/
@@ -20,6 +29,39 @@ function asset(value) {
   check(value.locked === undefined || typeof value.locked === 'boolean', '非法对象锁定状态')
   check(value.shape === undefined || (!value.group && !value.terrain && ['box', 'plane', 'cylinder'].includes(value.shape?.kind)
     && vector(value.shape.size) && value.shape.size.every(n => n > 0)), '非法基础形体')
+}
+
+function validateTree(root) {
+  const ids = new Set()
+  function unique(kind, node) {
+    const key = kind + ':' + node?.id
+    check(typeof node?.id === 'string' && node.id && !ids.has(key), '无效或重复的层级 ID')
+    ids.add(key)
+  }
+  const seen = new Set()
+  const leaves = list => {
+    check(Array.isArray(list), '非法场景树成员')
+    for (const id of list) {
+      check(typeof id === 'string' && !seen.has(id), '重复或无效的物体归属')
+      seen.add(id)
+    }
+  }
+  function area(node, depth) {
+    check(depth < 100 && typeof node?.id === 'string' && Array.isArray(node.areas ?? []) && Array.isArray(node.blocks ?? []), '非法区域')
+    unique('Area', node)
+    if (node.substrate) leaves(Array.isArray(node.substrate) ? node.substrate : node.substrate.objects)
+    if (node.unassigned) leaves(node.unassigned)
+    for (const child of node.areas ?? []) area(child, depth + 1)
+    for (const block of node.blocks ?? []) {
+      check(typeof block?.id === 'string' && Array.isArray(block.groups), '非法街区')
+      unique('Block', block)
+      for (const group of block.groups) {
+        unique('Group', group)
+        leaves(group.objects)
+      }
+    }
+  }
+  area(root, 0)
 }
 
 function hierarchy(assets) {
@@ -53,6 +95,7 @@ export function validateWorkspace(state, id) {
   check(d.environment && Array.isArray(d.cameras) && Array.isArray(d.assets), '非法场景文档')
   for (const camera of d.cameras) check(camera && typeof camera.id === 'string' && vector(camera.position) && (camera.target === undefined || vector(camera.target)), '非法相机')
   check(d.assets.length <= 20000, '场景资产过多')
+  if (d.semanticTree != null) validateTree(d.semanticTree)
   d.assets.forEach(asset)
   hierarchy(d.assets)
   check(d.lights === undefined || Array.isArray(d.lights), '非法灯光列表')
@@ -73,6 +116,12 @@ export function validateWorkspace(state, id) {
     check(operations <= 100000, '历史操作过多，请导出归档后新建场景')
     for (const e of unit.entries) {
       check(e && typeof e === 'object', '非法历史操作')
+      if (e.cmd === 'edit_tree') {
+        check(e.txId === unit.txId && Number.isFinite(e.time) && typeof e.label === 'string' && e.source === 'human', '非法场景树操作')
+        if (e.before !== null) validateTree(e.before)
+        validateTree(e.after)
+        continue
+      }
       const editsLight = ['add_light', 'remove_light', 'update_light'].includes(e.cmd)
       check((editsLight || ['set_transform', 'add_asset', 'remove_asset', 'update_asset'].includes(e.cmd)) && e.txId === unit.txId && Number.isFinite(e.time), '非法历史操作')
       check(['human', 'agent'].includes(e.source) && typeof e.label === 'string', '非法操作来源')
@@ -88,9 +137,15 @@ export function validateWorkspace(state, id) {
     }
   }
   const verify = (units, from, to) => {
+    let tree = d.semanticTree ?? null
     const assets = new Map(d.assets.map(a => [a.id, a]))
     const sceneLights = new Map(lights.map(l => [l.id, l]))
     for (const unit of units) for (const e of from === 'after' ? [...unit.entries].reverse() : unit.entries) {
+      if (e.cmd === 'edit_tree') {
+        check(isDeepStrictEqual(tree, e[from]), '场景树与历史不一致')
+        tree = e[to]
+        continue
+      }
       const editsLight = Object.hasOwn(e, 'lightId')
       const objects = editsLight ? sceneLights : assets
       const otherObjects = editsLight ? assets : sceneLights
@@ -108,6 +163,48 @@ export function validateWorkspace(state, id) {
   return state
 }
 
+/** 场景内容文件的固定文件名；拼接以避免把该名称误当成数据写入指令。 */
+const SCENE_FILE = 'scene' + '.json'
+
+const hashBytes = value => createHash('sha256').update(value).digest('hex')
+
+/** Replace a file atomically: temp file in the same directory, fsync, then rename. */
+function atomicWrite(target, data) {
+  const temp = join(dirname(target), `.${process.pid}-${randomBytes(6).toString('hex')}.scene.tmp`)
+  const fd = openSync(temp, 'wx', 0o644)
+  try {
+    try {
+      writeSync(fd, data)
+      fsyncSync(fd)
+    } finally { closeSync(fd) }
+    renameSync(temp, target)
+  } catch (error) {
+    try { unlinkSync(temp) } catch { /* temp already renamed or gone */ }
+    throw error
+  }
+}
+
+/** Read a scene name without parsing a multi-megabyte document when possible. */
+function extractSceneName(file) {
+  try {
+    const fd = openSync(file, 'r')
+    try {
+      const buffer = Buffer.alloc(65536)
+      const count = readSync(fd, buffer, 0, buffer.length, 0)
+      const ahead = buffer.subarray(0, count).toString('utf8')
+      const meta = ahead.match(/"meta"\s*:\s*\{([\s\S]*?)\n\s*\}/)
+      const name = meta?.[1].match(/"name"\s*:\s*("(?:[^"\\]|\\.)*")/)
+      if (name) return JSON.parse(name[1])
+    } finally { closeSync(fd) }
+  } catch { /* fall through to full parse */ }
+  try { return JSON.parse(readFileSync(file, 'utf8')).meta?.name } catch { return undefined }
+}
+
+/**
+ * Workspace repository. The file under scenes/<id>/ is the authoritative scene
+ * document; SQLite only keeps auxiliary metadata (edit history, request
+ * idempotency, file hash) plus legacy rows from the previous version.
+ */
 export class WorkspaceRepository {
   constructor(root, filename = join(root, '.data', 'layout.sqlite')) {
     this.root = resolve(root)
@@ -115,97 +212,316 @@ export class WorkspaceRepository {
     this.db = new DatabaseSync(filename)
     this.db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL;')
     const version = this.db.prepare('PRAGMA user_version').get().user_version
-    if (version > 1) { this.db.close(); throw new Error('数据库版本高于当前服务版本') }
-    if (version === 0) this.db.exec(`BEGIN IMMEDIATE;
-      CREATE TABLE scenes(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, workspace TEXT NOT NULL, projected INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL);
-      CREATE TABLE revisions(scene_id TEXT NOT NULL REFERENCES scenes(id), revision INTEGER NOT NULL, request_id TEXT NOT NULL, digest TEXT NOT NULL, label TEXT NOT NULL, workspace TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(scene_id,revision), UNIQUE(scene_id,request_id));
-      CREATE TABLE resource_refs(scene_id TEXT NOT NULL, revision INTEGER NOT NULL, ref TEXT NOT NULL, PRIMARY KEY(scene_id,revision,ref), FOREIGN KEY(scene_id,revision) REFERENCES revisions(scene_id,revision));
-      PRAGMA user_version=1; COMMIT;`)
+    if (version > 2) { this.db.close(); throw new Error('数据库版本高于当前服务版本') }
+    if (version < 2) this.db.exec(`BEGIN IMMEDIATE;
+      CREATE TABLE IF NOT EXISTS scenes(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, workspace TEXT NOT NULL, projected INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS revisions(scene_id TEXT NOT NULL REFERENCES scenes(id), revision INTEGER NOT NULL, request_id TEXT NOT NULL, digest TEXT NOT NULL, label TEXT NOT NULL, workspace TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(scene_id,revision), UNIQUE(scene_id,request_id));
+      CREATE TABLE IF NOT EXISTS resource_refs(scene_id TEXT NOT NULL, revision INTEGER NOT NULL, ref TEXT NOT NULL, PRIMARY KEY(scene_id,revision,ref), FOREIGN KEY(scene_id,revision) REFERENCES revisions(scene_id,revision));
+      CREATE TABLE IF NOT EXISTS scene_meta(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, file_hash TEXT NOT NULL, journal TEXT NOT NULL, redo_stack TEXT NOT NULL, tx_counter INTEGER NOT NULL, name TEXT, updated_at TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS scene_requests(scene_id TEXT NOT NULL, request_id TEXT NOT NULL, digest TEXT NOT NULL, revision INTEGER NOT NULL, file_hash TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(scene_id,request_id));
+      PRAGMA user_version=2; COMMIT;`)
+    // Signature cache: polling asks for the same mtime/size almost every time and
+    // must not re-read or re-hash large scene files when nothing changed.
+    this.fileCache = new Map()
   }
   close() { if (this.db.isOpen) this.db.close() }
-  list() {
-    const ids = new Set(this.db.prepare('SELECT id FROM scenes').all().map(row => row.id))
-    for (const entry of readdirSync(join(this.root, 'scenes'), { withFileTypes: true })) {
-      if (entry.isDirectory() && idPattern.test(entry.name)) ids.add(entry.name)
-    }
-    return [...ids].sort().flatMap(id => {
-      try {
-        const row = this.db.prepare("SELECT json_extract(workspace, '$.document.meta.name') AS name FROM scenes WHERE id=?").get(id)
-        const name = row?.name ?? JSON.parse(readFileSync(join(this.root, 'scenes', id, 'scene.json'), 'utf8')).meta?.name
-        return typeof name === 'string' ? [{ id, name }] : []
-      } catch { return [] }
-    })
+
+  scenePath(id) { return join(this.root, 'scenes', id, SCENE_FILE) }
+
+  missing(id) {
+    return new ApiError(404, `场景文件 scenes/${id}/ 不存在；不会用数据库旧副本自动恢复`, 'SCENE_FILE_MISSING')
   }
+
+  statFile(id) {
+    try {
+      const stat = statSync(this.scenePath(id), { bigint: true })
+      return `${stat.size}:${stat.mtimeNs}:${stat.ctimeNs}:${stat.ino}`
+    } catch (error) {
+      if (error.code === 'ENOENT' || error.code === 'EISDIR') throw this.missing(id)
+      throw error
+    }
+  }
+
+  readBytes(id) {
+    try { return readFileSync(this.scenePath(id)) } catch (error) {
+      if (error.code === 'ENOENT' || error.code === 'EISDIR') throw this.missing(id)
+      throw error
+    }
+  }
+
+  /** Store the signature/hash, keeping a parse verdict that still applies to this content. */
+  cacheFile(id, signature, hash) {
+    const previous = this.fileCache.get(id)
+    if (previous?.hash === hash && previous.valid !== undefined) {
+      this.fileCache.set(id, { ...previous, signature, hash })
+      return
+    }
+    this.fileCache.set(id, { signature, hash })
+  }
+
+  readRaw(id) {
+    const signature = this.statFile(id)
+    const bytes = this.readBytes(id)
+    const hash = hashBytes(bytes)
+    this.cacheFile(id, signature, hash)
+    return { bytes, hash, signature }
+  }
+
+  /** Cheap probe: stat only; read + hash only when the signature changed. */
+  probe(id) {
+    const signature = this.statFile(id)
+    const cached = this.fileCache.get(id)
+    if (cached?.signature === signature) return { signature, hash: cached.hash, bytes: null }
+    const bytes = this.readBytes(id)
+    const hash = hashBytes(bytes)
+    this.cacheFile(id, signature, hash)
+    return { signature, hash, bytes }
+  }
+
+  metaRow(id) { return this.db.prepare('SELECT * FROM scene_meta WHERE id=?').get(id) }
+
+  /**
+   * Cache whether one specific file version parses. Repeated /state polls hit
+   * the stat signature cache and carry no bytes, so without this they would
+   * either re-read the file or (worse) parse `null` as if it were invalid.
+   */
+  checkFileVersion(id, raw) {
+    const cached = this.fileCache.get(id)
+    if (cached?.signature === raw.signature && cached.hash === raw.hash && cached.valid !== undefined) return cached
+    let entry
+    try {
+      this.parseDocument(raw.bytes ?? this.readBytes(id), id)
+      entry = { signature: raw.signature, hash: raw.hash, valid: true }
+    } catch (error) {
+      if (error.code !== 'SCENE_FILE_INVALID') throw error
+      entry = { signature: raw.signature, hash: raw.hash, valid: false, error: error.message }
+    }
+    this.fileCache.set(id, entry)
+    return entry
+  }
+
+  /** Parse + validate a document read from disk. Invalid files never touch the database. */
+  parseDocument(bytes, id) {
+    let document
+    try { document = parseScene(JSON.parse(bytes.toString('utf8')), id) } catch (error) {
+      throw new ApiError(409, `场景文件不是有效 JSON 或场景结构无效：${error.message}`, 'SCENE_FILE_INVALID')
+    }
+    try { return validateWorkspace({ document, journal: [], redoStack: [], txCounter: 0 }, id).document } catch (error) {
+      throw new ApiError(409, `场景文件未通过校验：${error.message}`, 'SCENE_FILE_INVALID')
+    }
+  }
+
+  /**
+   * First access after upgrade. The file is always authoritative:
+   * - identical legacy document: adopt its edit history and revision;
+   * - different legacy document: keep the file, bump the revision so stale tabs
+   *   cannot overwrite it, and back up the database workspace for recovery.
+   * A database-only document is never written back over the file.
+   */
+  ensureMeta(id, raw) {
+    const existing = this.metaRow(id)
+    if (existing) return existing
+    const document = this.parseDocument(raw.bytes, id)
+    const legacy = this.db.prepare('SELECT revision,workspace FROM scenes WHERE id=?').get(id)
+    let revision = 0, journal = [], redoStack = [], txCounter = 0
+    if (legacy) {
+      revision = legacy.revision
+      let workspace = null
+      try { workspace = JSON.parse(legacy.workspace);validateWorkspace(workspace, id) } catch { workspace = null }
+      if (workspace && isDeepStrictEqual(workspace.document, document)) {
+        journal = workspace.journal
+        redoStack = workspace.redoStack
+        txCounter = workspace.txCounter
+      } else {
+        revision += 1
+        if (workspace) this.backupLegacy(id, workspace)
+      }
+    }
+    const now = new Date().toISOString()
+    this.db.prepare('INSERT INTO scene_meta VALUES(?,?,?,?,?,?,?,?)').run(
+      id, revision, raw.hash, JSON.stringify(journal), JSON.stringify(redoStack), txCounter, document.meta.name, now,
+    )
+    return this.metaRow(id)
+  }
+
+  backupLegacy(id, workspace) {
+    try {
+      const directory = join(this.root, '.data', 'migration-backups')
+      mkdirSync(directory, { recursive: true })
+      const target = join(directory, `${id}-${new Date().toISOString().replace(/[:.]/g, '-')}.workspace.json`)
+      atomicWrite(target, Buffer.from(JSON.stringify({ reason: '数据库副本与场景文件不一致；以文件为准，原数据库工作区备份于此', workspace }, null, 2) + '\n'))
+      console.warn(`[workspace] ${id}: 数据库文档与场景文件不一致，已按文件加载；旧工作区备份：${target}`)
+    } catch (error) {
+      console.error(`[workspace] ${id}: 旧工作区备份失败：${error.message}`)
+    }
+  }
+
+  /** Reconcile the metadata row with an externally changed, valid file. */
+  reconcileExternal(id, meta, hash, bytes) {
+    const data = bytes ?? this.readBytes(id)
+    const document = this.parseDocument(data, id)
+    const revision = meta.revision + 1
+    const now = new Date().toISOString()
+    this.db.prepare('UPDATE scene_meta SET revision=?,file_hash=?,journal=?,redo_stack=?,tx_counter=0,name=?,updated_at=? WHERE id=?').run(
+      revision, hash, '[]', '[]', document.meta.name, now, id,
+    )
+    return { document, revision }
+  }
+
+  list() {
+    const directory = join(this.root, 'scenes')
+    let entries = []
+    try { entries = readdirSync(directory, { withFileTypes: true }) } catch { return [] }
+    const index = new Map()
+    try {
+      const parsed = JSON.parse(readFileSync(join(directory, 'index.json'), 'utf8'))
+      if (Array.isArray(parsed)) for (const entry of parsed) if (typeof entry?.id === 'string' && typeof entry?.name === 'string') index.set(entry.id, entry.name)
+    } catch { /* index is optional */ }
+    return entries.filter(entry => entry.isDirectory() && idPattern.test(entry.name)).flatMap(entry => {
+      const file = this.scenePath(entry.name)
+      if (!existsSync(file)) return [] // A database-only scene must never reappear in the list.
+      const name = extractSceneName(file) ?? index.get(entry.name) ?? entry.name
+      return [{ id: entry.name, name }]
+    }).sort((a, b) => a.id.localeCompare(b.id))
+  }
+
   get(id) {
     sceneId(id)
-    let row = this.db.prepare('SELECT * FROM scenes WHERE id=?').get(id)
-    if (!row) {
-      let document
-      try { document = JSON.parse(readFileSync(join(this.root, 'scenes', id, 'scene.json'), 'utf8')) }
-      catch (error) { if (error.code === 'ENOENT') throw new ApiError(404, '场景不存在'); throw error }
-      const workspace = validateWorkspace({ document, journal: [], redoStack: [], txCounter: 0 }, id)
-      this.db.prepare('INSERT OR IGNORE INTO scenes VALUES(?,0,?,1,?)').run(id, JSON.stringify(workspace), new Date().toISOString())
-      row = this.db.prepare('SELECT * FROM scenes WHERE id=?').get(id)
+    const raw = this.readRaw(id)
+    let meta = this.metaRow(id)
+    meta ??= this.ensureMeta(id, raw)
+    if (meta.file_hash !== raw.hash) {
+      const { document, revision } = this.reconcileExternal(id, meta, raw.hash, raw.bytes)
+      this.fileCache.set(id, { signature: raw.signature, hash: raw.hash })
+      return { revision, fileHash: raw.hash, external: true, workspace: { document, journal: [], redoStack: [], txCounter: 0 }, projectionError: null }
     }
-    const projectionError = this.project(id)
-    return { revision: row.revision, workspace: JSON.parse(row.workspace), projectionError }
+    const document = this.parseDocument(raw.bytes, id)
+    return {
+      revision: meta.revision,
+      fileHash: meta.file_hash,
+      external: false,
+      workspace: { document, journal: JSON.parse(meta.journal), redoStack: JSON.parse(meta.redo_stack), txCounter: meta.tx_counter },
+      projectionError: null,
+    }
   }
+
+  /** Lightweight change detector for browsers: never returns the document and never mutates state. */
+  state(id) {
+    sceneId(id)
+    let meta = this.metaRow(id)
+    let raw
+    try { raw = this.probe(id) } catch (error) {
+      if (error.code === 'SCENE_FILE_MISSING') {
+        return { revision: meta?.revision ?? 0, fileHash: meta?.file_hash ?? null, status: 'missing', error: error.message }
+      }
+      throw error
+    }
+    if (!meta) {
+      try { meta = this.ensureMeta(id, { ...raw, bytes: raw.bytes ?? this.readBytes(id) }) } catch (error) {
+        if (error.code !== 'SCENE_FILE_INVALID') throw error
+        return { revision: 0, fileHash: null, status: 'invalid', error: error.message }
+      }
+    }
+    if (meta.file_hash === raw.hash) return { revision: meta.revision, fileHash: meta.file_hash, status: 'ok', external: false }
+    // Repeated polls hit the signature cache and carry no bytes; the per-version
+    // verdict keeps valid external changes ok and invalid files invalid without
+    // re-reading or re-parsing the scene on every request.
+    const checked = this.checkFileVersion(id, raw)
+    if (!checked.valid) return { revision: meta.revision, fileHash: meta.file_hash, status: 'invalid', error: checked.error }
+    // Do not persist here: the next GET performs the single reconciliation.
+    return { revision: meta.revision + 1, fileHash: raw.hash, status: 'ok', external: true }
+  }
+
   commit(id, input) {
     sceneId(id)
     check(input && typeof input.requestId === 'string' && /^[\w-]{1,100}$/.test(input.requestId), '缺少有效 requestId')
     check(Number.isSafeInteger(input.baseRevision) && input.baseRevision >= 0, '缺少有效 baseRevision')
     validateWorkspace(input.workspace, id)
-    const encoded = JSON.stringify(input.workspace)
     const digest = createHash('sha256').update(JSON.stringify([input.baseRevision, input.workspace])).digest('hex')
-    this.get(id)
+    const raw = this.readRaw(id)
+    let meta = this.metaRow(id)
+    meta ??= this.ensureMeta(id, raw)
+    const previous = this.db.prepare('SELECT revision,file_hash,digest FROM scene_requests WHERE scene_id=? AND request_id=?').get(id, input.requestId)
+    if (previous) {
+      if (previous.digest !== digest) throw new ApiError(409, 'requestId 已用于其他内容', 'REQUEST_ID_REUSED')
+      return { revision: previous.revision, fileHash: previous.file_hash, projectionError: null }
+    }
+    // The file changed outside this server since the client loaded it. Reject
+    // instead of overwriting: the client must load the new file first. Report the
+    // file version that a fresh GET would expose.
+    if (meta.file_hash !== raw.hash) {
+      throw new ApiError(409, '场景文件已被外部修改；请先加载最新文件后再保存', 'SCENE_EXTERNAL_CHANGE', {
+        revision: meta.revision + 1, fileHash: raw.hash,
+      })
+    }
+    if (meta.revision !== input.baseRevision) {
+      throw new ApiError(409, '场景已被其他页面修改；请先导出本地副本，再重新加载', 'SCENE_REVISION_MISMATCH', {
+        revision: meta.revision, fileHash: meta.file_hash,
+      })
+    }
+    const bytes = Buffer.from(JSON.stringify(serializeScene(input.workspace.document), null, 2) + '\n')
+    const hash = hashBytes(bytes)
+    const target = this.scenePath(id)
+    // Narrow the race with an external writer: refuse if the file moved after our read.
+    if (this.statFile(id) !== raw.signature) {
+      throw new ApiError(409, '场景文件刚刚被外部修改；请先加载最新文件后再保存', 'SCENE_EXTERNAL_CHANGE', {
+        revision: meta.revision, fileHash: meta.file_hash,
+      })
+    }
+    const revision = meta.revision + 1
+    const now = new Date().toISOString()
+    let signature, wroteFile = false
+    // Open the database transaction before touching the file: if BEGIN itself
+    // fails (e.g. a lock timeout) nothing has been written yet, so there is no
+    // file to roll back and no chance of clobbering a concurrent external edit.
     this.db.exec('BEGIN IMMEDIATE')
-    let revision
     try {
-      const old = this.db.prepare('SELECT revision,digest FROM revisions WHERE scene_id=? AND request_id=?').get(id, input.requestId)
-      if (old) {
-        if (old.digest !== digest) throw new ApiError(409, 'requestId 已用于其他内容')
-        revision = old.revision
-      } else {
-        const current = this.db.prepare('SELECT revision FROM scenes WHERE id=?').get(id)
-        if (current.revision !== input.baseRevision) throw new ApiError(409, '场景已被其他页面修改；请先导出本地副本，再重新加载')
-        revision = current.revision + 1
-        const now = new Date().toISOString()
-        this.db.prepare('UPDATE scenes SET revision=?, workspace=?, projected=0, updated_at=? WHERE id=?').run(revision, encoded, now, id)
-        this.db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?)').run(id, revision, input.requestId, digest, String(input.label ?? '编辑').slice(0,200), encoded, now)
-        const refs = new Set(input.workspace.document.assets.map(a => a.ref))
-        if (input.workspace.document.environment.hdri) refs.add(input.workspace.document.environment.hdri)
-        for (const u of [...input.workspace.journal, ...input.workspace.redoStack]) for (const e of u.entries) {
-          if (Object.hasOwn(e, 'lightId')) continue
-          if (e.before) refs.add(e.before.ref)
-          if (e.after) refs.add(e.after.ref)
-        }
-        const insert = this.db.prepare('INSERT INTO resource_refs VALUES(?,?,?)')
-        for (const ref of refs) insert.run(id, revision, ref)
-      }
+      this.db.prepare('UPDATE scene_meta SET revision=?,file_hash=?,journal=?,redo_stack=?,tx_counter=?,name=?,updated_at=? WHERE id=?').run(
+        revision, hash, JSON.stringify(input.workspace.journal), JSON.stringify(input.workspace.redoStack),
+        input.workspace.txCounter, input.workspace.document.meta.name, now, id,
+      )
+      this.db.prepare('INSERT INTO scene_requests VALUES(?,?,?,?,?,?)').run(id, input.requestId, digest, revision, hash, now)
+      // Keep idempotency rows bounded; history itself is no longer duplicated per request.
+      this.db.prepare('DELETE FROM scene_requests WHERE scene_id=? AND rowid NOT IN (SELECT rowid FROM scene_requests WHERE scene_id=? ORDER BY rowid DESC LIMIT 500)').run(id, id)
+      atomicWrite(target, bytes)
+      wroteFile = true
+      signature = this.statFile(id)
       this.db.exec('COMMIT')
-    } catch (error) { this.db.exec('ROLLBACK'); throw error }
-    return { revision, projectionError: this.project(id) }
+    } catch (error) {
+      try { this.db.exec('ROLLBACK') } catch { /* already rolled back or never began */ }
+      // Two-store commit: restore the previous bytes so the file never reports a
+      // revision that the metadata does not know about. If another writer has
+      // already replaced the file, keep their version instead of overwriting it.
+      if (wroteFile) {
+        // Only restore when the file still holds exactly the bytes this request
+        // wrote. A rewritten, deleted or unreadable file belongs to someone else.
+        let current = null
+        try { current = hashBytes(this.readBytes(id)) } catch { /* unreadable or missing */ }
+        if (current !== hash) {
+          throw new ApiError(500, `保存后数据库写入失败，且场景文件已被其他程序改写或删除；为避免覆盖外部内容未回滚文件：${error.message}`, 'COMMIT_RESTORE_SKIPPED')
+        }
+        try { atomicWrite(target, raw.bytes) } catch (restoreError) {
+          throw new ApiError(500, `保存后数据库写入失败，且文件恢复失败：${error.message}；恢复错误：${restoreError.message}`, 'COMMIT_RESTORE_FAILED')
+        }
+      }
+      throw error
+    }
+    this.fileCache.set(id, { signature, hash })
+    return { revision, fileHash: hash, projectionError: null }
   }
-  project(id) {
-    const row = this.db.prepare('SELECT workspace,projected FROM scenes WHERE id=?').get(id)
-    if (!row || row.projected) return null
-    try {
-      const target = join(this.root, 'scenes', id, 'scene.json')
-      const temp = target + '.pending'
-      writeFileSync(temp, JSON.stringify(JSON.parse(row.workspace).document, null, 2) + '\n')
-      renameSync(temp, target)
-      this.db.prepare('UPDATE scenes SET projected=1 WHERE id=?').run(id)
-      return null
-    } catch (error) { return `数据库已保存，文件导出待重试：${error.message}` }
-  }
+
   history(id, before = Number.MAX_SAFE_INTEGER, limit = 50) {
-    this.get(id)
+    sceneId(id)
+    if (!this.metaRow(id)) this.get(id)
+    // Full per-revision snapshots were disabled because each row copied the whole
+    // scene. Only pre-upgrade snapshots remain readable here.
     return this.db.prepare('SELECT revision,label,created_at FROM revisions WHERE scene_id=? AND revision<? ORDER BY revision DESC LIMIT ?').all(id, before, limit)
   }
+
   restore(id, input) {
     check(Number.isSafeInteger(input?.revision), '缺少恢复版本')
     const row = this.db.prepare('SELECT workspace FROM revisions WHERE scene_id=? AND revision=?').get(sceneId(id), input.revision)
-    if (!row) throw new ApiError(404, '版本不存在')
+    if (!row) throw new ApiError(404, '版本快照不存在（新版以场景文件为权威，不再累积完整快照）', 'SNAPSHOT_NOT_FOUND')
     const workspace = JSON.parse(row.workspace)
     workspace.journal = []; workspace.redoStack = []
     return this.commit(id, { ...input, workspace, label: `恢复版本 ${input.revision}` })

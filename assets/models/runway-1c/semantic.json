@@ -1,0 +1,149 @@
+{
+  "name": "跑道标线地垫",
+  "object_label": {
+    "raw": "跑道标线地垫",
+    "raw_source": "llm",
+    "canonical": "地垫",
+    "canonical_source": "taxonomy_normalization",
+    "display": "跑道标线地垫",
+    "display_source": "llm",
+    "status": "recognized",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "view": "方位 45° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长条薄片、深灰底、多条浅色横条和端部灰褐矩形，符合跑道标线地垫。"
+      },
+      {
+        "view": "方位 135° / 俯仰 25°",
+        "role": "supports",
+        "detail": "反向视角仍可见同样的等距横条和两端矩形端部，结构连续一致。"
+      },
+      {
+        "view": "方位 225° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见扁平铺地轮廓与中央浅色标线带，没有立体箱体或支架部件。"
+      },
+      {
+        "view": "方位 315° / 俯仰 25°",
+        "role": "supports",
+        "detail": "可见长宽比很大的薄片形态和重复横条，支持跑道标线类地垫判断。"
+      }
+    ],
+    "taxonomy_candidate": {
+      "term": "跑道标线地垫",
+      "parent_path": [
+        "道具"
+      ],
+      "status": "pending_review",
+      "source": "llm",
+      "taxonomy_version": "1.1.0"
+    },
+    "taxonomy_version": "1.1.0",
+    "identity": {
+      "primary": "跑道标线地垫",
+      "subtype": "跑道标线片",
+      "appearance_motifs": [
+        "跑道标线",
+        "斑马线横条"
+      ],
+      "asset_kind": "single",
+      "members": [],
+      "source": "llm"
+    }
+  },
+  "semantic_category": {
+    "path": [
+      "道具"
+    ],
+    "leaf": null,
+    "status": "parent_only",
+    "confidence": 0.74,
+    "identity_consistency": {
+      "version": "1.0",
+      "status": "unverified",
+      "primary": "跑道标线地垫",
+      "name": "跑道标线地垫",
+      "category_path": [
+        "道具"
+      ],
+      "primary_paths": [],
+      "name_paths": [
+        [
+          "道具",
+          "地垫"
+        ]
+      ],
+      "comparisons": [],
+      "conflicts": [],
+      "needs_review": true,
+      "action": "review",
+      "reason": "主物体未命中明确节点或同义词，不能据此判断一致",
+      "source": "taxonomy-rule",
+      "taxonomy_version": "1.1.0"
+    }
+  },
+  "extended_tags": [
+    "深灰色底面",
+    "浅灰白色条纹",
+    "灰褐色端部",
+    "跑道标线",
+    "扁平铺地"
+  ],
+  "retrieval_profile": {
+    "description": "跑道标线地垫；类别：道具；属性：深灰色底面、浅灰白色条纹、灰褐色端部、跑道标线、扁平铺地",
+    "terms": [
+      "跑道标线地垫",
+      "地垫",
+      "道具",
+      "深灰色底面",
+      "浅灰白色条纹",
+      "灰褐色端部",
+      "跑道标线",
+      "扁平铺地",
+      "跑道标线片",
+      "斑马线横条"
+    ],
+    "source": "derived_from_final_tags",
+    "name_status": "recognized"
+  },
+  "modeling_style": "Lowpoly",
+  "rendering_style": "写实渲染",
+  "is_lod": false,
+  "modeling_quality": "极高",
+  "modeling_precision": "低",
+  "mode": "semantic",
+  "schema_version": "1.0",
+  "source": {
+    "ref": "models/runway-1c",
+    "filename": "model.glb",
+    "source_path": "model.glb",
+    "source_sha256": "14e00f0c52627e42a44d48d927912309a9c192d742521f2fb234b40120c21c2d"
+  },
+  "generated_by": {
+    "machine": "phase2-v1.1",
+    "vlm": "hy4-flash",
+    "arbitration": "normalized-machine+llm"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "身份与类别核验：主物体未命中明确节点或同义词，不能据此判断一致"
+    ],
+    "schema_version": "1.2",
+    "success": true,
+    "input_format": "glb",
+    "normalization_success": true,
+    "thumbnail_success": true,
+    "llm_success": true,
+    "llm_call": {
+      "attempts": 1,
+      "corrected": false,
+      "errors_before_success": []
+    },
+    "normalization_issues": [],
+    "recovery": "none"
+  }
+}
