@@ -20,13 +20,14 @@ import os
 import sys
 import traceback
 
+import camera
 import protocol
 import scene_tree
 import search
 import selection
 from tree_model import ToolError
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 PROTOCOL_VERSION = "2025-06-18"
 
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
@@ -363,6 +364,23 @@ INSTRUCTIONS = (
 )
 
 
+CAMERA_TARGET = {"scene": SCENE_ARG, "expectedRevision": REVISION_ARG,
+                 "node": {"type": "string"}, "leaf": {"type": "string"}, "selection": SELECTION_ARG}
+CAMERA_VIEW = dict(CAMERA_TARGET, preset={"type": "string", "enum": list(camera.PRESETS)}, highlight={"type": "boolean"})
+CAMERA_STATE = {"cameraId": {"type": "string"}, "expectedRevision": REVISION_ARG}
+TOOLS += tuple({"name": name, "description": description, "properties": properties, "handler": handler,
+                "annotations": READ_ONLY, "required": required}
+               for name, description, properties, handler, required in (
+    ("camera_list", "列出节点、物件或选择集可用的自动相机", CAMERA_TARGET, camera.list_cameras, []),
+    ("camera_view", "自动取景并返回 JPEG 图片。指定 node、leaf 或 selection", CAMERA_VIEW, camera.view, []),
+    ("camera_focus", "将相机聚焦到新的节点、物件或选择集并观察", CAMERA_VIEW, camera.view, []),
+    ("camera_adjust", "围绕当前目标旋转、调整俯角和缩放，直接返回新图", dict(
+        CAMERA_STATE, orbit={"type": "number"}, elevationDelta={"type": "number"}, zoom={"type": "number"},
+        preset=CAMERA_VIEW["preset"], highlight=CAMERA_VIEW["highlight"]), camera.adjust, ["cameraId"]),
+    ("camera_reset", "恢复目标的默认观察角度并返回新图", CAMERA_STATE, camera.reset, ["cameraId"]),
+))
+
+
 def log(message):
     """诊断信息走 stderr（UTF-8）。stdout 只留给协议。"""
     stream = getattr(sys.stderr, "buffer", None)
@@ -425,8 +443,11 @@ def call_tool(store, params):
         except ValueError:
             args = {}
     store.loaded = None
+    image = None
     try:
-        text = protocol.finish(tool["name"], tool["handler"](store, args))
+        result = tool["handler"](store, args)
+        text = protocol.finish(tool["name"], result)
+        image = getattr(result, "image", None)
         ok = True
     except ToolError as error:
         text = protocol.render(failure(tool["name"], store, error, args))
@@ -436,7 +457,10 @@ def call_tool(store, params):
         broken = ToolError("INTERNAL", "%s: %s" % (type(error).__name__, error))
         text = protocol.render(failure(tool["name"], store, broken, args))
         ok = False
-    return {"content": [{"type": "text", "text": text}], "isError": not ok}
+    content = [{"type": "text", "text": text}]
+    if image is not None:
+        content.append(image)
+    return {"content": content, "isError": not ok}
 
 
 def handle(store, message):

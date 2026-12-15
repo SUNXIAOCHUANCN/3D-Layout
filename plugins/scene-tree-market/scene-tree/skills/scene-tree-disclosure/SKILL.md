@@ -24,6 +24,10 @@ description: 使用 scene-tree MCP 渐进式读取大型三维场景树。用户
 
 具体调用参数、示例和预期判断见 [查询示例](references/examples.md)。只在需要对应示例时读取。
 
+## 观察节点
+
+需要确认遮挡、朝向或与周围设施的关系时，定位节点后单独调用 `camera_view`，将读取响应里的 `revision` 作为 `expectedRevision`。也可以直接观察 `leaf` 或已有的 `selection`。默认高亮成员、保留周围场景。画面不足时用当前 `cameraId` 调用 `camera_adjust`。收到 `SCENE_CHANGED` 时重新读取并定位。渲染器离线时，仍可继续使用结构查询。
+
 ## 逐步增加信息量
 
 1. 确定范围。先确认场景，再用稳定 ID 锁定目标。不要假定层级一定是 Area → Block → Group → Object。名称重复时比较祖先路径；仍有多个合理目标且会改变结果时，列出候选让用户选择。

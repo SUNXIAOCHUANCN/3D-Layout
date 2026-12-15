@@ -72,13 +72,14 @@ class Server(unittest.TestCase):
         hello = self.rpc("initialize", INITIALIZE)["result"]
         self.assertEqual(hello["protocolVersion"], "2025-06-18")
         self.assertEqual(hello["capabilities"], {"tools": {"listChanged": False}})
-        self.assertEqual(hello["serverInfo"], {"name": "scene-tree", "version": "0.2.0"})
+        self.assertEqual(hello["serverInfo"], {"name": "scene-tree", "version": "0.3.0"})
         self.assertIn("scene-tree/2.0", hello["instructions"])
         # 通知不回包，下一行应该是 tools/list 的结果
         self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         listed = self.rpc("tools/list")["result"]["tools"]
-        self.assertEqual([tool["name"] for tool in listed], list(scene_tree.TOOL_NAMES))
-        self.assertEqual(len(listed), 11)
+        self.assertEqual([tool["name"] for tool in listed[:11]], list(scene_tree.TOOL_NAMES))
+        self.assertEqual([tool["name"] for tool in listed[11:]], [
+            "camera_list", "camera_view", "camera_focus", "camera_adjust", "camera_reset"])
         for tool in listed:
             self.assertEqual(tool["inputSchema"]["type"], "object")
             self.assertEqual(tool["inputSchema"]["additionalProperties"], False)
@@ -88,8 +89,8 @@ class Server(unittest.TestCase):
         self.assertEqual(by_name["aggregate"]["required"], ["metric"])
         self.assertEqual(by_name["search"]["properties"]["filter"]["type"], "object")
         # 除了 query 都是只读的
-        self.assertTrue(all(tool["annotations"]["readOnlyHint"] for tool in listed[:-1]))
-        self.assertNotIn("readOnlyHint", listed[-1]["annotations"])
+        self.assertTrue(all(tool["annotations"]["readOnlyHint"] for tool in listed if tool["name"] != "query"))
+        self.assertNotIn("readOnlyHint", next(tool for tool in listed if tool["name"] == "query")["annotations"])
         self.assertEqual(self.rpc("ping")["result"], {})
 
     def test_every_tool_answers_in_the_same_envelope(self):

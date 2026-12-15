@@ -1,3 +1,4 @@
+import { savedSceneHash } from '../../core/persistence'
 import { engine } from '../../core/engine'
 import { useSceneStore } from '../../core/store'
 import { buildCatalog, catalogSignature } from './catalog'
@@ -22,6 +23,7 @@ export function startLayoutMapBridge() {
   let stopped = false
   let token = ''
   let lastRegister = 0
+  let registeredSignature = ""
   let sceneId: string | null = null
   let epoch = ''
   let revision = 0
@@ -34,7 +36,7 @@ export function startLayoutMapBridge() {
   function sceneInfo() {
     const state = useSceneStore.getState()
     const bounds = useLayoutMap.getState().bounds
-    if (!state.document || state.loading || !engine.readViewport() || !bounds) return null
+    if (!state.document || !state.sceneId || state.loading || !engine.readViewport() || !bounds) return null
     if (state.sceneId !== sceneId) {
       sceneId = state.sceneId
       epoch = crypto.randomUUID()
@@ -42,7 +44,8 @@ export function startLayoutMapBridge() {
       lastSignature = ''
       catalogCache = { signature: '', catalog: null }
     }
-    const signature = JSON.stringify({ document: state.document, view: state.view })
+    const fileHash = savedSceneHash(state.sceneId)
+    const signature = JSON.stringify({ document: state.document, view: state.view, fileHash })
     if (signature !== lastSignature) { revision++; lastSignature = signature }
     // 索引只在内容变化时重算：遍历场景取 AABB 比读文档贵，不能每个 poll 周期都做
     const catalogSig = catalogSignature(state.document)
@@ -56,6 +59,7 @@ export function startLayoutMapBridge() {
       sceneId: sceneId!,
       sceneEpoch: epoch,
       sceneRevision: revision,
+      fileHash,
       bounds,
       ...(catalogCache.catalog ? { catalog: catalogCache.catalog } : {}),
     }
@@ -87,7 +91,7 @@ export function startLayoutMapBridge() {
         data = engine.pickFromCamera(spec, command.width, command.height, command.point![0], command.point![1])
       } else {
         data = {
-          image: engine.captureFromCamera(spec, command.width, command.height, { format: 'jpeg', quality: 0.88 }),
+          image: engine.captureFromCamera(spec, command.width, command.height, { format: 'jpeg', quality: command.highlightIds ? 0.75 : 0.88, highlightIds: command.highlightIds, maxImageChars: command.highlightIds ? 40000 : undefined }),
           width: command.width,
           height: command.height,
         }
@@ -115,12 +119,13 @@ export function startLayoutMapBridge() {
     try {
       const scene = sceneInfo()
       if (scene) {
-        if (Date.now() - lastRegister > 1500) {
+        if (registeredSignature !== lastSignature || Date.now() - lastRegister > 1500) {
           // 索引与场景身份分开送：scene 本身要保持精简（它会进快照、每个命令都带一份）
           const { catalog, ...identity } = scene
           const reply = await post<{ token: string }>('renderer/register', { owner, scene: identity, catalog })
           token = reply.token
           lastRegister = Date.now()
+          registeredSignature = lastSignature
         }
         const result = await post<{ commands: MapRenderCommand[] }>('renderer/poll', { token })
         for (const command of result.commands) await execute(command)

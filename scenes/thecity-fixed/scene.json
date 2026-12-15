@@ -41,16 +41,9 @@
     "building-c-3-3",
     "building-c-3-4",
     "building-c-4-2",
-    "building-d-1-1",
-    "building-d-2-1",
-    "building-d-3-1",
-    "building-e-1-1",
-    "building-e-2-1",
     "building-e-2-2",
     "building-e-2-3",
-    "building-e-3-1",
     "building-e-3-2",
-    "building-e-4-1",
     "building-e-4-2",
     "building-e-4-3",
     "building-e-5-2",
@@ -61,14 +54,12 @@
     "building-e-8-2",
     "building-e-8-3",
     "building-f-1-2",
-    "building-f-2-1",
     "building-f-3-2",
     "building-f-5-2",
     "building-g-1-2",
     "building-g-1-3",
     "building-g-1-4",
     "building-g-2-2",
-    "building-g-3-1",
     "building-g-3-2",
     "building-g-4-2",
     "building-g-4-3",
@@ -85,7 +76,6 @@
     "building-h-1-2",
     "building-h-1-3",
     "building-h-2-2",
-    "building-h-3-1",
     "building-h-3-2",
     "building-h-4-2",
     "building-h-4-3",
@@ -118,9 +108,7 @@
     "building-j-6-2",
     "building-j-7-2",
     "building-j-8-2",
-    "building-k-1-1",
     "building-k-1-2",
-    "building-k-2-1",
     "building-k-2-2",
     "building-k-3-2",
     "building-k-4-2",
@@ -325,11 +313,6 @@
     "truck-9-single-2",
     "truck-9-single-3",
     "ferris-wheel-2",
-    "umbrella-3-1",
-    "umbrella-2-1",
-    "umbrella-1-1",
-    "square-sidewalk-1x1-1",
-    "square-sidewalk-1x1-2",
     "square-sidewalk-1x1-3",
     "square-sidewalk-1x1-4",
     "square-sidewalk-1x1-5",
@@ -408,24 +391,19 @@
     "square-sidewalk-1x1-78",
     "square-sidewalk-1x1-79",
     "square-sidewalk-1x1-80",
-    "road-1-parking-1",
     "road-1-parking-2",
     "road-1-parking-3",
     "road-1-parking-4",
-    "road-1-lane-corner-out-1",
     "road-1-lane-corner-out-2",
-    "road-1-lane-branch-mark-1",
     "road-1-lane-branch-mark-2",
     "road-1-lane-branch-mark-3",
     "road-1-lane-branch-mark-4",
     "road-1-lane-branch-mark-5",
-    "road-1-1",
     "road-1-2",
     "road-1-3",
     "road-1-4",
     "road-1-5",
     "road-1-6",
-    "road-2-1",
     "road-2-2",
     "road-2-3",
     "road-2-4",
@@ -434,7 +412,6 @@
     "road-2-7",
     "road-2-8",
     "road-2-9",
-    "road-3-1",
     "road-3-2",
     "road-3-3",
     "road-3-4",
@@ -457,24 +434,18 @@
     "road-3-21",
     "road-3-22",
     "road-3-23",
-    "road-cross-1",
-    "road-branch-corner-in-26-tris-1",
     "road-branch-corner-in-26-tris-2",
     "road-branch-corner-in-26-tris-3",
     "road-branch-corner-in-26-tris-4",
     "road-branch-corner-in-26-tris-5",
     "road-branch-corner-in-26-tris-6",
-    "road-1-side-l-1",
-    "road-branch-corner-out-26-tris-1",
     "road-branch-corner-out-26-tris-2",
     "road-branch-corner-out-26-tris-3",
     "road-branch-corner-out-26-tris-4",
     "road-branch-corner-out-26-tris-5",
     "road-branch-corner-out-26-tris-6",
-    "road-branch-corner-out-18-tris-1",
     "road-branch-corner-out-18-tris-2",
     "road-branch-corner-out-18-tris-3",
-    "road-turn-1",
     "road-turn-2",
     "road-turn-3",
     "road-turn-4",
@@ -489,7 +460,6 @@
     "road-turn-13",
     "road-turn-14",
     "road-turn-15",
-    "road-cross4-1",
     "road-cross4-2",
     "road-cross4-3",
     "road-cross4-4",
@@ -503,13 +473,11 @@
     "road-cross4-12",
     "road-cross4-13",
     "road-cross4-14",
-    "road-cross3-1",
     "road-cross3-2",
     "road-cross3-3",
     "road-cross3-4",
     "road-cross3-5",
     "road-cross3-6",
-    "road-6-1",
     "road-6-2",
     "road-6-3",
     "road-6-4",
@@ -592,9 +560,7 @@
     "road-bridge-end-5",
     "road-bridge-end-6",
     "road-bridge-end-7",
-    "square-water-river-1x1-1",
     "square-water-river-1x1-2",
-    "river-side-25-1",
     "river-side-25-2",
     "river-side-25-3",
     "river-side-25-4",
@@ -603,18 +569,15 @@
     "river-side-25-7",
     "river-side-25-8",
     "river-side-25-9",
-    "river-pipe-1",
     "river-pipe-2",
     "river-pipe-3",
     "river-pipe-4",
     "river-pipe-5",
     "river-pipe-6",
-    "river-corner-out-1",
     "river-corner-out-2",
     "river-corner-out-3",
     "river-corner-out-4",
     "river-corner-out-5",
-    "river-corner-in-1",
     "river-corner-in-2",
     "river-corner-in-3",
     "river-corner-in-4",
@@ -644,7 +607,6 @@
     "bush-1-21",
     "bush-1-22",
     "bush-1-23",
-    "square-park-grass-1x1-1",
     "square-park-grass-1x1-2",
     "square-park-grass-1x1-3",
     "square-park-grass-1x1-4",
@@ -671,12 +633,10 @@
     "square-park-grass-1x1-25",
     "square-park-grass-1x1-26",
     "square-park-grass-1x1-27",
-    "park-corner-out-1",
     "park-corner-out-2",
     "park-corner-out-3",
     "park-corner-out-4",
     "park-corner-out-5",
-    "park-corner-out-smot-1",
     "park-corner-out-smot-2",
     "park-corner-out-smot-3",
     "park-corner-out-smot-4",
@@ -689,7 +649,6 @@
     "park-corner-out-smot-11",
     "park-corner-out-smot-12",
     "park-corner-out-smot-13",
-    "park-direct-1",
     "park-direct-2",
     "park-direct-3",
     "park-direct-4",
@@ -768,7 +727,6 @@
     "park-direct-77",
     "park-direct-78",
     "park-direct-79",
-    "park-corner-in-smot-1",
     "park-corner-in-smot-2",
     "park-corner-in-smot-3",
     "park-corner-in-smot-4",
@@ -785,7 +743,6 @@
     "park-corner-in-smot-15",
     "park-corner-in-smot-16",
     "park-corner-in-smot-17",
-    "park-corner-in-1",
     "park-corner-in-2",
     "park-corner-in-3",
     "park-corner-in-4",
@@ -866,8 +823,6 @@
     "park-corner-in-79",
     "park-corner-in-80",
     "park-corner-in-81",
-    "tree-4-street-1",
-    "tree-3-street-1",
     "tree-3-street-2",
     "tree-3-street-3",
     "tree-3-street-4",
@@ -908,13 +863,11 @@
     "tree-3-street-39",
     "tree-3-street-40",
     "tree-3-street-41",
-    "tree-2-street-1",
     "tree-2-street-2",
     "tree-2-street-3",
     "tree-2-street-4",
     "tree-2-street-5",
     "tree-2-street-6",
-    "tree-1-street-1",
     "tree-1-street-2",
     "tree-1-street-3",
     "tree-1-street-4",
@@ -940,7 +893,6 @@
     "tree-1-street-24",
     "tree-1-street-25",
     "tree-1-street-26",
-    "flowerbed-2-1",
     "flowerbed-2-2",
     "flowerbed-2-3",
     "flowerbed-2-4",
@@ -959,7 +911,6 @@
     "flowerbed-2-17",
     "flowerbed-2-18",
     "flowerbed-2-19",
-    "flowerbed-1-1",
     "flowerbed-1-2",
     "flowerbed-1-3",
     "flowerbed-1-4",
@@ -982,7 +933,6 @@
     "flowerbed-1-21",
     "flowerbed-1-22",
     "flowerbed-1-23",
-    "bin-1",
     "bin-2",
     "bin-3",
     "bin-4",
@@ -996,7 +946,6 @@
     "bin-12",
     "bin-13",
     "bin-14",
-    "bench-2-1",
     "bench-2-2",
     "bench-2-3",
     "bench-2-4",
@@ -1015,7 +964,6 @@
     "bench-2-17",
     "bench-2-18",
     "bench-2-19",
-    "bench-1-1",
     "bench-1-2",
     "bench-1-3",
     "bench-1-4",
@@ -1032,12 +980,8 @@
     "bench-1-15",
     "bench-1-16",
     "bench-1-17",
-    "arch-1-1",
     "arch-1-2",
-    "traffic-light-306-1",
-    "traffic-light-102-1",
     "traffic-light-102-2",
-    "street-lamp-2-1",
     "street-lamp-2-2",
     "street-lamp-2-3",
     "street-lamp-2-4",
@@ -1060,7 +1004,6 @@
     "street-lamp-2-21",
     "street-lamp-2-22",
     "street-lamp-2-23",
-    "street-lamp-1-1",
     "street-lamp-1-2",
     "street-lamp-1-3",
     "street-lamp-1-4",
@@ -1174,37 +1117,27 @@
     "street-lamp-1-112",
     "street-lamp-1-113",
     "street-lamp-1-114",
-    "road-s-1",
     "road-s-2",
     "road-s-3",
     "road-s-4",
-    "hydrant-1",
     "hydrant-2",
     "hydrant-3",
     "hydrant-4",
     "hydrant-5",
-    "electric-pole-1",
-    "billboard-2-1",
     "billboard-2-2",
     "billboard-2-3",
-    "billboard-1-1",
     "billboard-1-2",
     "billboard-1-3",
     "billboard-1-4",
-    "old-antenna-1",
     "old-antenna-2",
-    "water-tank-1",
     "water-tank-2",
     "water-tank-3",
-    "park-direct-water-1",
     "park-direct-water-2",
     "park-direct-water-3",
     "park-direct-water-4",
     "park-direct-water-5",
-    "park-corner-out-water-smot-1",
     "park-corner-out-water-smot-2",
     "park-corner-out-water-smot-3",
-    "park-corner-in-water-1",
     "park-corner-in-water-2",
     "park-corner-in-water-3",
     "park-corner-in-water-4",
@@ -1219,15 +1152,9 @@
     "car-32-single-4",
     "car-31-single-2",
     "car-31-single-3",
-    "fence-tile-1",
-    "fence-pole-1",
-    "runway-1-1",
-    "runway-1b-1",
     "runway-1b-2",
     "runway-1b-3",
-    "runway-1c-1",
     "runway-1c-2",
-    "runway-2-1",
     "runway-2-2",
     "runway-2-3",
     "runway-2-4",
@@ -1248,11 +1175,9 @@
     "plane-1-4",
     "c123-b-1",
     "c123-b-2",
-    "c123-1",
     "c123-3",
     "c123-4",
     "c123-5",
-    "runway-6-1",
     "runway-6-2",
     "runway-6-3",
     "runway-6-4",
@@ -1274,7 +1199,6 @@
     "airp-pipe-3",
     "airp-pipe-4",
     "airp-pipe-5",
-    "airp-lights-2-1",
     "airp-lights-2-2",
     "airp-lights-2-3",
     "airp-lights-2-4",
@@ -1285,7 +1209,6 @@
     "airp-radar-2",
     "airp-hangar-1",
     "airp-hangar-2",
-    "airp-lights-1-1",
     "airp-lights-1-2",
     "airp-lights-1-3",
     "airport-building-2",
@@ -1294,17 +1217,10 @@
     "airp-fuel-3",
     "airp-fuel-4",
     "airp-fuel-5",
-    "airp-lights-3-1",
     "building-l-1-2",
-    "building-l-3-2",
     "building-l-6-2",
-    "building-l-8-2",
     "building-l-9-2",
     "building-l-11-2",
-    "fence-wood-1-1",
-    "fence-wood-05-1",
-    "fence-wood-pole-1",
-    "square-park-grass-1x1-b-1",
     "service-single-2",
     "service-single-3",
     "service-single-4",
@@ -1549,123 +1465,6 @@
     "bench-1-agent-1",
     "bin-agent",
     "street-lamp-1-agent",
-    "square-asphalt-1x1-agent",
-    "square-asphalt-1x1-agent-1",
-    "square-asphalt-1x1-agent-2",
-    "square-asphalt-1x1-agent-3",
-    "square-asphalt-1x1-agent-4",
-    "square-asphalt-1x1-agent-5",
-    "car-10-single-agent",
-    "car-10-single-agent-1",
-    "car-10-single-agent-2",
-    "car-10-single-agent-3",
-    "car-10-single-agent-4",
-    "car-10-single-agent-5",
-    "car-10-single-agent-6",
-    "car-10-single-agent-7",
-    "taxi-single-agent",
-    "taxi-single-agent-1",
-    "taxi-single-agent-2",
-    "taxi-single-agent-3",
-    "taxi-single-agent-4",
-    "taxi-single-agent-5",
-    "taxi-single-agent-6",
-    "taxi-single-agent-7",
-    "street-lamp-1-agent-1",
-    "street-lamp-1-agent-2",
-    "street-lamp-1-agent-3",
-    "tree-1-street-agent",
-    "tree-3-street-agent",
-    "tree-1-street-agent-1",
-    "tree-3-street-agent-1",
-    "tree-1-street-agent-2",
-    "tree-3-street-agent-2",
-    "tree-1-street-agent-3",
-    "tree-3-street-agent-3",
-    "square-sidewalk-1x1-agent",
-    "road-1-agent-49",
-    "road-1-agent-51",
-    "road-1-agent-52",
-    "road-2-agent-21",
-    "road-2-agent-22",
-    "road-2-agent-23",
-    "road-2-agent-24",
-    "road-2-agent-25",
-    "road-2-agent-26",
-    "road-2-agent-27",
-    "road-2-agent-28",
-    "road-2-agent-29",
-    "road-1-agent-70",
-    "road-1-agent-71",
-    "road-1-agent-128",
-    "road-2-agent-51",
-    "road-2-agent-52",
-    "road-2-agent-60",
-    "road-2-agent-61",
-    "road-2-agent-62",
-    "road-2-agent-63",
-    "road-1-agent-139",
-    "road-2-agent-64",
-    "road-2-agent-65",
-    "road-2-agent-66",
-    "road-2-agent-67",
-    "road-2-agent-68",
-    "road-1-agent-140",
-    "road-2-agent-78",
-    "road-2-agent-79",
-    "road-2-agent-80",
-    "road-2-agent-81",
-    "road-2-agent-82",
-    "road-2-agent-83",
-    "road-2-agent-84",
-    "road-2-agent-85",
-    "road-2-agent-86",
-    "road-2-agent-87",
-    "road-2-agent-88",
-    "road-2-agent-89",
-    "road-2-agent-90",
-    "road-2-agent-91",
-    "road-2-agent-92",
-    "road-2-agent-93",
-    "road-2-agent-94",
-    "road-2-agent-95",
-    "road-2-agent-96",
-    "road-2-agent-97",
-    "road-1-agent-50",
-    "road-2-agent-53",
-    "road-2-agent-54",
-    "road-2-agent-55",
-    "road-2-agent-56",
-    "road-2-agent-57",
-    "road-2-agent-58",
-    "road-2-agent-59",
-    "road-2-agent-69",
-    "road-2-agent-70",
-    "road-2-agent-71",
-    "road-2-agent-72",
-    "road-2-agent-73",
-    "road-2-agent-74",
-    "road-2-agent-75",
-    "road-2-agent-76",
-    "road-2-agent-77",
-    "square-asphalt-1x1-agent-12",
-    "square-asphalt-1x1-agent-13",
-    "square-asphalt-1x1-agent-14",
-    "square-asphalt-1x1-agent-21",
-    "square-asphalt-1x1-agent-23",
-    "square-asphalt-1x1-agent-24",
-    "square-asphalt-1x1-agent-25",
-    "square-asphalt-1x1-agent-30",
-    "square-asphalt-1x1-agent-34",
-    "square-asphalt-1x1-agent-35",
-    "square-asphalt-1x1-agent-40",
-    "square-asphalt-1x1-agent-43",
-    "square-asphalt-1x1-agent-44",
-    "square-asphalt-1x1-agent-50",
-    "square-asphalt-1x1-agent-53",
-    "square-asphalt-1x1-agent-60",
-    "square-asphalt-1x1-agent-64",
-    "square-asphalt-1x1-agent-71",
     "airp-hangar-agent",
     "airp-build-2-agent",
     "airp-build-1-agent",
@@ -1673,10 +1472,6 @@
     "plane-2-agent",
     "airp-lights-3-agent",
     "airp-lights-3-agent-1",
-    "square-asphalt-1x1-agent-80",
-    "lamp-fix-area-city-n-20-0",
-    "lamp-fix-area-city-n-21-0",
-    "lamp-fix-area-city-n-22-0",
     "terrain-aefa5dc9-2504-4ced-a9e0-f59400946948",
     "terrain-0a59f533-fc15-4aa6-94ab-e68be1bee0c7",
     "terrain-6a9e8802-06f0-4064-aff0-9679ccfb1cf8",
@@ -661468,150 +661263,6 @@
                       ]
                     },
                     "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 1",
-                    "transform": {
-                      "position": [
-                        -323.95,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-1",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 2",
-                    "transform": {
-                      "position": [
-                        -320.25,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-2",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 3",
-                    "transform": {
-                      "position": [
-                        -316.55,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-3",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 4",
-                    "transform": {
-                      "position": [
-                        -312.85,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-4",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 5",
-                    "transform": {
-                      "position": [
-                        -309.15,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-5",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 6",
-                    "transform": {
-                      "position": [
-                        -305.45,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-6",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 7",
-                    "transform": {
-                      "position": [
-                        -301.75,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "taxi-single-agent-7",
-                    "ref": "models/taxi-single",
-                    "name": "停车排B 出租车 8",
-                    "transform": {
-                      "position": [
-                        -298.05,
-                        -0.2,
-                        -62
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
                   }
                 ]
               },
@@ -661851,150 +661502,6 @@
                         1,
                         1,
                         1
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 1",
-                    "transform": {
-                      "position": [
-                        -323.95,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-1",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 2",
-                    "transform": {
-                      "position": [
-                        -320.25,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-2",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 3",
-                    "transform": {
-                      "position": [
-                        -316.55,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-3",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 4",
-                    "transform": {
-                      "position": [
-                        -312.85,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-4",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 5",
-                    "transform": {
-                      "position": [
-                        -309.15,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-5",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 6",
-                    "transform": {
-                      "position": [
-                        -305.45,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-6",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 7",
-                    "transform": {
-                      "position": [
-                        -301.75,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
-                      ]
-                    },
-                    "klass": "vehicle"
-                  },
-                  {
-                    "id": "car-10-single-agent-7",
-                    "ref": "models/car-10-single",
-                    "name": "停车排A 8",
-                    "transform": {
-                      "position": [
-                        -298.05,
-                        -0.2,
-                        -45
-                      ],
-                      "rotation": [
-                        0,
-                        180,
-                        0
                       ]
                     },
                     "klass": "vehicle"
@@ -662341,29 +661848,6 @@
                         1,
                         1,
                         1
-                      ]
-                    },
-                    "klass": "sidewalk"
-                  },
-                  {
-                    "id": "square-sidewalk-1x1-agent",
-                    "ref": "models/square-sidewalk-1x1",
-                    "name": "前区连接步道",
-                    "transform": {
-                      "position": [
-                        -265.8,
-                        -0.04,
-                        -48
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        6.8,
-                        1,
-                        1.4
                       ]
                     },
                     "klass": "sidewalk"
@@ -663684,144 +663168,6 @@
                       ]
                     },
                     "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "前区铺装 1-1",
-                    "transform": {
-                      "position": [
-                        -329.0333,
-                        -0.1,
-                        -75.525
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        3.58667,
-                        1,
-                        4.99
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-1",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "前区铺装 2-1",
-                    "transform": {
-                      "position": [
-                        -311,
-                        -0.1,
-                        -75.525
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        3.58667,
-                        1,
-                        4.99
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-2",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "前区铺装 3-1",
-                    "transform": {
-                      "position": [
-                        -292.9667,
-                        -0.1,
-                        -75.525
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        3.58667,
-                        1,
-                        4.99
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-3",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "前区铺装 1-2",
-                    "transform": {
-                      "position": [
-                        -329.0333,
-                        -0.1,
-                        -50.475
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        3.58667,
-                        1,
-                        4.99
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-4",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "前区铺装 2-2",
-                    "transform": {
-                      "position": [
-                        -311,
-                        -0.1,
-                        -50.475
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        3.58667,
-                        1,
-                        4.99
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-5",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "前区铺装 3-2",
-                    "transform": {
-                      "position": [
-                        -292.9667,
-                        -0.1,
-                        -50.475
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        3.58667,
-                        1,
-                        4.99
-                      ]
-                    },
-                    "klass": "road"
                   }
                 ]
               },
@@ -664115,60 +663461,6 @@
                       ]
                     },
                     "klass": "prop"
-                  },
-                  {
-                    "id": "street-lamp-1-agent-1",
-                    "ref": "models/street-lamp-1",
-                    "name": "前区路灯 北1",
-                    "transform": {
-                      "position": [
-                        -330,
-                        -0.2,
-                        -35.6
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "street-lamp-1-agent-2",
-                    "ref": "models/street-lamp-1",
-                    "name": "前区路灯 北2",
-                    "transform": {
-                      "position": [
-                        -311,
-                        -0.2,
-                        -35.6
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "street-lamp-1-agent-3",
-                    "ref": "models/street-lamp-1",
-                    "name": "前区路灯 北3",
-                    "transform": {
-                      "position": [
-                        -292,
-                        -0.2,
-                        -35.6
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ]
-                    },
-                    "klass": "prop"
                   }
                 ]
               }
@@ -664181,152 +663473,7 @@
               {
                 "id": "area-city-c-b-green-g00",
                 "name": "乔木",
-                "objects": [
-                  {
-                    "id": "tree-1-street-agent",
-                    "ref": "models/tree-1-street",
-                    "name": "行道树 1",
-                    "transform": {
-                      "position": [
-                        -334.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-3-street-agent",
-                    "ref": "models/tree-3-street",
-                    "name": "行道树 2",
-                    "transform": {
-                      "position": [
-                        -327.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-1-street-agent-1",
-                    "ref": "models/tree-1-street",
-                    "name": "行道树 3",
-                    "transform": {
-                      "position": [
-                        -320.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-3-street-agent-1",
-                    "ref": "models/tree-3-street",
-                    "name": "行道树 4",
-                    "transform": {
-                      "position": [
-                        -313.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-1-street-agent-2",
-                    "ref": "models/tree-1-street",
-                    "name": "行道树 5",
-                    "transform": {
-                      "position": [
-                        -306.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-3-street-agent-2",
-                    "ref": "models/tree-3-street",
-                    "name": "行道树 6",
-                    "transform": {
-                      "position": [
-                        -299.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-1-street-agent-3",
-                    "ref": "models/tree-1-street",
-                    "name": "行道树 7",
-                    "transform": {
-                      "position": [
-                        -292.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-3-street-agent-3",
-                    "ref": "models/tree-3-street",
-                    "name": "行道树 8",
-                    "transform": {
-                      "position": [
-                        -285.5,
-                        -0.2,
-                        -91
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ]
-                    },
-                    "klass": "veg"
-                  }
-                ]
+                "objects": []
               }
             ]
           }
@@ -664483,121 +663630,6 @@
                     "klass": "building"
                   },
                   {
-                    "id": "building-d-1-1",
-                    "ref": "models/building-d-1",
-                    "name": "building d 1",
-                    "transform": {
-                      "position": [
-                        -335,
-                        0,
-                        350
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-d-2-1",
-                    "ref": "models/building-d-2",
-                    "name": "building d 2",
-                    "transform": {
-                      "position": [
-                        -334,
-                        0,
-                        371
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-d-3-1",
-                    "ref": "models/building-d-3",
-                    "name": "building d 3",
-                    "transform": {
-                      "position": [
-                        -328.6,
-                        -3.3e-7,
-                        392.09999857
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-e-1-1",
-                    "ref": "models/building-e-1",
-                    "name": "building e 1",
-                    "transform": {
-                      "position": [
-                        -325,
-                        -0.02639497,
-                        417
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-e-2-1",
-                    "ref": "models/building-e-2",
-                    "name": "building e 2",
-                    "transform": {
-                      "position": [
-                        -317,
-                        -0.02639497,
-                        440.99999976
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
                     "id": "building-e-2-2",
                     "ref": "models/building-e-2",
                     "name": "building e 2 (1)",
@@ -664644,29 +663676,6 @@
                     "klass": "building"
                   },
                   {
-                    "id": "building-e-3-1",
-                    "ref": "models/building-e-3",
-                    "name": "building e 3",
-                    "transform": {
-                      "position": [
-                        -337,
-                        -0.02639497,
-                        471
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
                     "id": "building-e-3-2",
                     "ref": "models/building-e-3",
                     "name": "building e 3",
@@ -664675,29 +663684,6 @@
                         34.92,
                         -0.02639497,
                         76.1
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-e-4-1",
-                    "ref": "models/building-e-4",
-                    "name": "building e 4",
-                    "transform": {
-                      "position": [
-                        -340,
-                        -0.02639497,
-                        447
                       ],
                       "rotation": [
                         -0.0000025,
@@ -665927,52 +664913,6 @@
                         1.00000012,
                         1,
                         1.00000012
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-l-3-2",
-                    "ref": "models/building-l-3",
-                    "name": "building l 3",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.2,
-                        190
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-l-8-2",
-                    "ref": "models/building-l-8",
-                    "name": "building l 8",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.2,
-                        210
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
                       ]
                     },
                     "klass": "building"
@@ -670903,98 +669843,6 @@
                     "klass": "prop"
                   },
                   {
-                    "id": "umbrella-3-1",
-                    "ref": "models/umbrella-3",
-                    "name": "umbrella 3",
-                    "transform": {
-                      "position": [
-                        -326.21,
-                        -5e-8,
-                        175.15
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "umbrella-2-1",
-                    "ref": "models/umbrella-2",
-                    "name": "umbrella 2",
-                    "transform": {
-                      "position": [
-                        -319.56,
-                        -5e-8,
-                        171.94
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "umbrella-1-1",
-                    "ref": "models/umbrella-1",
-                    "name": "umbrella 1",
-                    "transform": {
-                      "position": [
-                        -319.78,
-                        -5e-8,
-                        178.06
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "bin-1",
-                    "ref": "models/bin",
-                    "name": "bin",
-                    "transform": {
-                      "position": [
-                        -314.571075,
-                        0,
-                        167.95527695
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
                     "id": "bin-2",
                     "ref": "models/bin",
                     "name": "bin",
@@ -671294,29 +670142,6 @@
                     "klass": "prop"
                   },
                   {
-                    "id": "arch-1-1",
-                    "ref": "models/arch-1",
-                    "name": "arch 1",
-                    "transform": {
-                      "position": [
-                        -315.61642518,
-                        -4e-7,
-                        131.23211962
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
                     "id": "arch-1-2",
                     "ref": "models/arch-1",
                     "name": "arch 1",
@@ -671340,52 +670165,6 @@
                     "klass": "prop"
                   },
                   {
-                    "id": "traffic-light-306-1",
-                    "ref": "models/traffic-light-306",
-                    "name": "traffic light 306",
-                    "transform": {
-                      "position": [
-                        -306.02763912,
-                        -2.3e-7,
-                        143.86302275
-                      ],
-                      "rotation": [
-                        -0.85744981,
-                        -89.99983264,
-                        -0.85744981
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "traffic-light-102-1",
-                    "ref": "models/traffic-light-102",
-                    "name": "traffic light 102",
-                    "transform": {
-                      "position": [
-                        -308.14587495,
-                        -5e-8,
-                        144.7537512
-                      ],
-                      "rotation": [
-                        -179.9999975,
-                        -0.00034151,
-                        -180
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
                     "id": "traffic-light-102-2",
                     "ref": "models/traffic-light-102",
                     "name": "traffic light 102",
@@ -671399,29 +670178,6 @@
                         -179.9999975,
                         -0.00034151,
                         -180
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "hydrant-1",
-                    "ref": "models/hydrant",
-                    "name": "hydrant",
-                    "transform": {
-                      "position": [
-                        -315.506531,
-                        -8e-8,
-                        166.274582
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
                       ],
                       "scale": [
                         1,
@@ -671524,52 +670280,6 @@
                     "klass": "prop"
                   },
                   {
-                    "id": "electric-pole-1",
-                    "ref": "models/electric-pole",
-                    "name": "electric pole",
-                    "transform": {
-                      "position": [
-                        -328.46524509,
-                        -0.04405988,
-                        120.58617436
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "old-antenna-1",
-                    "ref": "models/old-antenna",
-                    "name": "old antenna",
-                    "transform": {
-                      "position": [
-                        -320.45151293,
-                        0,
-                        157.8748398
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
                     "id": "old-antenna-2",
                     "ref": "models/old-antenna",
                     "name": "old antenna",
@@ -671588,29 +670298,6 @@
                         1.00000008,
                         1,
                         1.00000008
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "water-tank-1",
-                    "ref": "models/water-tank",
-                    "name": "water tank",
-                    "transform": {
-                      "position": [
-                        -322.34167333,
-                        -0.01739821,
-                        164.06999988
-                      ],
-                      "rotation": [
-                        0.0000025,
-                        0.00000137,
-                        -0.00000501
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
                       ]
                     },
                     "klass": "prop"
@@ -671657,121 +670344,6 @@
                         0.84,
                         0.84,
                         0.84
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "fence-tile-1",
-                    "ref": "models/fence-tile",
-                    "name": "fence tile",
-                    "transform": {
-                      "position": [
-                        -293.57,
-                        0,
-                        141.96
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "fence-pole-1",
-                    "ref": "models/fence-pole",
-                    "name": "fence pole",
-                    "transform": {
-                      "position": [
-                        -294.5,
-                        0,
-                        145.97
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "fence-wood-1-1",
-                    "ref": "models/fence-wood-1",
-                    "name": "fence wood 1",
-                    "transform": {
-                      "position": [
-                        -291.137,
-                        -1e-7,
-                        141.35852482
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "fence-wood-05-1",
-                    "ref": "models/fence-wood-05",
-                    "name": "fence wood 0.5",
-                    "transform": {
-                      "position": [
-                        -288.837,
-                        -5e-8,
-                        142.5458379
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "fence-wood-pole-1",
-                    "ref": "models/fence-wood-pole",
-                    "name": "fence wood pole",
-                    "transform": {
-                      "position": [
-                        -288.837,
-                        0,
-                        140.31000001
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
                       ]
                     },
                     "klass": "prop"
@@ -671845,29 +670417,6 @@
                 "id": "area-park-c-b-prop-g01",
                 "name": "长椅",
                 "objects": [
-                  {
-                    "id": "bench-2-1",
-                    "ref": "models/bench-2",
-                    "name": "bench 2",
-                    "transform": {
-                      "position": [
-                        -310.4521,
-                        0,
-                        161.05877706
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
                   {
                     "id": "bench-2-2",
                     "ref": "models/bench-2",
@@ -672273,29 +670822,6 @@
                         -0.85744981,
                         -89.99983264,
                         -0.85744981
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "bench-1-1",
-                    "ref": "models/bench-1",
-                    "name": "bench 1",
-                    "transform": {
-                      "position": [
-                        -312.96959899,
-                        -1e-8,
-                        158.72578438
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
                       ],
                       "scale": [
                         1,
@@ -672713,29 +671239,6 @@
                 "id": "area-park-c-b-prop-g02",
                 "name": "路灯",
                 "objects": [
-                  {
-                    "id": "street-lamp-2-1",
-                    "ref": "models/street-lamp-2",
-                    "name": "street lamp 2",
-                    "transform": {
-                      "position": [
-                        -311.89054797,
-                        -7e-8,
-                        150.45889308
-                      ],
-                      "rotation": [
-                        179.9999975,
-                        63.66949929,
-                        180
-                      ],
-                      "scale": [
-                        1.00000018,
-                        1,
-                        1.00000018
-                      ]
-                    },
-                    "klass": "prop"
-                  },
                   {
                     "id": "street-lamp-2-2",
                     "ref": "models/street-lamp-2",
@@ -673215,29 +671718,6 @@
                         1,
                         1,
                         1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "street-lamp-1-1",
-                    "ref": "models/street-lamp-1",
-                    "name": "street lamp 1",
-                    "transform": {
-                      "position": [
-                        -314.77557773,
-                        0,
-                        155.7300455
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        -75.0000371,
-                        0
-                      ],
-                      "scale": [
-                        1.00000011,
-                        1,
-                        1.00000011
                       ]
                     },
                     "klass": "prop"
@@ -675566,29 +674046,6 @@
                 "name": "广告牌",
                 "objects": [
                   {
-                    "id": "billboard-2-1",
-                    "ref": "models/billboard-2",
-                    "name": "billboard 2",
-                    "transform": {
-                      "position": [
-                        -326.26928392,
-                        0,
-                        141.055267
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0.00000171,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
                     "id": "billboard-2-2",
                     "ref": "models/billboard-2",
                     "name": "billboard 2",
@@ -675625,29 +674082,6 @@
                         -0.0000025,
                         0.00000171,
                         0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "billboard-1-1",
-                    "ref": "models/billboard-1",
-                    "name": "billboard 1",
-                    "transform": {
-                      "position": [
-                        -329.71286612,
-                        0,
-                        150.49999995
-                      ],
-                      "rotation": [
-                        0,
-                        0.00011099,
-                        -0.0000025
                       ],
                       "scale": [
                         1,
@@ -675738,29 +674172,6 @@
                 "id": "area-park-c-b-road-g00",
                 "name": "人行道",
                 "objects": [
-                  {
-                    "id": "square-sidewalk-1x1-1",
-                    "ref": "models/square-sidewalk-1x1",
-                    "name": "square sidewalk 1x1",
-                    "transform": {
-                      "position": [
-                        -325.70000462,
-                        -0.04,
-                        193.8999896
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        19.361021,
-                        1,
-                        43.6329041
-                      ]
-                    },
-                    "klass": "sidewalk"
-                  },
                   {
                     "id": "square-sidewalk-1x1-3",
                     "ref": "models/square-sidewalk-1x1",
@@ -679776,29 +678187,6 @@
                     "klass": "road"
                   },
                   {
-                    "id": "road-s-1",
-                    "ref": "models/road-s",
-                    "name": "road s",
-                    "transform": {
-                      "position": [
-                        -316.430817,
-                        -0.1,
-                        164.1736
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
                     "id": "road-s-2",
                     "ref": "models/road-s",
                     "name": "road s",
@@ -680157,236 +678545,6 @@
                         -6.8e-7,
                         0.00000501,
                         0.00000501
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-70",
-                    "ref": "models/road-1",
-                    "name": "B-road-101",
-                    "transform": {
-                      "position": [
-                        -337.5,
-                        -0.1,
-                        392.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-71",
-                    "ref": "models/road-1",
-                    "name": "B-road-102",
-                    "transform": {
-                      "position": [
-                        -337.5,
-                        -0.1,
-                        417.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-64",
-                    "ref": "models/road-2",
-                    "name": "B-road-205",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        462.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-78",
-                    "ref": "models/road-2",
-                    "name": "B-road-220",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        317.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-79",
-                    "ref": "models/road-2",
-                    "name": "B-road-221",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        342.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-80",
-                    "ref": "models/road-2",
-                    "name": "B-road-222",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        367.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-81",
-                    "ref": "models/road-2",
-                    "name": "B-road-223",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        392.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-82",
-                    "ref": "models/road-2",
-                    "name": "B-road-224",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        417.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-83",
-                    "ref": "models/road-2",
-                    "name": "B-road-225",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        442.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-84",
-                    "ref": "models/road-2",
-                    "name": "B-road-226",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        467.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
                       ],
                       "scale": [
                         1,
@@ -680834,29 +678992,6 @@
                 "name": "水面",
                 "objects": [
                   {
-                    "id": "square-water-river-1x1-1",
-                    "ref": "models/square-water-river-1x1",
-                    "name": "square water river 1x1",
-                    "transform": {
-                      "position": [
-                        -248.90000024,
-                        0.02,
-                        396.89999976
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "water"
-                  },
-                  {
                     "id": "square-water-river-1x1-2",
                     "ref": "models/square-water-river-1x1",
                     "name": "square water river 1x1 (1)",
@@ -681000,29 +679135,6 @@
                 "id": "area-park-c-b-green-g01",
                 "name": "河道",
                 "objects": [
-                  {
-                    "id": "river-side-25-1",
-                    "ref": "models/river-side-25",
-                    "name": "river side 2.5",
-                    "transform": {
-                      "position": [
-                        -274.54968427,
-                        -3.55282211,
-                        402.4999992
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "river"
-                  },
                   {
                     "id": "river-side-25-2",
                     "ref": "models/river-side-25",
@@ -681208,29 +679320,6 @@
                     "klass": "river"
                   },
                   {
-                    "id": "river-pipe-1",
-                    "ref": "models/river-pipe",
-                    "name": "river pipe",
-                    "transform": {
-                      "position": [
-                        -254.29999998,
-                        -0.80000035,
-                        400.99999806
-                      ],
-                      "rotation": [
-                        0,
-                        0.00011099,
-                        -0.0000025
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "river"
-                  },
-                  {
                     "id": "river-pipe-2",
                     "ref": "models/river-pipe",
                     "name": "river pipe",
@@ -681346,29 +679435,6 @@
                     "klass": "river"
                   },
                   {
-                    "id": "river-corner-out-1",
-                    "ref": "models/river-corner-out",
-                    "name": "river corner out",
-                    "transform": {
-                      "position": [
-                        -260.14960586,
-                        -3.5528229,
-                        407.25001417
-                      ],
-                      "rotation": [
-                        -0.9770723,
-                        -89.99985313,
-                        -0.9770723
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
-                      ]
-                    },
-                    "klass": "river"
-                  },
-                  {
                     "id": "river-corner-out-2",
                     "ref": "models/river-corner-out",
                     "name": "river corner out (1)",
@@ -681451,29 +679517,6 @@
                         -0.0000025,
                         0.00058569,
                         0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "river"
-                  },
-                  {
-                    "id": "river-corner-in-1",
-                    "ref": "models/river-corner-in",
-                    "name": "river corner in",
-                    "transform": {
-                      "position": [
-                        -261.80000016,
-                        -3.55282331,
-                        395.20003886
-                      ],
-                      "rotation": [
-                        -0.85744981,
-                        -89.99983264,
-                        -0.85744981
                       ],
                       "scale": [
                         1,
@@ -682226,29 +680269,6 @@
                 "name": "草地",
                 "objects": [
                   {
-                    "id": "square-park-grass-1x1-1",
-                    "ref": "models/square-park-grass-1x1",
-                    "name": "square park grass 1x1",
-                    "transform": {
-                      "position": [
-                        -295.32510024,
-                        0.02,
-                        112.64247876
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "grass"
-                  },
-                  {
                     "id": "square-park-grass-1x1-2",
                     "ref": "models/square-park-grass-1x1",
                     "name": "square park grass 1x1 (1)",
@@ -682845,29 +680865,6 @@
                       ]
                     },
                     "klass": "grass"
-                  },
-                  {
-                    "id": "square-park-grass-1x1-b-1",
-                    "ref": "models/square-park-grass-1x1-b",
-                    "name": "square park grass 1x1 B",
-                    "transform": {
-                      "position": [
-                        -295.27000024,
-                        0.02,
-                        106.84999976
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "grass"
                   }
                 ]
               },
@@ -682875,29 +680872,6 @@
                 "id": "area-park-c-b-green-g03",
                 "name": "公园",
                 "objects": [
-                  {
-                    "id": "park-corner-out-1",
-                    "ref": "models/park-corner-out",
-                    "name": "park corner out",
-                    "transform": {
-                      "position": [
-                        -295.767639,
-                        0.02,
-                        119.50758388
-                      ],
-                      "rotation": [
-                        0,
-                        -89.99999276,
-                        0
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
-                      ]
-                    },
-                    "klass": "park"
-                  },
                   {
                     "id": "park-corner-out-2",
                     "ref": "models/park-corner-out",
@@ -682986,29 +680960,6 @@
                         1,
                         1,
                         1
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
-                    "id": "park-corner-out-smot-1",
-                    "ref": "models/park-corner-out-smot",
-                    "name": "park corner out smot",
-                    "transform": {
-                      "position": [
-                        -291.592041,
-                        0.02,
-                        133.24195888
-                      ],
-                      "rotation": [
-                        0,
-                        -89.99999276,
-                        0
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
                       ]
                     },
                     "klass": "park"
@@ -683280,29 +681231,6 @@
                         -179.9999975,
                         0.00115942,
                         180
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
-                    "id": "park-direct-1",
-                    "ref": "models/park-direct",
-                    "name": "park direct",
-                    "transform": {
-                      "position": [
-                        -292.79565424,
-                        0.02,
-                        126.73896776
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
                       ],
                       "scale": [
                         1,
@@ -685107,29 +683035,6 @@
                     "klass": "park"
                   },
                   {
-                    "id": "park-corner-in-smot-1",
-                    "ref": "models/park-corner-in-smot",
-                    "name": "park corner in smot",
-                    "transform": {
-                      "position": [
-                        -297.96,
-                        0.02,
-                        132.51000012
-                      ],
-                      "rotation": [
-                        0,
-                        -89.99999276,
-                        0
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
                     "id": "park-corner-in-smot-2",
                     "ref": "models/park-corner-in-smot",
                     "name": "park corner in smot",
@@ -685493,29 +683398,6 @@
                         1.0000006,
                         1,
                         1.0000006
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
-                    "id": "park-corner-in-1",
-                    "ref": "models/park-corner-in",
-                    "name": "park corner in",
-                    "transform": {
-                      "position": [
-                        -297.972931,
-                        0.02,
-                        127.02899212
-                      ],
-                      "rotation": [
-                        0,
-                        -89.99999276,
-                        0
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
                       ]
                     },
                     "klass": "park"
@@ -687361,29 +685243,6 @@
                     "klass": "park"
                   },
                   {
-                    "id": "park-direct-water-1",
-                    "ref": "models/park-direct-water",
-                    "name": "park direct water",
-                    "transform": {
-                      "position": [
-                        -287.18000024,
-                        0.02,
-                        127.68999976
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
                     "id": "park-direct-water-2",
                     "ref": "models/park-direct-water",
                     "name": "park direct water",
@@ -687476,29 +685335,6 @@
                     "klass": "park"
                   },
                   {
-                    "id": "park-corner-out-water-smot-1",
-                    "ref": "models/park-corner-out-water-smot",
-                    "name": "park corner out water smot",
-                    "transform": {
-                      "position": [
-                        -287.69,
-                        0.02,
-                        120.98999988
-                      ],
-                      "rotation": [
-                        0,
-                        -89.99999276,
-                        0
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
                     "id": "park-corner-out-water-smot-2",
                     "ref": "models/park-corner-out-water-smot",
                     "name": "park corner out water smot",
@@ -687540,29 +685376,6 @@
                         1,
                         1,
                         1
-                      ]
-                    },
-                    "klass": "park"
-                  },
-                  {
-                    "id": "park-corner-in-water-1",
-                    "ref": "models/park-corner-in-water",
-                    "name": "park corner in water",
-                    "transform": {
-                      "position": [
-                        -288.45224,
-                        0.02,
-                        114.49762712
-                      ],
-                      "rotation": [
-                        0,
-                        -89.99999276,
-                        0
-                      ],
-                      "scale": [
-                        1.00000012,
-                        1,
-                        1.00000012
                       ]
                     },
                     "klass": "park"
@@ -687803,52 +685616,6 @@
                 "id": "area-park-c-b-green-g04",
                 "name": "乔木",
                 "objects": [
-                  {
-                    "id": "tree-4-street-1",
-                    "ref": "models/tree-4-street",
-                    "name": "tree 4 street",
-                    "transform": {
-                      "position": [
-                        -304.93958458,
-                        -2e-8,
-                        117.71855194
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-3-street-1",
-                    "ref": "models/tree-3-street",
-                    "name": "tree 3 street",
-                    "transform": {
-                      "position": [
-                        -304.25832741,
-                        -2e-8,
-                        121.62144503
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "veg"
-                  },
                   {
                     "id": "tree-3-street-2",
                     "ref": "models/tree-3-street",
@@ -688770,29 +686537,6 @@
                     "klass": "veg"
                   },
                   {
-                    "id": "tree-2-street-1",
-                    "ref": "models/tree-2-street",
-                    "name": "tree 2 street",
-                    "transform": {
-                      "position": [
-                        -304.010008,
-                        -3e-8,
-                        125.34195186
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
                     "id": "tree-2-street-2",
                     "ref": "models/tree-2-street",
                     "name": "tree 2 street",
@@ -688893,29 +686637,6 @@
                         98.785814,
                         -3e-8,
                         271.58303286
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "tree-1-street-1",
-                    "ref": "models/tree-1-street",
-                    "name": "tree 1 street",
-                    "transform": {
-                      "position": [
-                        -303.4902497,
-                        -2e-8,
-                        129.60850949
                       ],
                       "rotation": [
                         -0.0000025,
@@ -691605,29 +689326,6 @@
                 "name": "花坛",
                 "objects": [
                   {
-                    "id": "flowerbed-2-1",
-                    "ref": "models/flowerbed-2",
-                    "name": "flowerbed 2",
-                    "transform": {
-                      "position": [
-                        -302.74440012,
-                        -2.1e-7,
-                        141.934311
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
                     "id": "flowerbed-2-2",
                     "ref": "models/flowerbed-2",
                     "name": "flowerbed 2 (1)",
@@ -692027,29 +689725,6 @@
                         132.09999988,
                         -2.1e-7,
                         444.11
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "veg"
-                  },
-                  {
-                    "id": "flowerbed-1-1",
-                    "ref": "models/flowerbed-1",
-                    "name": "flowerbed 1",
-                    "transform": {
-                      "position": [
-                        -307.93606612,
-                        -1.1e-7,
-                        135.579315
                       ],
                       "rotation": [
                         -0.0000025,
@@ -692587,123 +690262,7 @@
               {
                 "id": "area-city-n-b-building-g00",
                 "name": "建筑",
-                "objects": [
-                  {
-                    "id": "building-f-2-1",
-                    "ref": "models/building-f-2",
-                    "name": "building f 2",
-                    "transform": {
-                      "position": [
-                        -330.94232941,
-                        -0.00337462,
-                        586.06778669
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-g-3-1",
-                    "ref": "models/building-g-3",
-                    "name": "building g 3",
-                    "transform": {
-                      "position": [
-                        -332.50292182,
-                        -0.02619543,
-                        501.98622561
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-h-3-1",
-                    "ref": "models/building-h-3",
-                    "name": "building h 3",
-                    "transform": {
-                      "position": [
-                        -323.98101139,
-                        -0.00367003,
-                        535.98995781
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-k-1-1",
-                    "ref": "models/building-k-1",
-                    "name": "building k 1",
-                    "transform": {
-                      "position": [
-                        -336,
-                        -0.02619481,
-                        640
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  },
-                  {
-                    "id": "building-k-2-1",
-                    "ref": "models/building-k-2",
-                    "name": "building k 2",
-                    "transform": {
-                      "position": [
-                        -335,
-                        -0.02619391,
-                        702
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "building"
-                  }
-                ]
+                "objects": []
               }
             ]
           },
@@ -692823,31 +690382,7 @@
               {
                 "id": "area-city-n-b-vehicle-g03",
                 "name": "车辆",
-                "objects": [
-                  {
-                    "id": "c123-1",
-                    "ref": "models/c123",
-                    "name": "c123",
-                    "transform": {
-                      "position": [
-                        -267.40999924,
-                        0.00736184,
-                        942.20000048
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "vehicle"
-                  }
-                ]
+                "objects": []
               }
             ]
           },
@@ -692858,295 +690393,17 @@
               {
                 "id": "area-city-n-b-road-g00",
                 "name": "人行道",
-                "objects": [
-                  {
-                    "id": "square-sidewalk-1x1-2",
-                    "ref": "models/square-sidewalk-1x1",
-                    "name": "square sidewalk 1x1 (1)",
-                    "transform": {
-                      "position": [
-                        -134.40001,
-                        -0.04,
-                        890.99999113
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        41.95621,
-                        1,
-                        37.1880379
-                      ]
-                    },
-                    "klass": "sidewalk"
-                  }
-                ]
+                "objects": []
               },
               {
                 "id": "area-city-n-b-road-g01",
                 "name": "停车场",
-                "objects": [
-                  {
-                    "id": "road-1-parking-1",
-                    "ref": "models/road-1-parking",
-                    "name": "road 1 parking",
-                    "transform": {
-                      "position": [
-                        -241.59999808,
-                        -0.1,
-                        701.8
-                      ],
-                      "rotation": [
-                        -0.85744985,
-                        89.99983264,
-                        0.85744985
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "parking"
-                  }
-                ]
+                "objects": []
               },
               {
                 "id": "area-city-n-b-road-g02",
                 "name": "道路",
                 "objects": [
-                  {
-                    "id": "road-1-lane-corner-out-1",
-                    "ref": "models/road-1-lane-corner-out",
-                    "name": "road 1 lane corner out",
-                    "transform": {
-                      "position": [
-                        -240.10000095,
-                        -0.1,
-                        662.4000012
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-lane-branch-mark-1",
-                    "ref": "models/road-1-lane-branch-mark",
-                    "name": "road 1 lane branch mark",
-                    "transform": {
-                      "position": [
-                        -255.4,
-                        -0.1,
-                        668.10000001
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-1",
-                    "ref": "models/road-1",
-                    "name": "road 1",
-                    "transform": {
-                      "position": [
-                        -250.5,
-                        -0.1,
-                        623.79999905
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-1",
-                    "ref": "models/road-2",
-                    "name": "road 2",
-                    "transform": {
-                      "position": [
-                        -219.70000048,
-                        -0.1,
-                        618.59999905
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-3-1",
-                    "ref": "models/road-3",
-                    "name": "road 3",
-                    "transform": {
-                      "position": [
-                        -220.90000048,
-                        -0.1,
-                        601.39999905
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-cross-1",
-                    "ref": "models/road-cross",
-                    "name": "road cross",
-                    "transform": {
-                      "position": [
-                        -219.2,
-                        -0.1,
-                        584.99999905
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-branch-corner-in-26-tris-1",
-                    "ref": "models/road-branch-corner-in-26-tris",
-                    "name": "road branch corner in 26 tris",
-                    "transform": {
-                      "position": [
-                        -223.05000024,
-                        -0.1,
-                        570.7499457
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-side-l-1",
-                    "ref": "models/road-1-side-l",
-                    "name": "road 1 side L",
-                    "transform": {
-                      "position": [
-                        -221.80000596,
-                        -0.1,
-                        558.60000001
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-branch-corner-out-26-tris-1",
-                    "ref": "models/road-branch-corner-out-26-tris",
-                    "name": "road branch corner out 26 tris",
-                    "transform": {
-                      "position": [
-                        -223.04999849,
-                        -0.1,
-                        546.1500012
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-branch-corner-out-18-tris-1",
-                    "ref": "models/road-branch-corner-out-18-tris",
-                    "name": "road branch corner out 18 tris",
-                    "transform": {
-                      "position": [
-                        -222.34999849,
-                        -0.1,
-                        529.2500012
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
                   {
                     "id": "road-branch-corner-out-18-tris-2",
                     "ref": "models/road-branch-corner-out-18-tris",
@@ -693183,98 +690440,6 @@
                       "rotation": [
                         -0.0000025,
                         0.00000171,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-turn-1",
-                    "ref": "models/road-turn",
-                    "name": "road turn",
-                    "transform": {
-                      "position": [
-                        -250.89999237,
-                        -0.1,
-                        603.59999953
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-cross4-1",
-                    "ref": "models/road-cross4",
-                    "name": "road cross4",
-                    "transform": {
-                      "position": [
-                        -253.29999905,
-                        -0.1,
-                        567.79999905
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-cross3-1",
-                    "ref": "models/road-cross3",
-                    "name": "road cross3",
-                    "transform": {
-                      "position": [
-                        -254.49999809,
-                        -0.1,
-                        529.50002719
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-6-1",
-                    "ref": "models/road-6",
-                    "name": "road 6",
-                    "transform": {
-                      "position": [
-                        -256.59999952,
-                        -0.1,
-                        493.79999905
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
                         0
                       ],
                       "scale": [
@@ -693419,1708 +690584,6 @@
                         1.00000012,
                         1,
                         1.00000012
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-49",
-                    "ref": "models/road-1",
-                    "name": "B-road-071",
-                    "transform": {
-                      "position": [
-                        -332.5,
-                        -0.1,
-                        557.5
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-51",
-                    "ref": "models/road-1",
-                    "name": "B-road-073",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        567.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-52",
-                    "ref": "models/road-1",
-                    "name": "B-road-074",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        592.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-21",
-                    "ref": "models/road-2",
-                    "name": "B-road-075",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        617.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-22",
-                    "ref": "models/road-2",
-                    "name": "B-road-076",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        642.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-23",
-                    "ref": "models/road-2",
-                    "name": "B-road-077",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        667.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-24",
-                    "ref": "models/road-2",
-                    "name": "B-road-078",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        692.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-25",
-                    "ref": "models/road-2",
-                    "name": "B-road-079",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        717.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-26",
-                    "ref": "models/road-2",
-                    "name": "B-road-080",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        742.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-27",
-                    "ref": "models/road-2",
-                    "name": "B-road-081",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        767.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-28",
-                    "ref": "models/road-2",
-                    "name": "B-road-082",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        792.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-29",
-                    "ref": "models/road-2",
-                    "name": "B-road-083",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        817.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-128",
-                    "ref": "models/road-1",
-                    "name": "B-road-159",
-                    "transform": {
-                      "position": [
-                        -327.5,
-                        -0.1,
-                        832.5
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-51",
-                    "ref": "models/road-2",
-                    "name": "B-road-191",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        567.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-52",
-                    "ref": "models/road-2",
-                    "name": "B-road-192",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        592.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-60",
-                    "ref": "models/road-2",
-                    "name": "B-road-200",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        792.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-61",
-                    "ref": "models/road-2",
-                    "name": "B-road-201",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        817.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-62",
-                    "ref": "models/road-2",
-                    "name": "B-road-202",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        842.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-63",
-                    "ref": "models/road-2",
-                    "name": "B-road-203",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        867.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-139",
-                    "ref": "models/road-1",
-                    "name": "B-road-204",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        890
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        0.8,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-65",
-                    "ref": "models/road-2",
-                    "name": "B-road-206",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        487.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-66",
-                    "ref": "models/road-2",
-                    "name": "B-road-207",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        512.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-67",
-                    "ref": "models/road-2",
-                    "name": "B-road-208",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        537.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-68",
-                    "ref": "models/road-2",
-                    "name": "B-road-209",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        562.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-140",
-                    "ref": "models/road-1",
-                    "name": "B-road-219",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        807.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        0.6,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-85",
-                    "ref": "models/road-2",
-                    "name": "B-road-227",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        492.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-86",
-                    "ref": "models/road-2",
-                    "name": "B-road-228",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        517.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-87",
-                    "ref": "models/road-2",
-                    "name": "B-road-229",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        542.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-88",
-                    "ref": "models/road-2",
-                    "name": "B-road-230",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        567.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-89",
-                    "ref": "models/road-2",
-                    "name": "B-road-231",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        592.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-90",
-                    "ref": "models/road-2",
-                    "name": "B-road-232",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        617.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-91",
-                    "ref": "models/road-2",
-                    "name": "B-road-233",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        642.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-92",
-                    "ref": "models/road-2",
-                    "name": "B-road-234",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        667.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-93",
-                    "ref": "models/road-2",
-                    "name": "B-road-235",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        692.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-94",
-                    "ref": "models/road-2",
-                    "name": "B-road-236",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        717.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-95",
-                    "ref": "models/road-2",
-                    "name": "B-road-237",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        742.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-96",
-                    "ref": "models/road-2",
-                    "name": "B-road-238",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        767.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-97",
-                    "ref": "models/road-2",
-                    "name": "B-road-239",
-                    "transform": {
-                      "position": [
-                        -302.5,
-                        -0.1,
-                        792.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-1-agent-50",
-                    "ref": "models/road-1",
-                    "name": "B-road-072",
-                    "transform": {
-                      "position": [
-                        -317.5,
-                        -0.1,
-                        557.5
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        0.2,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-53",
-                    "ref": "models/road-2",
-                    "name": "B-road-193",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        617.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-54",
-                    "ref": "models/road-2",
-                    "name": "B-road-194",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        642.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-55",
-                    "ref": "models/road-2",
-                    "name": "B-road-195",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        667.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-56",
-                    "ref": "models/road-2",
-                    "name": "B-road-196",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        692.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-57",
-                    "ref": "models/road-2",
-                    "name": "B-road-197",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        717.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-58",
-                    "ref": "models/road-2",
-                    "name": "B-road-198",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        742.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-59",
-                    "ref": "models/road-2",
-                    "name": "B-road-199",
-                    "transform": {
-                      "position": [
-                        -312.5,
-                        -0.1,
-                        767.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-69",
-                    "ref": "models/road-2",
-                    "name": "B-road-210",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        587.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-70",
-                    "ref": "models/road-2",
-                    "name": "B-road-211",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        612.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-71",
-                    "ref": "models/road-2",
-                    "name": "B-road-212",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        637.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-72",
-                    "ref": "models/road-2",
-                    "name": "B-road-213",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        662.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-73",
-                    "ref": "models/road-2",
-                    "name": "B-road-214",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        687.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-74",
-                    "ref": "models/road-2",
-                    "name": "B-road-215",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        712.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-75",
-                    "ref": "models/road-2",
-                    "name": "B-road-216",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        737.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-76",
-                    "ref": "models/road-2",
-                    "name": "B-road-217",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        762.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "road-2-agent-77",
-                    "ref": "models/road-2",
-                    "name": "B-road-218",
-                    "transform": {
-                      "position": [
-                        -307.5,
-                        -0.1,
-                        787.5
-                      ],
-                      "rotation": [
-                        0,
-                        90,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-12",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -310,
-                        -0.1,
-                        910
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        6,
-                        1,
-                        2
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-13",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.1,
-                        940
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        2,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-14",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -315,
-                        -0.1,
-                        955
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        8
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-21",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -335,
-                        -0.1,
-                        980
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-23",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.1,
-                        970
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        2,
-                        1,
-                        2
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-24",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.1,
-                        1015
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        10,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-25",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -265,
-                        -0.1,
-                        1015
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-30",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -335,
-                        -0.1,
-                        1030
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-34",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.1,
-                        1065
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        10,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-35",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -265,
-                        -0.1,
-                        1065
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-40",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -335,
-                        -0.1,
-                        1080
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-43",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -300,
-                        -0.1,
-                        1110
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        10,
-                        1,
-                        8
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-44",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -265,
-                        -0.1,
-                        1110
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        8
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-50",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -335,
-                        -0.1,
-                        1130
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-53",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -310,
-                        -0.1,
-                        1155
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        6,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-60",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -275,
-                        -0.1,
-                        1185
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        8,
-                        1,
-                        10
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-64",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -310,
-                        -0.1,
-                        1202.5
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        6,
-                        1,
-                        9
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-71",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron",
-                    "transform": {
-                      "position": [
-                        -275,
-                        -0.1,
-                        1217.5
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        8,
-                        1,
-                        3
-                      ]
-                    },
-                    "klass": "road"
-                  },
-                  {
-                    "id": "square-asphalt-1x1-agent-80",
-                    "ref": "models/square-asphalt-1x1",
-                    "name": "cargo apron seam patch 07",
-                    "transform": {
-                      "position": [
-                        -315,
-                        -0.1,
-                        925
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        4,
-                        1,
-                        4
                       ]
                     },
                     "klass": "road"
@@ -695883,75 +691346,6 @@
                       ]
                     },
                     "klass": "prop"
-                  },
-                  {
-                    "id": "lamp-fix-area-city-n-20-0",
-                    "ref": "models/street-lamp-1",
-                    "name": "street lamp",
-                    "transform": {
-                      "position": [
-                        -332.5,
-                        -0.2,
-                        554.1
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "lamp-fix-area-city-n-21-0",
-                    "ref": "models/street-lamp-1",
-                    "name": "street lamp",
-                    "transform": {
-                      "position": [
-                        -250.5,
-                        -0.2,
-                        620.4
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
-                  },
-                  {
-                    "id": "lamp-fix-area-city-n-22-0",
-                    "ref": "models/street-lamp-1",
-                    "name": "street lamp",
-                    "transform": {
-                      "position": [
-                        -219.7,
-                        -0.2,
-                        615.2
-                      ],
-                      "rotation": [
-                        0,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "prop"
                   }
                 ]
               }
@@ -695964,123 +691358,7 @@
               {
                 "id": "area-city-n-b-airport-g00",
                 "name": "跑道",
-                "objects": [
-                  {
-                    "id": "runway-1-1",
-                    "ref": "models/runway-1",
-                    "name": "runway 1",
-                    "transform": {
-                      "position": [
-                        -269.4,
-                        -0.18400377,
-                        814.60000096
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "runway"
-                  },
-                  {
-                    "id": "runway-1b-1",
-                    "ref": "models/runway-1b",
-                    "name": "runway 1b",
-                    "transform": {
-                      "position": [
-                        -269.4,
-                        -0.18400025,
-                        876.30000001
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "runway"
-                  },
-                  {
-                    "id": "runway-1c-1",
-                    "ref": "models/runway-1c",
-                    "name": "runway 1c",
-                    "transform": {
-                      "position": [
-                        -269.4,
-                        -0.18400043,
-                        792.00000001
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "runway"
-                  },
-                  {
-                    "id": "runway-2-1",
-                    "ref": "models/runway-2",
-                    "name": "runway 2",
-                    "transform": {
-                      "position": [
-                        -269.4,
-                        -0.18400186,
-                        843.70000001
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "runway"
-                  },
-                  {
-                    "id": "runway-6-1",
-                    "ref": "models/runway-6",
-                    "name": "runway 6",
-                    "transform": {
-                      "position": [
-                        -267.9,
-                        0.00019697,
-                        938.69999619
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "runway"
-                  }
-                ]
+                "objects": []
               },
               {
                 "id": "area-city-n-b-airport-g01",
@@ -696090,77 +691368,7 @@
               {
                 "id": "area-city-n-b-airport-g02",
                 "name": "机场灯光",
-                "objects": [
-                  {
-                    "id": "airp-lights-2-1",
-                    "ref": "models/airp-lights-2",
-                    "name": "airp lights 2",
-                    "transform": {
-                      "position": [
-                        -303.8,
-                        -0.00554331,
-                        848.8
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "airport"
-                  },
-                  {
-                    "id": "airp-lights-1-1",
-                    "ref": "models/airp-lights-1",
-                    "name": "airp lights 1",
-                    "transform": {
-                      "position": [
-                        -303.27699718,
-                        -0.31117011,
-                        826.00000002
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        -0.00000171,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "airport"
-                  },
-                  {
-                    "id": "airp-lights-3-1",
-                    "ref": "models/airp-lights-3",
-                    "name": "airp lights 3",
-                    "transform": {
-                      "position": [
-                        -303.4,
-                        0.00020145,
-                        873.4
-                      ],
-                      "rotation": [
-                        -0.0000025,
-                        0,
-                        0
-                      ],
-                      "scale": [
-                        1,
-                        1,
-                        1
-                      ]
-                    },
-                    "klass": "airport"
-                  }
-                ]
+                "objects": []
               }
             ]
           }

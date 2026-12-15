@@ -89,6 +89,10 @@ async function jobs(scene = activeScene): Promise<Pending[]> {
   return all.sort((a, b) => a.baseRevision - b.baseRevision)
 }
 
+export function savedSceneHash(scene: string): string | null {
+  return scene === activeScene && !hasLocalChanges() ? activeHash || null : null
+}
+
 export function hasLocalChanges(): boolean {
   return staged.length > 0 || ready.length > 0 || sending !== null || editInteraction > 0
 }

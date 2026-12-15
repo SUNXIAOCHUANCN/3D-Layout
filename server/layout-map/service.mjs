@@ -11,7 +11,7 @@
  *   每个 session 完全独立：两个窗口各自开地图、各自飞行，互不踩。
  */
 
-import { randomBytes, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
@@ -126,6 +126,8 @@ function movePilot(original, input, aspect = PILOT_SIZE.width / PILOT_SIZE.heigh
 
 export class MapService {
   constructor(root, { timeout = 25000, leaseMs = 8000 } = {}) {
+    this.root = root
+    this.nodeFrames = new Map()
     this.directory = join(root, '.data', 'layout-map')
     mkdirSync(join(this.directory, 'frames'), { recursive: true })
     this.tokenPath = join(this.directory, 'control-token')
@@ -276,7 +278,7 @@ export class MapService {
     return catalog
   }
 
-  enqueue(camera, { kind = 'capture', width, height, point } = {}) {
+  enqueue(camera, { kind = 'capture', width, height, point, highlightIds } = {}) {
     assert(this.online(), 'RENDERER_OFFLINE', '请先打开 3D-Layout 页面', 503)
     const command = {
       commandId: id('cmd'),
@@ -286,6 +288,7 @@ export class MapService {
       width,
       height,
       ...(point ? { point } : {}),
+      ...(highlightIds ? { highlightIds } : {}),
     }
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -409,9 +412,68 @@ export class MapService {
     return { x: data.point[0], y: data.point[1], z: data.point[2], assetId: data.assetId ?? null, point: data.point, hit: true }
   }
 
+  async captureNode(args) {
+    const scene = this.renderer.scene
+    assert(typeof args.sceneId === 'string' && /^[\w-]+$/.test(args.sceneId) && scene.sceneId === args.sceneId,
+      'WRONG_SCENE', '请在 3D-Layout 打开请求的场景', 409)
+    const verifyFile = () => {
+      const raw = readFileSync(join(this.root, 'scenes', args.sceneId, 'scene.json'))
+      const revision = 'sha256:' + createHash('sha256').update(raw).digest('hex').slice(0, 16)
+      assert(scene.fileHash && args.revision === "sha256:" + scene.fileHash.slice(0, 16),
+        "SCENE_CHANGED", "请等待编辑器保存并载入当前场景版本", 409)
+      assert(args.revision === revision, 'SCENE_CHANGED', '场景文件已变化，请重新读取节点', 409)
+    }
+    verifyFile()
+    assert(Array.isArray(args.ids) && args.ids.length && args.ids.every(value => typeof value === 'string'),
+      'INVALID_ARGUMENT', '需要非空物件 ID 列表')
+    const wanted = new Set(args.ids)
+    const members = this.catalog().assets.filter(asset => wanted.has(asset.id))
+    assert(members.length === wanted.size, 'SCENE_CHANGED', '实时场景与节点成员不一致，请重新加载场景', 409)
+    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity]
+    for (const { bounds } of members) for (let axis = 0; axis < 3; axis++) {
+      min[axis] = Math.min(min[axis], bounds.min[axis])
+      max[axis] = Math.max(max[axis], bounds.max[axis])
+    }
+    const size = max.map((n, i) => n - min[i])
+    const target = max.map((n, i) => (n + min[i]) / 2)
+    const { preset = 'top', azimuth = 45, elevation = 50, zoom = 1, highlight = true } = args
+    assert(['top', 'perspective'].includes(preset) && [azimuth, elevation, zoom].every(Number.isFinite) &&
+      elevation >= -80 && elevation <= 89 && zoom >= 0.25 && zoom <= 4 && typeof highlight === 'boolean',
+    'INVALID_ARGUMENT', '相机参数无效')
+    const radius = Math.max(1, Math.hypot(...size) / 2)
+    const distance = radius * 3.6 / zoom
+    const angle = azimuth * Math.PI / 180, tilt = elevation * Math.PI / 180
+    const offset = preset === 'top'
+      ? [0, radius + 10, 0]
+      : [Math.sin(angle) * Math.cos(tilt), Math.sin(tilt), Math.cos(angle) * Math.cos(tilt)].map(n => n * distance)
+    const camera = {
+      projection: preset === 'top' ? 'orthographic' : 'perspective',
+      position: target.map((n, i) => n + offset[i]), target,
+      up: preset === 'top' ? [0, 0, -1] : [0, 1, 0],
+      near: 0.05, far: distance + radius * 30 + 1000,
+      ...(preset === 'top' ? { viewHeight: Math.max(2, size[0], size[2]) * 1.25 / zoom } : { fovDeg: 48 }),
+    }
+    const key = JSON.stringify([scene.sceneEpoch, scene.sceneRevision, args.revision, args.ids, camera, highlight])
+    let image = this.nodeFrames.get(key)
+    const cached = Boolean(image)
+    if (!image) {
+      const data = await this.enqueue(camera, { width: 640, height: 640, highlightIds: highlight ? args.ids : [] })
+      assert(this.renderer.scene.sceneEpoch === scene.sceneEpoch && this.renderer.scene.sceneRevision === scene.sceneRevision,
+        'SCENE_CHANGED', '拍摄期间场景发生变化', 409)
+      image = data?.image
+      assert(typeof image === 'string' && image.startsWith('data:image/jpeg;base64,') && image.length <= 40000,
+        'RENDER_FAILED', '截图缺失或超出图片预算', 502)
+      if (this.nodeFrames.size >= 24) this.nodeFrames.delete(this.nodeFrames.keys().next().value)
+      this.nodeFrames.set(key, image)
+    }
+    verifyFile()
+    return { camera, image, cached, sceneEpoch: scene.sceneEpoch, sceneRevision: scene.sceneRevision }
+  }
+
   // ── 操作 ──────────────────────────────────────────────────────
   async execute(sessionId, operation, args = {}) {
     assert(this.online(), 'RENDERER_OFFLINE', '请先打开 3D-Layout 页面', 503)
+    if (operation === 'node.capture') return this.captureNode(args)
     if (operation === 'map.open') {
       const session = this.openSession(sessionId, args.label)
       return this.captureMap(session)

@@ -96,5 +96,6 @@ export interface MapRenderCommand {
   camera: MapCameraState | PilotCameraState
   width: number
   height: number
+  highlightIds?: string[]
   point?: Vec2
 }

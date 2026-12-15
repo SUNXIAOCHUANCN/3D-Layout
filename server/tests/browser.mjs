@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { promisify } from 'node:util'
+import { spawn, execFile } from 'node:child_process'
 import { copyFileSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -92,6 +94,56 @@ async function testSceneLights(baseUrl) {
     })`)
     throw new Error(`${error.message} ${JSON.stringify(state)}`)
   })
+  const mapToken = readFileSync(join(root, '.data/layout-map/control-token'), 'utf8').trim()
+  const capture = async (preset) => {
+    const revision = 'sha256:' + createHash('sha256').update(readFileSync(sceneFile)).digest('hex').slice(0, 16)
+    const response = await fetch(baseUrl + '/api/layout-map/control', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + mapToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: 'node-browser-test', requestId: 'capture-' + preset + '-' + Date.now(),
+        operation: 'node.capture',
+        args: { sceneId: 'lighting-room', revision, ids: ['chair'], preset, highlight: true },
+      }),
+    })
+    return response.json()
+  }
+  const userCamera = await evaluate('JSON.stringify(__engine.readViewport())')
+  const topFrame = await until(async () => {
+    const result = await capture('top')
+    if (['RENDERER_OFFLINE', 'WRONG_SCENE', 'SCENE_CHANGED', 'INDEX_UNAVAILABLE'].includes(result.error?.code)) return false
+    assert.equal(result.ok, true, JSON.stringify(result.error))
+    return result.data
+  })
+  const sideFrame = await capture('perspective')
+  assert.equal(sideFrame.ok, true, JSON.stringify(sideFrame.error))
+  assert.match(topFrame.image, /^data:image\/jpeg;base64,\/9j\//)
+  assert.notEqual(topFrame.image, sideFrame.data.image)
+  assert.equal(await evaluate('JSON.stringify(__engine.readViewport())'), userCamera)
+  const mcp = await promisify(execFile)(process.env.PYTHON ?? 'python', ['-X', 'utf8', '-c', `
+import json, os, server
+store = server.scene_tree.Store(os.environ['SCENE_TREE_ROOT'])
+def call(name, args):
+    result = server.call_tool(store, {'name': name, 'arguments': args})
+    body = json.loads(result['content'][0]['text'])
+    assert not result['isError'], body
+    assert result['content'][1]['mimeType'] == 'image/jpeg'
+    assert result['content'][1]['data'].startswith('/9j/')
+    return body['data']
+before = call('camera_view', {'scene': 'lighting-room', 'leaf': 'chair', 'preset': 'top'})
+after = call('camera_adjust', {'cameraId': before['cameraId'], 'orbit': 30})
+assert before['camera']['projection'] == 'orthographic'
+assert after['camera']['projection'] == 'perspective'
+reset = call('camera_reset', {'cameraId': after['cameraId']})
+assert reset['preset'] == 'perspective'
+print('PASS: MCP returns JPEG and supports relative camera adjustment')
+`], {
+    cwd: resolve(source, '../plugins/scene-tree-market/scene-tree/mcp'),
+    env: { ...process.env, LAYOUT_URL: baseUrl, SCENE_TREE_ROOT: join(root, 'scenes') },
+    encoding: 'utf8', timeout: 35000,
+  })
+  console.log(mcp.stdout.trim())
+
   const click = label => evaluate(`[...document.querySelectorAll('.editor-panel button')].find(button => button.textContent.trim() === ${JSON.stringify(label)}).click()`)
   const inputNumber = async (selector, value) => {
     await evaluate(`(() => {

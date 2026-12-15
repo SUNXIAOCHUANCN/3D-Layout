@@ -14,6 +14,8 @@ export interface CaptureCamera {
 }
 
 export interface CaptureOptions {
+  highlightIds?: string[]
+  maxImageChars?: number
   /** Analysis maps can suppress glossy reflections without changing saved scene materials. */
   minRoughness?: number
   /** 编码格式：默认 png（无损，用于导出/展示）；给多模态模型看的截图用 jpeg 体积小一个数量级。 */
@@ -26,7 +28,18 @@ function encodeCapture(canvas: HTMLCanvasElement, options?: CaptureOptions): str
   if (options?.format !== 'jpeg') return canvas.toDataURL('image/png')
   const quality = options.quality ?? 0.85
   if (!Number.isFinite(quality) || quality < 0.1 || quality > 1) throw new Error('截图质量须为 0.1–1')
-  return canvas.toDataURL('image/jpeg', quality)
+  let image = canvas.toDataURL('image/jpeg', quality)
+  if (options.maxImageChars) {
+    while (image.length > options.maxImageChars && canvas.width > 96) {
+      const smaller = document.createElement('canvas')
+      smaller.width = Math.round(canvas.width * 0.75)
+      smaller.height = Math.round(canvas.height * 0.75)
+      smaller.getContext('2d')!.drawImage(canvas, 0, 0, smaller.width, smaller.height)
+      canvas = smaller
+      image = canvas.toDataURL('image/jpeg', quality)
+    }
+  }
+  return image
 }
 
 function makeCaptureCamera(spec: CaptureCamera, aspect: number): PerspectiveCamera | OrthographicCamera {
@@ -169,11 +182,30 @@ export const engine: EngineApi = {
     const hidden: Object3D[] = []
     const swapped: Array<{ mesh: Mesh; material: Material | Material[] }> = []
     const materials = new Map<Material, Material>()
+    const highlights = new Set(options?.highlightIds)
     try {
       scene.traverse(o => {
         if (o.userData?.editorHelper === true && o.visible) { o.visible = false; hidden.push(o) }
         const mesh = o as Mesh
-        if (minRoughness === undefined || !mesh.isMesh) return
+        if (!mesh.isMesh) return
+        if (highlights.size && highlights.has(findAssetId(mesh) ?? '')) {
+          const original = mesh.material
+          const tint = (material: Material) => {
+            let copy = materials.get(material)
+            if (!copy) {
+              const clone = material.clone() as MeshStandardMaterial
+              clone.color?.lerp(new Color('#00ddff'), 0.7)
+              clone.emissive?.set('#004c63')
+              materials.set(material, clone)
+              copy = clone
+            }
+            return copy
+          }
+          mesh.material = Array.isArray(original) ? original.map(tint) : tint(original)
+          swapped.push({ mesh, material: original })
+          return
+        }
+        if (minRoughness === undefined) return
         const stabilize = (material: Material): Material => {
           const standard = material as MeshStandardMaterial
           if (!standard.isMeshStandardMaterial || standard.roughness >= minRoughness) return material

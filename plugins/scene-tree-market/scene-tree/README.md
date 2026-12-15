@@ -1,7 +1,7 @@
 # scene-tree：3D-Layout 场景树检索
 
 给 ZCode 用的只读 MCP 工具组，按层级检索 3D-Layout 的嵌套场景文档：区域、街区、编组、物件。
-不经过 3D-Layout 运行时，直接读磁盘上的场景文件。
+结构查询直接读取磁盘上的场景文件。视觉工具连接本机 3D-Layout，由已打开目标场景的浏览器执行离屏渲染。
 
 ## 为什么要有它
 
@@ -36,6 +36,19 @@
 `exists`、`gt`、`gte`、`lt`、`lte`，条件之间是与的关系。字段可以用点号取嵌套的（`transform.position`），
 另有几个按所在位置得出的：`parent`、`area`、`block`、`group`、`path`，条件里直接写上级节点的 id。
 没有这个字段的记录只有 `exists` 能命中。
+
+## 节点视觉观察
+
+打开 3D-Layout 并切换到目标场景，等待场景保存完成。结构查询仍可离线使用。视觉调用由本机服务验证场景文件和渲染页面的版本。默认连接 `http://127.0.0.1:5173`，自定义端口时设置 `LAYOUT_URL`。插件从场景目录上一层的 `.data/layout-map/control-token` 读取本机凭据，也可指定 `LAYOUT_ROOT` 或 `LAYOUT_MAP_TOKEN`。
+
+| 工具 | 用法 |
+|---|---|
+| `camera_list` | 用 `node`、`leaf` 或 `selection` 查询默认视图和目标数量 |
+| `camera_view` / `camera_focus` | 自动取景并返回图片。可选 `preset: top / perspective` 和 `highlight: false` |
+| `camera_adjust` | 传上一帧的 `cameraId`，通过 `orbit`、`elevationDelta` 和 `zoom` 调整 |
+| `camera_reset` | 传 `cameraId`，恢复目标的默认取景 |
+
+例如用 `camera_view(scene="thecity-detail", node="<Group ID>")` 查看编组。若有遮挡，用 `camera_adjust(cameraId="…", orbit=45, elevationDelta=15)` 换角度。每次调整返回新的 `cameraId`。镜头保存在 MCP 进程内。视图调用返回原有文本协议和独立 JPEG 图片块，支持图片的 MCP 宿主可直接交给模型。场景保存版本变化后，重新定位节点即可观察新版本。
 
 ## 技能 scene-tree-disclosure
 
