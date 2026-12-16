@@ -1,7 +1,15 @@
 # scene-tree：3D-Layout 场景树检索
 
-给 ZCode 用的只读 MCP 工具组，按层级检索 3D-Layout 的嵌套场景文档：区域、街区、编组、物件。
+给 ZCode 用的 MCP 工具组，支持按层级检索 3D-Layout 的场景树、观察节点和编辑排列。
 结构查询直接读取磁盘上的场景文件。视觉工具连接本机 3D-Layout，由已打开目标场景的浏览器执行离屏渲染。
+
+## 等距排列
+
+1. 打开目标场景并等待保存。调用 `arrange`，传入 `scene`、`node` 或 `selection`、`axis`（`x` 或 `z`）和 `spacing`（中心距，单位米）。
+2. 检查候选坐标及 `unchecked` 字段。每次可排列 2 至 64 个普通物件，沿指定轴居中，保留各物件高度、朝向、缩放与语义归属。
+3. 调用 `transaction`，传入 `scene`、`planId` 和 `action: "commit"`。场景保存后可观察结果。若该操作仍是最后一笔编辑，可用同一计划 ID 和 `action: "undo"` 撤销。
+
+场景变化后需重新预览。编辑凭据默认读取 `.data/layout-map/edit-token`，也可通过 `LAYOUT_EDIT_TOKEN` 提供。
 
 ## 为什么要有它
 

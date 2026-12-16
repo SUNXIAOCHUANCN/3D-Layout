@@ -79,7 +79,7 @@ class Server(unittest.TestCase):
         listed = self.rpc("tools/list")["result"]["tools"]
         self.assertEqual([tool["name"] for tool in listed[:11]], list(scene_tree.TOOL_NAMES))
         self.assertEqual([tool["name"] for tool in listed[11:]], [
-            "camera_list", "camera_view", "camera_focus", "camera_adjust", "camera_reset"])
+            "camera_list", "camera_view", "camera_focus", "camera_adjust", "camera_reset", "arrange", "transaction"])
         for tool in listed:
             self.assertEqual(tool["inputSchema"]["type"], "object")
             self.assertEqual(tool["inputSchema"]["additionalProperties"], False)
@@ -89,7 +89,8 @@ class Server(unittest.TestCase):
         self.assertEqual(by_name["aggregate"]["required"], ["metric"])
         self.assertEqual(by_name["search"]["properties"]["filter"]["type"], "object")
         # 除了 query 都是只读的
-        self.assertTrue(all(tool["annotations"]["readOnlyHint"] for tool in listed if tool["name"] != "query"))
+        self.assertTrue(all(tool["annotations"]["readOnlyHint"] for tool in listed if tool["name"] not in ("query", "transaction")))
+        self.assertFalse(next(tool for tool in listed if tool["name"] == "transaction")["annotations"]["readOnlyHint"])
         self.assertNotIn("readOnlyHint", next(tool for tool in listed if tool["name"] == "query")["annotations"])
         self.assertEqual(self.rpc("ping")["result"], {})
 

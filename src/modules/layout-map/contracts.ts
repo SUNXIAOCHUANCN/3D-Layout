@@ -91,7 +91,8 @@ export interface MapFrame {
 
 export interface MapRenderCommand {
   commandId: string
-  kind: 'capture' | 'pick'
+  kind: 'capture' | 'pick' | 'edit'
+  edit?: import('../scene-tree/nodeEdit').NodeEdit
   scene: { sceneId: string; sceneEpoch: string; sceneRevision: number; bounds: SceneBounds }
   camera: MapCameraState | PilotCameraState
   width: number

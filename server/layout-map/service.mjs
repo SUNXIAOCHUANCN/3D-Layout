@@ -133,6 +133,9 @@ export class MapService {
     this.tokenPath = join(this.directory, 'control-token')
     if (!existsSync(this.tokenPath)) writeFileSync(this.tokenPath, randomBytes(32).toString('hex'), { mode: 0o600 })
     this.controlToken = readFileSync(this.tokenPath, 'utf8').trim()
+    const editTokenPath = join(this.directory, 'edit-token')
+    if (!existsSync(editTokenPath)) writeFileSync(editTokenPath, randomBytes(32).toString('hex'), { mode: 0o600 })
+    this.editToken = readFileSync(editTokenPath, 'utf8').trim()
     this.sessions = new Map()
     this.commands = new Map()
     this.frames = new Map()
@@ -278,7 +281,7 @@ export class MapService {
     return catalog
   }
 
-  enqueue(camera, { kind = 'capture', width, height, point, highlightIds } = {}) {
+  enqueue(camera, { kind = 'capture', width, height, point, highlightIds, edit } = {}) {
     assert(this.online(), 'RENDERER_OFFLINE', '请先打开 3D-Layout 页面', 503)
     const command = {
       commandId: id('cmd'),
@@ -288,6 +291,7 @@ export class MapService {
       width,
       height,
       ...(point ? { point } : {}),
+      ...(edit ? { edit } : {}),
       ...(highlightIds ? { highlightIds } : {}),
     }
     return new Promise((resolve, reject) => {
@@ -412,6 +416,25 @@ export class MapService {
     return { x: data.point[0], y: data.point[1], z: data.point[2], assetId: data.assetId ?? null, point: data.point, hit: true }
   }
 
+  editNode(args) {
+    const scene = this.renderer.scene
+    assert(typeof args.sceneId === 'string' && /^[\w-]+$/.test(args.sceneId) && scene.sceneId === args.sceneId,
+      'WRONG_SCENE', '请打开请求的场景', 409)
+    const hash = createHash('sha256').update(readFileSync(join(this.root, 'scenes', args.sceneId, 'scene.json'))).digest('hex')
+    assert(hash === scene.fileHash && args.revision === 'sha256:' + hash.slice(0, 16),
+      'SCENE_CHANGED', '请等待场景保存并重新读取', 409)
+    const { action, ids, axis, spacing, planId } = args
+    if (action === 'preview') {
+      assert(Array.isArray(ids) && ids.length >= 2 && ids.length <= 64 && new Set(ids).size === ids.length &&
+        ids.every(id => typeof id === 'string') && ['x', 'z'].includes(axis) &&
+        Number.isFinite(spacing) && spacing > 0 && spacing <= 10000, 'INVALID_ARGUMENT', '排列参数无效')
+    } else {
+      assert(['commit', 'undo'].includes(action) && typeof planId === 'string' && /^[a-f0-9-]{36}$/.test(planId),
+        'INVALID_ARGUMENT', '编辑动作或预览 ID 无效')
+    }
+    return this.enqueue(null, { kind: 'edit', edit: { action, ids, axis, spacing, planId } })
+  }
+
   async captureNode(args) {
     const scene = this.renderer.scene
     assert(typeof args.sceneId === 'string' && /^[\w-]+$/.test(args.sceneId) && scene.sceneId === args.sceneId,
@@ -474,6 +497,7 @@ export class MapService {
   async execute(sessionId, operation, args = {}) {
     assert(this.online(), 'RENDERER_OFFLINE', '请先打开 3D-Layout 页面', 503)
     if (operation === 'node.capture') return this.captureNode(args)
+    if (operation === 'node.edit') return this.editNode(args)
     if (operation === 'map.open') {
       const session = this.openSession(sessionId, args.label)
       return this.captureMap(session)
@@ -682,7 +706,8 @@ export function createLayoutMapApi(root, options) {
         assert(req.method === 'POST', 'METHOD_NOT_ALLOWED', '只允许 POST', 405)
         const input = await readBody(req)
         if (route === 'control') {
-          assert(req.headers.authorization === `Bearer ${service.controlToken}`, 'UNAUTHORIZED', '控制凭据无效', 403)
+          const token = input.operation === 'node.edit' ? service.editToken : service.controlToken
+          assert(req.headers.authorization === `Bearer ${token}`, 'UNAUTHORIZED', '控制凭据无效', 403)
           const data = await service.control(input.sessionId, input.operation, input.args, input.requestId)
           send(res, 200, { ok: true, data })
           return

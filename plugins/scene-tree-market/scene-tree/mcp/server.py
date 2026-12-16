@@ -21,6 +21,7 @@ import sys
 import traceback
 
 import camera
+import editing
 import protocol
 import scene_tree
 import search
@@ -379,6 +380,18 @@ TOOLS += tuple({"name": name, "description": description, "properties": properti
         preset=CAMERA_VIEW["preset"], highlight=CAMERA_VIEW["highlight"]), camera.adjust, ["cameraId"]),
     ("camera_reset", "恢复目标的默认观察角度并返回新图", CAMERA_STATE, camera.reset, ["cameraId"]),
 ))
+
+
+TOOLS += (
+    {"name": "arrange", "description": "预览沿 x 或 z 轴居中等距排列。spacing 为中心距（米）。返回 planId 和变换预览。",
+     "properties": dict(CAMERA_TARGET, axis={"type": "string", "enum": ["x", "z"]}, spacing={"type": "number"}),
+     "handler": editing.arrange, "annotations": READ_ONLY, "required": ["axis", "spacing"]},
+    {"name": "transaction", "description": "提交排列预览，或撤销当前场景最后一笔由该计划产生的编辑。",
+     "properties": {"scene": SCENE_ARG, "expectedRevision": REVISION_ARG, "planId": {"type": "string"},
+                    "action": {"type": "string", "enum": ["commit", "undo"]}},
+     "handler": editing.transaction, "annotations": {"readOnlyHint": False, "destructiveHint": True},
+     "required": ["scene", "planId", "action"]},
+)
 
 
 def log(message):

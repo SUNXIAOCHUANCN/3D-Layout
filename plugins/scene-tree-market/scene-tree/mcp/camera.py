@@ -18,20 +18,20 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def capture(store, scene, payload):
+def control(store, scene, operation, payload, *, write=False):
     endpoint = os.environ.get("LAYOUT_URL", "http://127.0.0.1:5173").rstrip("/")
     url = urlsplit(endpoint)
     if url.scheme != "http" or url.hostname not in ("127.0.0.1", "localhost", "::1") or url.netloc != url.netloc.split("@")[-1] or url.path or url.query or url.fragment:
         raise ToolError("INVALID_ARGUMENT", "LAYOUT_URL 必须是本机 HTTP 服务地址")
-    token = os.environ.get("LAYOUT_MAP_TOKEN")
+    token = os.environ.get("LAYOUT_EDIT_TOKEN" if write else "LAYOUT_MAP_TOKEN")
     if not token:
         root = Path(os.environ.get("LAYOUT_ROOT") or Path(store.root).parent)
         try:
-            token = (root / ".data/layout-map/control-token").read_text(encoding="utf-8").strip()
+            token = (root / ".data/layout-map" / ("edit-token" if write else "control-token")).read_text(encoding="utf-8").strip()
         except OSError:
             raise ToolError("RENDERER_OFFLINE", "请启动 3D-Layout 并打开目标场景")
     body = {"sessionId": "scene-tree", "requestId": uuid.uuid4().hex,
-            "operation": "node.capture", "args": dict(payload, sceneId=scene.id, revision=scene.revision)}
+            "operation": operation, "args": dict(payload, sceneId=scene.id, revision=scene.revision)}
     request = Request(endpoint + "/api/layout-map/control", data=json.dumps(body).encode("utf-8"),
                       headers={"Content-Type": "application/json", "Authorization": "Bearer " + token})
     try:
@@ -42,9 +42,14 @@ def capture(store, scene, payload):
             problem = json.loads(error.read(8192))["error"]
         except (ValueError, KeyError, TypeError):
             problem = {}
-        raise ToolError(problem.get("code", "RENDER_FAILED"), problem.get("message", "视觉服务请求失败"))
+        raise ToolError(problem.get("code", "REQUEST_FAILED"), problem.get("message", "场景服务请求失败"))
     except (URLError, OSError, ValueError, KeyError):
         raise ToolError("RENDERER_OFFLINE", "无法读取渲染结果，请检查 3D-Layout 服务和打开的场景")
+    return data
+
+
+def capture(store, scene, payload):
+    data = control(store, scene, "node.capture", payload)
     image = data.pop("image", "")
     prefix = "data:image/jpeg;base64,"
     if not image.startswith(prefix) or len(image) > 40000:

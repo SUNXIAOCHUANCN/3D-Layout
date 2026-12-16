@@ -1,4 +1,5 @@
 import { savedSceneHash } from '../../core/persistence'
+import { createNodeEditor } from '../scene-tree/nodeEdit'
 import { engine } from '../../core/engine'
 import { useSceneStore } from '../../core/store'
 import { buildCatalog, catalogSignature } from './catalog'
@@ -14,10 +15,10 @@ import { useLayoutMap } from './store'
  * 与 modules/visual-observer/bridge 是同一种协议形态，但**两条完全独立的链路**：
  * 不同的端点、不同的 token、不同的会话表。同一页面可以同时跑两套。
  *
- * 关键约束：这里只读用户的场景，不改主视口。模型动镜头时用户看到的画面不变，
- * 除非用户在面板里主动点「跟随」。
+ * 截图和拾取不改主视口。使用独立凭据发出的节点编辑命令由场景树模块执行。
  */
 export function startLayoutMapBridge() {
+  const runNodeEdit = createNodeEditor()
   const owner = crypto.randomUUID()
   const controller = new AbortController()
   let stopped = false
@@ -87,7 +88,9 @@ export function startLayoutMapBridge() {
       }
       // camera 与 engine.CaptureCamera 结构兼容：正交走 viewHeight，透视走 fovDeg
       const spec = command.camera as unknown as Parameters<typeof engine.captureFromCamera>[0]
-      if (command.kind === 'pick') {
+      if (command.kind === 'edit' && command.edit) {
+        data = runNodeEdit(command.edit)
+      } else if (command.kind === 'pick') {
         data = engine.pickFromCamera(spec, command.width, command.height, command.point![0], command.point![1])
       } else {
         data = {
@@ -96,11 +99,13 @@ export function startLayoutMapBridge() {
           height: command.height,
         }
       }
-      const after = sceneInfo()
-      if (after?.sceneEpoch !== current.sceneEpoch || after?.sceneRevision !== current.sceneRevision) throw new Error('SCENE_CHANGED')
+      if (command.kind !== 'edit') {
+        const after = sceneInfo()
+        if (after?.sceneEpoch !== current.sceneEpoch || after?.sceneRevision !== current.sceneRevision) throw new Error('SCENE_CHANGED')
+      }
     } catch (e) {
       error = {
-        code: e instanceof Error && e.message === 'SCENE_CHANGED' ? 'SCENE_CHANGED' : 'RENDER_FAILED',
+        code: e instanceof Error && e.message === 'SCENE_CHANGED' ? 'SCENE_CHANGED' : command.kind === 'edit' ? 'EDIT_REJECTED' : 'RENDER_FAILED',
         message: String(e),
       }
     }

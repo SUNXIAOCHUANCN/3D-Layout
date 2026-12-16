@@ -242,6 +242,46 @@ print('PASS: MCP returns JPEG and supports relative camera adjustment')
   await saved()
   assert.deepEqual((await workspace()).document, committed.document)
   console.log('PASS: light creation, viewport selection, transform, properties, copy, deletion, persistence and mixed undo/redo')
+
+  const editScene = 'arrange-test'
+  const editDir = join(root, 'scenes', editScene)
+  mkdirSync(editDir, { recursive: true })
+  const editFile = join(editDir, 'scene.json')
+  const initial = JSON.parse(readFileSync(sceneFile, 'utf8'))
+  const positions = [[0, 0, 0], [3, 0, 2], [9, 0, 4]]
+  writeFileSync(editFile, JSON.stringify({
+    ...initial, meta: { ...initial.meta, id: editScene },
+    assets: positions.map((position, i) => ({
+      ...original, id: 'arrange-' + i, transform: { ...original.transform, position },
+    })),
+  }))
+  await send('Page.navigate', { url: baseUrl + '/?scene=' + editScene + '&editor=1' })
+  const editToken = readFileSync(join(root, '.data/layout-map/edit-token'), 'utf8').trim()
+  const editControl = async (params, token = editToken) => {
+    const revision = 'sha256:' + createHash('sha256').update(readFileSync(editFile)).digest('hex').slice(0, 16)
+    const response = await fetch(baseUrl + '/api/layout-map/control', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: 'edit-browser-test', requestId: crypto.randomUUID(),
+        operation: 'node.edit', args: { sceneId: editScene, revision, ...params },
+      }),
+    })
+    return response.json()
+  }
+  const params = { action: 'preview', ids: ['arrange-0', 'arrange-1', 'arrange-2'], axis: 'x', spacing: 4 }
+  assert.equal((await editControl(params, mapToken)).error.code, 'UNAUTHORIZED')
+  const preview = await until(async () => {
+    const result = await editControl(params)
+    return result.ok && result.data
+  })
+  const readPositions = () => JSON.parse(readFileSync(editFile, 'utf8')).assets.map(a => a.transform.position)
+  assert.deepEqual(readPositions(), positions)
+  assert.equal((await editControl({ action: 'commit', planId: preview.planId })).ok, true)
+  await until(() => JSON.stringify(readPositions()) === JSON.stringify([[0, 0, 2], [4, 0, 2], [8, 0, 2]]))
+  await until(async () => (await editControl({ action: 'undo', planId: preview.planId })).ok)
+  await until(() => JSON.stringify(readPositions()) === JSON.stringify(positions))
+  console.log('PASS: arrangement preview, commit, projection and undo')
 }
 
 async function testManualBuild(baseUrl) {
