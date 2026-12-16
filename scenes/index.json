@@ -72,20 +72,20 @@
     "name": "模型库预览"
   },
   {
-    "id": "thecity",
-    "name": "theCity"
-  },
-  {
     "id": "thecity-backup-20261128",
     "name": "theCity · 备份 2026-11-28"
   },
   {
-    "id": "thecity-detail",
-    "name": "theCity · 场景树详细版"
+    "id": "thecity-basic-grouped",
+    "name": "theCity · 基础分组版"
   },
   {
-    "id": "thecity-fixed",
-    "name": "theCity · 布局修复版"
+    "id": "thecity-basic-original",
+    "name": "theCity · 基础原始版"
+  },
+  {
+    "id": "thecity-detail",
+    "name": "theCity · 场景树详细版"
   },
   {
     "id": "thecity-simple",

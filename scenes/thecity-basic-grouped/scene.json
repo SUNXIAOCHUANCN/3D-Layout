@@ -1,7 +1,7 @@
 {
   "meta": {
-    "id": "thecity-fixed",
-    "name": "theCity · 布局修复版",
+    "id": "thecity-basic-grouped",
+    "name": "theCity · 基础分组版",
     "version": 1,
     "unit": "m",
     "up": "+Y"
