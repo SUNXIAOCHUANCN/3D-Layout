@@ -7,26 +7,38 @@ import sys
 import unittest
 
 import fixtures
+import geomfix
 import scene_tree
 
 SERVER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mcp", "server.py")
 INITIALIZE = {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}
 ENVELOPE = ["bytes", "protocol", "ok", "tool", "scene", "revision", "scope", "coverage", "pagination", "budget",
             "data", "warnings", "error"]
-# 每个工具能给的最小参数
+# 每个工具能给的最小参数（place/align 需要渲染器在线，用假 control 在 test_placing 里覆盖）
 CALLS = (
     ("list_scenes", {}), ("summary", {}), ("tree", {}), ("node", {"node": "area-b"}), ("expand", {"node": "root"}),
     ("where", {"leaf": "road-1"}), ("search", {}), ("aggregate", {"metric": "count"}), ("batch", {"nodes": ["area-b"]}),
     ("select", {}), ("query", {"code": "print(top.name)"}),
+    ("geometry", {"node": "root"}), ("overlaps", {"node": "root", "shape": "aabb"}),
+    ("nearest", {"node": "root", "shape": "aabb", "k": 1}),
+    ("layout_check", {"updates": [{"id": "road-1", "position": [0, 0, 0]}]}),
 )
+# 新工具在 tools/list 里的顺序：11 个结构检索 + 5 个相机 + 6 个几何/摆放 + 4 个编辑
+NEW_TOOLS = ["geometry", "overlaps", "nearest", "layout_check", "place", "align"]
+EDIT_TOOLS = ["arrange", "centers", "transform", "transaction"]
 
 
 class Server(unittest.TestCase):
     def setUp(self):
         self.workspace = fixtures.Workspace()
+        self.library = geomfix.ModelLibrary()
+        for name, w, d, h in (("road-1", 4, 2, 0.5), ("road-2", 4, 2, 0.5), ("grass-1", 3, 3, 0.2),
+                              ("prop-1", 1, 1, 2), ("box", 1, 1, 1), ("tree", 2, 2, 2)):
+            self.library.add_model(name, w, d, h, glb=geomfix.glb_box(w, d, h))
         env = dict(os.environ)
         env["SCENE_TREE_ROOT"] = self.workspace.root
         env["SCENE_TREE_DEFAULT_SCENE"] = "demo"
+        env["SCENE_TREE_MODEL_ROOT"] = self.library.root
         self.process = subprocess.Popen(
             [sys.executable, "-B", SERVER],
             stdin=subprocess.PIPE,
@@ -46,6 +58,7 @@ class Server(unittest.TestCase):
             self.process.stdout.close()
             self.process.stderr.close()
             self.workspace.dispose()
+            self.library.dispose()
 
     def send(self, message):
         self.process.stdin.write((json.dumps(message, ensure_ascii=False) + "\n").encode("utf-8"))
@@ -72,14 +85,17 @@ class Server(unittest.TestCase):
         hello = self.rpc("initialize", INITIALIZE)["result"]
         self.assertEqual(hello["protocolVersion"], "2025-06-18")
         self.assertEqual(hello["capabilities"], {"tools": {"listChanged": False}})
-        self.assertEqual(hello["serverInfo"], {"name": "scene-tree", "version": "0.3.0"})
+        self.assertEqual(hello["serverInfo"], {"name": "scene-tree", "version": "0.5.0"})
         self.assertIn("scene-tree/2.0", hello["instructions"])
         # 通知不回包，下一行应该是 tools/list 的结果
         self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         listed = self.rpc("tools/list")["result"]["tools"]
         self.assertEqual([tool["name"] for tool in listed[:11]], list(scene_tree.TOOL_NAMES))
-        self.assertEqual([tool["name"] for tool in listed[11:]], [
-            "camera_list", "camera_view", "camera_focus", "camera_adjust", "camera_reset", "arrange", "transaction"])
+        self.assertEqual([tool["name"] for tool in listed[11:16]], [
+            "camera_list", "camera_view", "camera_focus", "camera_adjust", "camera_reset"])
+        self.assertEqual([tool["name"] for tool in listed[16:22]], NEW_TOOLS)
+        self.assertEqual([tool["name"] for tool in listed[22:]], EDIT_TOOLS)
+        self.assertEqual(len(listed), 26)
         for tool in listed:
             self.assertEqual(tool["inputSchema"]["type"], "object")
             self.assertEqual(tool["inputSchema"]["additionalProperties"], False)
@@ -88,7 +104,12 @@ class Server(unittest.TestCase):
         self.assertEqual(by_name["expand"]["properties"]["format"]["enum"], ["flat", "tree"])
         self.assertEqual(by_name["aggregate"]["required"], ["metric"])
         self.assertEqual(by_name["search"]["properties"]["filter"]["type"], "object")
-        # 除了 query 都是只读的
+        # camera_view / camera_focus 暴露 azimuth/elevation/zoom
+        for name in ("camera_view", "camera_focus"):
+            props = by_name[name]["properties"]
+            for key in ("azimuth", "elevation", "zoom"):
+                self.assertEqual(props[key]["type"], "number", name)
+        # 除了 query 和 transaction 都是只读的
         self.assertTrue(all(tool["annotations"]["readOnlyHint"] for tool in listed if tool["name"] not in ("query", "transaction")))
         self.assertFalse(next(tool for tool in listed if tool["name"] == "transaction")["annotations"]["readOnlyHint"])
         self.assertNotIn("readOnlyHint", next(tool for tool in listed if tool["name"] == "query")["annotations"])

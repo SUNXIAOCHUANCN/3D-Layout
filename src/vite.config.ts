@@ -2,7 +2,7 @@ import { createWorkspaceApi } from '../server/http.mjs'
 import { handleLlmRelay } from './modules/llm-shared/relayServer'
 import { defineConfig, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { IncomingMessage, ServerResponse } from 'node:http'
@@ -68,64 +68,6 @@ function handleSaveScene(req: IncomingMessage, res: ServerResponse): boolean {
     }
   })
   return true
-}
-
-// 场景创建由共享宿主 API 处理。此处保留旧的场景删除入口。
-const SCENE_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/
-
-/** 读场景索引（不存在时按空列表处理） */
-function readSceneIndex(scenesDir: string): Array<{ id: string; name: string }> {
-  const indexPath = resolve(scenesDir, 'index.json')
-  if (!existsSync(indexPath)) return []
-  try {
-    const parsed = JSON.parse(readFileSync(indexPath, 'utf8')) as unknown
-    if (!Array.isArray(parsed)) return []
-    return parsed.filter(
-      (e): e is { id: string; name: string } =>
-        !!e && typeof (e as { id?: unknown }).id === 'string',
-    )
-  } catch {
-    return []
-  }
-}
-
-/** 写场景索引：按 id 排序，与 gen-manifest.mjs 的 localeCompare 规则保持一致 */
-function writeSceneIndex(scenesDir: string, entries: Array<{ id: string; name: string }>): void {
-  const sorted = [...entries].sort((a, b) => a.id.localeCompare(b.id))
-  writeFileSync(resolve(scenesDir, 'index.json'), JSON.stringify(sorted, null, 2) + '\n')
-}
-
-function handleSceneAdmin(req: IncomingMessage, res: ServerResponse): boolean {
-  const url = decodeURIComponent((req.url ?? '').split('?')[0])
-  const scenesDir = resolve(layoutRoot, 'scenes')
-
-  // 删除场景
-  const match = url.match(/^\/api\/scene\/([a-zA-Z0-9_-]+)$/)
-  if (match && req.method === 'DELETE') {
-    try {
-      const sceneId = match[1]
-      if (!SCENE_ID_RE.test(sceneId)) throw new Error(`非法场景 id：${sceneId}`)
-      const sceneDir = resolve(scenesDir, sceneId)
-      if (!sceneDir.startsWith(scenesDir + sep)) throw new Error('非法路径')
-      if (!existsSync(sceneDir)) throw new Error(`场景 ${sceneId} 不存在`)
-      // 至少保留一个场景
-      const remaining = readdirSync(scenesDir, { withFileTypes: true }).filter(d => d.isDirectory()).length
-      if (remaining <= 1) throw new Error('至少要保留一个场景')
-
-      rmSync(sceneDir, { recursive: true, force: true })
-      writeSceneIndex(scenesDir, readSceneIndex(scenesDir).filter(e => e.id !== sceneId))
-
-      res.setHeader('Content-Type', 'application/json; charset=utf-8')
-      res.end(JSON.stringify({ ok: true, deleted: sceneId }))
-    } catch (e) {
-      res.statusCode = 400
-      res.setHeader('Content-Type', 'application/json; charset=utf-8')
-      res.end(JSON.stringify({ ok: false, error: e instanceof Error ? e.message : String(e) }))
-    }
-    return true
-  }
-
-  return false
 }
 
 /**
@@ -321,8 +263,6 @@ function serveDataDirs(): Plugin {
     middlewares.use((req, res, next) => {
       if (handleLlmRelay(req, res)) return
       if (handlePartitionWrite(req, res)) return
-      // 场景删除先于旧版保存接口判定
-      if (handleSceneAdmin(req, res)) return
       if (handleSaveScene(req, res)) return
       if (handleLogs(req, res)) return
       if (handleLlmAgentLog(req, res, layoutRoot)) return

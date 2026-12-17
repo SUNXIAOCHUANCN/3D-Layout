@@ -78,3 +78,43 @@ print(len(hits), skipped, [ids[:5] for ids in hits[:5]])
 ```
 
 分别报告重复组数、跳过数量和示例。这个检查只比较序列化后的记录，不覆盖数值容差、不同引用的相同模型或部分穿模。
+
+## 用户问“这些建筑之间有没有重叠、最近的是谁？”
+
+先确认这批物件的模型库可用。重叠检查默认 footprint（XZ 栅格），精度可以按需要换 obb/aabb。
+
+```json
+{"scene":"thecity-detail","node":"block-na-terminal","scope":"within","shape":"footprint","limit":20}
+```
+
+只想知道某个目标与周围设施的关系时用 cross，再对单个目标查最近邻。
+
+```json
+{"scene":"thecity-detail","leaf":"airp-build-1-1","scope":"cross","shape":"obb","tol":0.05}
+```
+
+```json
+{"scene":"thecity-detail","leaf":"airp-build-1-1","k":3,"metric":"gap","shape":"obb"}
+```
+
+报告 `checked`、`total`、`mode` 和具体 pair，并说明 `shape`/`cell`/`tol`；有 `GEOMETRY_FALLBACK` warning 时说明哪些模型用了 meta 尺寸盒。
+
+## 用户要求“把这个建筑放到候机楼东侧，留 5 米通道，并贴地”
+
+先用 geometry 看目标与参考的占地，再 place 预览放到东侧（+x），gap=5、y=ground、按需 rotY。
+
+```json
+{"scene":"thecity-detail","node":"block-na-terminal","position":[0,0],"anchor":"center","y":"ground"}
+```
+
+```json
+{"scene":"thecity-detail","node":"block-na-terminal","reference":"airp-build-1-1","direction":"+x","gap":5,"align":"center","y":"ground"}
+```
+
+预览后执行布局检查，确认没有重叠或越界；`passed` 为 false 时先调整参数而不是直接提交。
+
+```json
+{"scene":"thecity-detail","updates":[{"id":"airp-build-1-1","position":[-10.5,0,20]}],"checks":["overlap","bounds","ground"],"within":"block-na-terminal"}
+```
+
+确认后先用 transaction 提交预览的 planId。布局检查通过不等于渲染无误，提交后建议再用 camera_view 观察。

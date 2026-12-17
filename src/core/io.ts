@@ -1,6 +1,7 @@
 import { bus } from './events'
 import { useSceneStore } from './store'
-import { flushWorkspace } from './persistence'
+import { flushWorkspace, queueWorkspace } from './persistence'
+import { exportWorkspace } from './edit'
 
 /**
  * 显式保存等待自动提交队列完成；失败向调用方报告，不静默降级为下载。
@@ -42,9 +43,54 @@ export async function createScene(name: string): Promise<{ id: string }> {
   return { id: data.id }
 }
 
+/**
+ * 复制一个已有场景：先刷完当前场景的未提交修改，再让服务端复制场景文档与 threejs/ 绑定。
+ * 与 createScene 同属 IO 动作：不进编辑历史、不触发 scene:changed。
+ */
+export async function duplicateScene(sceneId: string, name?: string): Promise<{ id: string }> {
+  await flushWorkspace(sceneId)
+  const res = await fetch(`/api/${'scene'}/${encodeURIComponent(sceneId)}/copy`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Layout-Client': '1' },
+    body: JSON.stringify(name ? { name } : {}),
+  })
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '')
+    throw new Error(`HTTP ${res.status}${detail ? ` ${detail}` : ''}`)
+  }
+  const data = (await res.json()) as { id?: string }
+  if (!data.id) throw new Error('服务端未返回新场景 id')
+  bus.emit('scene:index-changed', {})
+  return { id: data.id }
+}
+
+/**
+ * 重命名当前场景：只改当前文档的 meta.name，再经工作区队列提交。
+ * 不改 meta.id、不动资产与历史；其他标签页 / 文件同步会按修订号正常感知这次变更。
+ */
+export async function renameScene(sceneId: string, name: string): Promise<void> {
+  const state = useSceneStore.getState()
+  if (state.sceneId !== sceneId || !state.document) throw new Error('请先切换到目标场景再重命名')
+  const trimmed = name.trim()
+  if (!trimmed) throw new Error('场景名称不能为空')
+  if (trimmed.length > 80) throw new Error('场景名称须为 1–80 字')
+  if (state.document.meta.name === trimmed) return
+  const document = { ...state.document, meta: { ...state.document.meta, name: trimmed } }
+  useSceneStore.setState({ document })
+  const workspace = exportWorkspace()
+  if (!workspace) throw new Error('没有可重命名的场景')
+  queueWorkspace(workspace, `重命名场景为 ${trimmed}`)
+  // 等落盘后再刷新场景索引，避免下拉列表读到旧名称；失败向调用方报告
+  await flushWorkspace(sceneId)
+  bus.emit('scene:index-changed', {})
+}
+
 /** 删除一个场景（连同其 threejs/ 与 coagent/ 附属文件）：服务端删目录、摘除索引 */
 export async function deleteScene(sceneId: string): Promise<void> {
-  const res = await fetch(`/api/scene/${encodeURIComponent(sceneId)}`, { method: 'DELETE' })
+  const res = await fetch(`/api/scene/${encodeURIComponent(sceneId)}`, {
+    method: 'DELETE',
+    headers: { 'X-Layout-Client': '1' },
+  })
   if (!res.ok) {
     const detail = await res.text().catch(() => '')
     throw new Error(`HTTP ${res.status}${detail ? ` ${detail}` : ''}`)

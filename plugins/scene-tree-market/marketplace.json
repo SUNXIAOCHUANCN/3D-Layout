@@ -4,7 +4,7 @@
     {
       "name": "scene-tree",
       "source": "./scene-tree",
-      "version": "0.3.0",
+      "version": "0.5.0",
       "description": "Browse a 3D-Layout scene tree level by level: scene listing, summary, skeleton, expand, node detail and reverse lookup, plus cross-level search, aggregation, batch reads and saved selections, and a restricted custom Python query. Read-only.",
       "displayName": "3D-Layout 场景树检索",
       "displayName_i18n": { "zh-CN": "3D-Layout 场景树检索" },

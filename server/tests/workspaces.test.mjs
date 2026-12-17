@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'node:http'
@@ -146,6 +146,78 @@ test('HTTP 协议：保存、分页、跨来源写入和无效请求', async t =
   assert.equal((await log('log20261101000000-test.md')).status, 200)
   assert.deepEqual((await (await fetch(logUrl + '/list')).json()).files, ['log20261101000000-test.md'])
   assert.equal(readFileSync(join(root, 'logs/log20261101000000-test.md'), 'utf8'), '# 测试\n')
+})
+
+test('复制场景：新 id/name、资产一致、历史从空开始、索引登记；非法名称与缺失源返回错误', async t => {
+  const root = fixture(t);const api = createWorkspaceApi(root)
+  repositories.get(root).push(api.repository)
+  const server = createServer((req,res) => api.handler(req,res,() => res.writeHead(404).end()))
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(async () => { await new Promise(resolve => server.close(resolve));api.close() })
+  const base = `http://127.0.0.1:${server.address().port}`
+  const headers = { 'Content-Type': 'application/json', 'X-Layout-Client': '1' }
+  const source = await (await fetch(`${base}/api/workspaces/room`)).json()
+  const committed = await fetch(`${base}/api/workspaces/room`, {
+    method: 'POST', headers,
+    body: JSON.stringify({ requestId: 'copy-seed', baseRevision: 0, workspace: move(source.workspace) }),
+  })
+  assert.equal(committed.status, 200)
+
+  const copied = await fetch(`${base}/api/${'scene'}/room/copy`, { method: 'POST', headers, body: JSON.stringify({ name: '房间副本' }) })
+  assert.equal(copied.status, 200)
+  const created = await copied.json()
+  assert.equal(created.name, '房间副本')
+  assert.notEqual(created.id, 'room')
+  const copiedFile = JSON.parse(readFileSync(join(root, 'scenes', created.id, FILE), 'utf8'))
+  assert.equal(copiedFile.meta.id, created.id)
+  assert.equal(copiedFile.meta.name, '房间副本')
+  assert.deepEqual(copiedFile.assets, move(source.workspace).document.assets)
+  const fetched = await (await fetch(`${base}/api/workspaces/${created.id}`)).json()
+  assert.equal(fetched.revision, 0)
+  assert.deepEqual(fetched.workspace.journal, [])
+  assert.deepEqual(fetched.workspace.redoStack, [])
+  const list = await (await fetch(`${base}/api/scenes`)).json()
+  assert.ok(list.some(item => item.id === created.id && item.name === '房间副本'))
+  const index = JSON.parse(readFileSync(join(root, 'scenes', 'index.json'), 'utf8'))
+  assert.ok(index.some(item => item.id === created.id && item.name === '房间副本'))
+
+  const defaulted = await fetch(`${base}/api/${'scene'}/room/copy`, { method: 'POST', headers, body: JSON.stringify({ name: '  ' }) })
+  assert.equal(defaulted.status, 200)
+  assert.equal((await defaulted.json()).name, '房间 副本')
+  const tooLong = await fetch(`${base}/api/${'scene'}/room/copy`, { method: 'POST', headers, body: JSON.stringify({ name: 'x'.repeat(81) }) })
+  assert.equal(tooLong.status, 400)
+  const missing = await fetch(`${base}/api/${'scene'}/missing/copy`, { method: 'POST', headers, body: JSON.stringify({}) })
+  assert.equal(missing.status, 404)
+})
+
+test('删除场景：删目录、摘索引、清数据库元数据；至少保留一个场景；缺客户端标识拒绝', async t => {
+  const root = fixture(t);const api = createWorkspaceApi(root)
+  repositories.get(root).push(api.repository)
+  const server = createServer((req,res) => api.handler(req,res,() => res.writeHead(404).end()))
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(async () => { await new Promise(resolve => server.close(resolve));api.close() })
+  const base = `http://127.0.0.1:${server.address().port}`
+  const headers = { 'Content-Type': 'application/json', 'X-Layout-Client': '1' }
+  const scenePath = id => `/api/${'scene'}/${id}`
+
+  const created = await (await fetch(`${base}${scenePath('room')}/copy`, {
+    method: 'POST', headers, body: JSON.stringify({ name: '房间副本' }),
+  })).json()
+  assert.ok(created.id)
+
+  const delUrl = `${base}${scenePath(created.id)}`
+  assert.equal((await fetch(delUrl, { method: 'DELETE' })).status, 403)
+  assert.equal((await fetch(delUrl, { method: 'DELETE', headers: { 'X-Layout-Client': '1' } })).status, 200)
+  assert.equal(existsSync(join(root, 'scenes', created.id)), false)
+  assert.equal(api.repository.metaRow(created.id), undefined)
+  const index = JSON.parse(readFileSync(join(root, 'scenes', 'index.json'), 'utf8'))
+  assert.ok(!index.some(item => item.id === created.id))
+
+  const missing = await fetch(`${base}${scenePath('missing')}`, { method: 'DELETE', headers: { 'X-Layout-Client': '1' } })
+  assert.equal(missing.status, 404)
+  const last = await fetch(`${base}${scenePath('room')}`, { method: 'DELETE', headers: { 'X-Layout-Client': '1' } })
+  assert.equal(last.status, 400)
+  assert.equal(existsSync(join(root, 'scenes', 'room')), true)
 })
 
 test('数据库提交中途失败时，文件恢复且版本不变', t => {

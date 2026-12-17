@@ -526,4 +526,22 @@ export class WorkspaceRepository {
     workspace.journal = []; workspace.redoStack = []
     return this.commit(id, { ...input, workspace, label: `恢复版本 ${input.revision}` })
   }
+
+  /** 删除场景目录后清理该场景的辅助元数据，避免同 id 重建时继承旧修订/历史 */
+  remove(id) {
+    sceneId(id)
+    this.db.exec('BEGIN IMMEDIATE')
+    try {
+      this.db.prepare('DELETE FROM scene_requests WHERE scene_id=?').run(id)
+      this.db.prepare('DELETE FROM resource_refs WHERE scene_id=?').run(id)
+      this.db.prepare('DELETE FROM revisions WHERE scene_id=?').run(id)
+      this.db.prepare('DELETE FROM scene_meta WHERE id=?').run(id)
+      this.db.prepare('DELETE FROM scenes WHERE id=?').run(id)
+      this.db.exec('COMMIT')
+    } catch (error) {
+      try { this.db.exec('ROLLBACK') } catch { /* already rolled back */ }
+      throw error
+    }
+    this.fileCache.delete(id)
+  }
 }

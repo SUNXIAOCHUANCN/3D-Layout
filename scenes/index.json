@@ -68,6 +68,26 @@
     "name": "MyBuild4"
   },
   {
+    "id": "scene-12",
+    "name": "theCity · 基础分组版 题目1"
+  },
+  {
+    "id": "scene-13",
+    "name": "theCity · 基础原始版 题目1"
+  },
+  {
+    "id": "scene-14",
+    "name": "theCity · 基础分组版 题目1-1"
+  },
+  {
+    "id": "scene-17",
+    "name": "theCity · 基础分组版 题目1-4"
+  },
+  {
+    "id": "scene-18",
+    "name": "theCity · 基础分组版 题目1-5"
+  },
+  {
     "id": "scene-models",
     "name": "模型库预览"
   },

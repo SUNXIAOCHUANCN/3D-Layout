@@ -20,15 +20,17 @@ import os
 import sys
 import traceback
 
+import analysis
 import camera
 import editing
+import geometry
 import protocol
 import scene_tree
 import search
 import selection
 from tree_model import ToolError
 
-VERSION = "0.3.0"
+VERSION = "0.5.0"
 PROTOCOL_VERSION = "2025-06-18"
 
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
@@ -354,12 +356,17 @@ TOOLS = (
 )
 
 INSTRUCTIONS = (
-    "这些工具用于按层级检索 3D-Layout 的场景树（区域、街区、编组、物件），全部只读，响应协议是 scene-tree/2.0。"
-    "每次调用都返回同一个外层结构：先看 ok 和 error；revision 是场景版本，翻页时用 expectedRevision 带上；"
-    "pagination.hasMore 为 true 时用 nextOffset 接着读；coverage.complete 为 false 时 reasons 说明缺了什么。"
+    "这些工具用于按层级检索 3D-Layout 的场景树（区域、街区、编组、物件），并支持几何分析与布局摆放，"
+    "响应协议是 scene-tree/2.0。每次调用都返回同一个外层结构：先看 ok 和 error；revision 是场景版本，"
+    "翻页或编辑时用 expectedRevision 带上；pagination.hasMore 为 true 时用 nextOffset 接着读；"
+    "coverage.complete 为 false 时 reasons 说明缺了什么。"
     "常用顺序：list_scenes 列场景，summary 看概况，tree 列骨架，expand 分页看物件，node 或 batch 看节点标注。"
     "知道要找什么但不知道在哪一层时用 search；要数量和排名时用 aggregate；where 反查物件归属；"
     "结果集很大又要反复用时先 select。query 是兜底：前面的工具答不了的聚合、空间筛选、跨层统计再写 Python。"
+    "几何流程：先用 geometry 看模型局部几何或物件的世界 AABB/OBB/占地；想查重叠用 overlaps，"
+    "找最近的邻居用 nearest；摆放用 place（按位置或参考物一侧）、align（沿轴对齐）、transform（精确补丁）"
+    "或 arrange（线形/环形排列），它们都只返回 preview（planId + updates），需要再次调用 transaction "
+    "commit 才真正写入场景；预览前可用 layout_check 检查重叠、越界、接地。"
     "单个结果超过 50,000 字节会被 ZCode 截断，所以每个工具都有 48,000 字节的硬上限，超了会自动少给几行。"
     "渐进式读取的做法（先判断要的是一个事实、一个样本还是完整结果，再选最短的工具路径）见 scene-tree-disclosure 技能。"
 )
@@ -367,14 +374,24 @@ INSTRUCTIONS = (
 
 CAMERA_TARGET = {"scene": SCENE_ARG, "expectedRevision": REVISION_ARG,
                  "node": {"type": "string"}, "leaf": {"type": "string"}, "selection": SELECTION_ARG}
-CAMERA_VIEW = dict(CAMERA_TARGET, preset={"type": "string", "enum": list(camera.PRESETS)}, highlight={"type": "boolean"})
+CAMERA_ADJUST_FIELDS = {
+    "azimuth": {"type": "number", "description": "可选。水平方位角（度），0 到 360，默认 45；360 等价于 0"},
+    "elevation": {"type": "number", "description": "可选。俯仰角（度），-80 到 89，默认 50；越大越俯视"},
+    "zoom": {"type": "number", "description": "可选。缩放倍率，0.25 到 4，默认 1；越大越近"},
+}
+CAMERA_VIEW = dict(CAMERA_TARGET, preset={"type": "string", "enum": list(camera.PRESETS)}, highlight={"type": "boolean"},
+                   **CAMERA_ADJUST_FIELDS)
 CAMERA_STATE = {"cameraId": {"type": "string"}, "expectedRevision": REVISION_ARG}
 TOOLS += tuple({"name": name, "description": description, "properties": properties, "handler": handler,
                 "annotations": READ_ONLY, "required": required}
                for name, description, properties, handler, required in (
-    ("camera_list", "列出节点、物件或选择集可用的自动相机", CAMERA_TARGET, camera.list_cameras, []),
-    ("camera_view", "自动取景并返回 JPEG 图片。指定 node、leaf 或 selection", CAMERA_VIEW, camera.view, []),
-    ("camera_focus", "将相机聚焦到新的节点、物件或选择集并观察", CAMERA_VIEW, camera.view, []),
+    ("camera_list", "列出节点、物件或选择集可用的自动相机，以及可调镜头参数 azimuth/elevation/zoom 的范围和默认值。"
+     "目标中心固定为所选物件包围盒中心。", CAMERA_TARGET, camera.list_cameras, []),
+    ("camera_view", "自动取景并返回 JPEG 图片。指定 node、leaf 或 selection。可选 preset（top/perspective）、"
+     "highlight（默认 true）、azimuth（0..360，默认 45）、elevation（-80..89，默认 50）、zoom（0.25..4，默认 1）；"
+     "目标中心固定为所选物件包围盒中心，输出图片会被服务端缩到不超过 40K 字符。", CAMERA_VIEW, camera.view, []),
+    ("camera_focus", "将相机聚焦到新的节点、物件或选择集并观察。参数同 camera_view（含 azimuth/elevation/zoom）。",
+     CAMERA_VIEW, camera.view, []),
     ("camera_adjust", "围绕当前目标旋转、调整俯角和缩放，直接返回新图", dict(
         CAMERA_STATE, orbit={"type": "number"}, elevationDelta={"type": "number"}, zoom={"type": "number"},
         preset=CAMERA_VIEW["preset"], highlight=CAMERA_VIEW["highlight"]), camera.adjust, ["cameraId"]),
@@ -383,10 +400,196 @@ TOOLS += tuple({"name": name, "description": description, "properties": properti
 
 
 TOOLS += (
-    {"name": "arrange", "description": "预览沿 x 或 z 轴居中等距排列。spacing 为中心距（米）。返回 planId 和变换预览。",
-     "properties": dict(CAMERA_TARGET, axis={"type": "string", "enum": ["x", "z"]}, spacing={"type": "number"}),
-     "handler": editing.arrange, "annotations": READ_ONLY, "required": ["axis", "spacing"]},
-    {"name": "transaction", "description": "提交排列预览，或撤销当前场景最后一笔由该计划产生的编辑。",
+    {"name": "geometry",
+     "description": (
+         "查模型局部几何或场景物件的世界几何。给 ref（models/<id> 或 <id>）时读模型库的 model.glb / meta.json："
+         "返回 modelId、ref、dimensions、source（glb|meta）、localAabb（min/max）、localObb（center/yaw/half）、"
+         "XZ 凸包 hull、三角形/顶点数；detail 可选 summary（默认）、aabb、obb、footprint（含 rows，栅格边长 cell 米，"
+         "默认 1）；GLB 解析失败会回退 meta 尺寸并带 GEOMETRY_FALLBACK warning，找不到模型报 MODEL_NOT_FOUND。"
+         "给 node/leaf/selection 时逐个物件返回按 transform 变换后的 worldAabb、worldObb（以及 detail=footprint 时的"
+         "占地摘要与 hull），按物件分页（limit/offset）。"
+     ),
+     "properties": {
+         "scene": SCENE_ARG,
+         "expectedRevision": REVISION_ARG,
+         "ref": {"type": "string", "description": "可选。模型引用，如 models/airport-building；给了就只查局部几何"},
+         "node": {"type": "string", "description": "可选。节点 id 或唯一名称"},
+         "leaf": {"type": "string", "description": "可选。物件 id"},
+         "selection": SELECTION_ARG,
+         "detail": {"type": "string", "enum": list(analysis.GEOMETRY_DETAILS),
+                    "description": "详细度，默认 summary"},
+         "cell": {"type": "number", "description": "XZ 栅格边长（米），默认 1，范围 0.05 到 100"},
+         "limit": LIMIT_ARG,
+         "offset": OFFSET_ARG,
+     },
+     "handler": analysis.tool_geometry, "annotations": READ_ONLY},
+    {"name": "overlaps",
+     "description": (
+         "查重叠。目标集合由 node/leaf/selection 指定；scope=all（默认）报至少一端在目标集合里的 pair（含目标内部，"
+         "去重排序 a<b）、within 只查目标内部两两、cross 只查目标与目标之外。shape=footprint（默认，模型 XZ 栅格占地）、obb（最小面积"
+         "矩形）或 aabb；cell 是栅格边长（默认 1 米），tol 是穿透容差（默认 0.05 米，贴边不算）。返回 data.mode、checked、"
+         "total 和 pairs:[{a:{id,name,ref}, b:{...}, overlap:{area,dx,dz}}]，按 limit/offset 分页。模型无 GLB 时回退"
+         "meta 盒并带 GEOMETRY_FALLBACK warning；不检查地形物件。"
+     ),
+     "properties": {
+         "scene": SCENE_ARG,
+         "expectedRevision": REVISION_ARG,
+         "node": {"type": "string"},
+         "leaf": {"type": "string"},
+         "selection": SELECTION_ARG,
+         "scope": {"type": "string", "enum": list(analysis.OVERLAP_SCOPES),
+                   "description": "all/within/cross，默认 all"},
+         "shape": {"type": "string", "enum": list(analysis.OVERLAP_SHAPES), "description": "默认 footprint"},
+         "cell": {"type": "number", "description": "栅格边长（米），默认 1"},
+         "tol": {"type": "number", "description": "穿透容差（米），默认 0.05，贴边不算相交"},
+         "limit": LIMIT_ARG,
+         "offset": OFFSET_ARG,
+     },
+     "handler": analysis.tool_overlaps, "annotations": READ_ONLY},
+    {"name": "nearest",
+     "description": (
+         "每个目标物件找 k 个最近邻（排除自身）。metric=gap（默认）用 XZ 轮廓最小间隙（相交=0；aabb 用边距公式，obb 用矩形边距，"
+         "footprint 用 XZ 凸包最近距离，先判栅格相交=0），metric=center 用世界 AABB 中心欧氏距离。shape=footprint|obb|aabb（默认 footprint），"
+         "cell 默认 1 米，maxDistance 上限可省，filter 用与 search 相同的结构化过滤语法筛候选。按目标物件分页"
+         "（limit 是目标物件数上限，默认 20；k 默认 3，最大 50）。返回 data.items:[{id,name,ref,position,center,"
+         "neighbors:[{id,name,ref,distance,gap,direction,position}]}]。"
+     ),
+     "properties": {
+         "scene": SCENE_ARG,
+         "expectedRevision": REVISION_ARG,
+         "node": {"type": "string"},
+         "leaf": {"type": "string"},
+         "selection": SELECTION_ARG,
+         "k": {"type": "integer", "description": "每个目标最多返回几个邻居，默认 3，最大 50"},
+         "metric": {"type": "string", "enum": list(analysis.NEAREST_METRICS),
+                    "description": "gap（轮廓间隙）或 center（中心距离），默认 gap"},
+         "shape": {"type": "string", "enum": list(analysis.OVERLAP_SHAPES), "description": "默认 footprint"},
+         "cell": {"type": "number", "description": "栅格边长（米），默认 1"},
+         "maxDistance": {"type": "number", "description": "可选。邻居距离上限（米）"},
+         "filter": FILTER_ARG,
+         "limit": LIMIT_ARG,
+         "offset": OFFSET_ARG,
+     },
+     "handler": analysis.tool_nearest, "annotations": READ_ONLY},
+    {"name": "layout_check",
+     "description": (
+         "在内存副本上应用变换并检查布局，不写盘、不需要渲染器在线。给 updates（每项 id + position/rotation/scale "
+         "至少一项，与 transform 同格式），或给 node/leaf/selection 加统一 position/rotation/scale 补丁。"
+         "checks 可选数组，默认全部：overlap（被改物件 vs 未改物件及被改两两）、bounds（世界 AABB 是否超出 within："
+         "[minX,minZ,maxX,maxZ] 或节点/选择集 id；不给时用其余普通物件并集）、ground（原点 y 与地形高度差超过 "
+         "groundTol=0.5 时报 floating/buried，地形采样同 3D-Layout 的 terrain.sample，仅支持绕 Y 旋转和正缩放）。"
+         "shape 默认 footprint，cell 默认 1，tol 默认 0.05。返回 data:{passed, checked:{updates,against}, "
+         "summary:{overlap,bounds,ground}, mode, total, issues:[...]}；passed 基于全量，issues 按 limit/offset 分页。"
+         "checks 为空或含非法值报 INVALID_ARGUMENT。"
+     ),
+     "properties": {
+         "scene": SCENE_ARG,
+         "expectedRevision": REVISION_ARG,
+         "updates": {"type": "array", "items": {"type": "object"},
+                     "description": "每项 {id, position?, rotation?, scale?}，至少一项分量"},
+         "node": {"type": "string"},
+         "leaf": {"type": "string"},
+         "selection": SELECTION_ARG,
+         "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+         "rotation": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+         "scale": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+         "checks": {"type": "array", "items": {"type": "string", "enum": list(analysis.checking.CHECKS)},
+                    "description": "要检查的项目：overlap、bounds、ground，默认全部"},
+         "shape": {"type": "string", "enum": list(analysis.OVERLAP_SHAPES), "description": "默认 footprint"},
+         "cell": {"type": "number", "description": "栅格边长（米），默认 1"},
+         "tol": {"type": "number", "description": "穿透容差（米），默认 0.05"},
+         "within": {"description": "可选。越界检查的界线：[minX,minZ,maxX,maxZ] 或节点/选择集 id"},
+         "groundTol": {"type": "number", "description": "接地容差（米），默认 0.5"},
+         "limit": LIMIT_ARG,
+         "offset": OFFSET_ARG,
+     },
+     "handler": analysis.tool_layout_check, "annotations": READ_ONLY},
+    {"name": "place",
+     "description": (
+         "预览摆放：只返回 preview（planId、updates、before 等），不直接改场景，用 transaction commit/undo；需要渲染器在线。"
+         "两种模式：给 position=[x,z] 或 [x,y,z] 时把目标（多件按并集包围盒整体移动，保留相对位置）的指定 anchor"
+         "（center|min-x|max-x|min-z|max-z，默认 center）移到该点；给 reference（节点/选择集/物件 id 或名称）时按 "
+         "direction（+x|-x|+z|-z）放到参考物一侧，边缘净距 gap（米，默认 0），垂直轴按 align（center|start|end）对齐。"
+         "可选 rotY 显式设置绕 Y 旋转（rotation 写 [0, rotY, 0]，会清零 X/Z 旋转）；y=keep（默认，保留原 y）| "
+         "ground（采样地形高度，不在地形上用原 y 并带 NO_TERRAIN warning）| 数字。单件 position 已是 [x,y,z] 时忽略 y。"
+         "可选 check=true 在响应里附 layout_check 摘要（check:{passed,summary,issues,issuesShown,issuesTotal}）。"
+     ),
+     "properties": {
+         "scene": SCENE_ARG,
+         "expectedRevision": REVISION_ARG,
+         "node": {"type": "string"},
+         "leaf": {"type": "string"},
+         "selection": SELECTION_ARG,
+         "position": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3,
+                      "description": "目标锚点要去的世界坐标 [x,z] 或 [x,y,z]"},
+         "reference": {"type": "string", "description": "可选。参考物：节点/选择集/物件 id 或名称"},
+         "direction": {"type": "string", "enum": list(editing.DIRECTIONS),
+                       "description": "目标相对参考物的方向，默认 +x"},
+         "gap": {"type": "number", "description": "边缘净距（米），默认 0"},
+         "align": {"type": "string", "enum": list(editing.ALIGN_MODES),
+                   "description": "垂直轴对齐方式，默认 center"},
+         "anchor": {"type": "string", "enum": list(editing.ANCHORS),
+                    "description": "position 模式下目标包围盒的哪个点移到 position，默认 center"},
+         "rotY": {"type": "number", "description": "可选。显式设置每件 rotation 为 [0, rotY, 0]（度）"},
+         "y": {"description": "keep（默认）| ground | 数字"},
+         "check": {"type": "boolean", "description": "可选。preview 结果附带 layout_check 摘要，默认 false"},
+     },
+     "handler": editing.place, "annotations": READ_ONLY},
+    {"name": "align",
+     "description": (
+         "预览对齐：把目标集合里每件物件在 axis（x|y|z）上的 edge（min|center|max，默认 center）对齐到参考物"
+         "（reference：节点/选择集/物件 id 或名称，取其并集世界 AABB 的 referenceEdge，默认同 edge）的对应值，再叠加 offset"
+         "（米，默认 0）；不给 reference 时对齐到目标自身并集包围盒的对应边/中心（排平）。只改 position 对应轴。"
+         "返回与 transform 相同的 preview 结构（planId、count、updates、before、unchecked），用 transaction 提交/撤销；"
+         "需要渲染器在线。可选 check=true 附带 layout_check 摘要。"
+     ),
+     "properties": {
+         "scene": SCENE_ARG,
+         "expectedRevision": REVISION_ARG,
+         "node": {"type": "string"},
+         "leaf": {"type": "string"},
+         "selection": SELECTION_ARG,
+         "axis": {"type": "string", "enum": list(editing.AXES), "description": "对齐轴，默认 x"},
+         "edge": {"type": "string", "enum": list(editing.EDGES), "description": "目标的边或中心，默认 center"},
+         "reference": {"type": "string", "description": "可选。参考物：节点/选择集/物件 id 或名称"},
+         "referenceEdge": {"type": "string", "enum": list(editing.EDGES), "description": "参考物的边或中心，默认同 edge"},
+         "offset": {"type": "number", "description": "对齐后的偏移（米），默认 0"},
+         "check": {"type": "boolean", "description": "可选。preview 结果附带 layout_check 摘要，默认 false"},
+     },
+     "handler": editing.align, "annotations": READ_ONLY},
+)
+
+
+TOOLS += (
+    {"name": "arrange", "description": "预览等距排列。默认线形模式：沿 x 或 z 轴等距排布，给 axis 和 spacing（米）。"
+     "metric=center（默认）时 spacing 是中心距；metric=gap 时 spacing 是相邻物件世界 AABB 边到边的净间距（从最靠前"
+     "的边起逐件累加）。crossEdge=center（默认）|min|max 控制垂直轴对齐。mode=ring 时环形阵列：按 radius（米）把物件"
+     "均匀排到圆周上，可选 center=[x,z]（缺省取所选重心）、startAngle（度，默认 0）、sweep（度，默认 360；小于 360 时"
+     "首尾不重合）。可选 check=true 在响应里附 layout_check 摘要。返回 planId 和变换预览；用 transaction 提交或撤销。",
+     "properties": dict(CAMERA_TARGET, mode={"type": "string", "enum": ["line", "ring"]},
+                        axis={"type": "string", "enum": ["x", "z"]}, spacing={"type": "number"},
+                        metric={"type": "string", "enum": ["center", "gap"],
+                                "description": "线形间距口径：center 中心距（默认）或 gap 边到边净距"},
+                        crossEdge={"type": "string", "enum": ["center", "min", "max"],
+                                   "description": "线形排列时垂直轴对齐方式，默认 center"},
+                        radius={"type": "number"},
+                        center={"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                        startAngle={"type": "number"}, sweep={"type": "number"},
+                        check={"type": "boolean", "description": "可选。preview 结果附带 layout_check 摘要，默认 false"}),
+     "handler": editing.arrange, "annotations": READ_ONLY},
+    {"name": "centers", "description": "返回所选物件的位置（模型原点 base-center，即底面中心）和整组重心，附旋转、缩放。"
+     "可选 node、leaf 或 selection。",
+     "properties": dict(CAMERA_TARGET), "handler": editing.centers, "annotations": READ_ONLY},
+    {"name": "transform", "description": "预览批量精确变换。updates 每项给 id 和 position/rotation/scale 中至少一项，只覆盖给出的分量"
+     "（其余保持原值）；或不给 updates，对 node/leaf/selection 选中的物件统一应用 position/rotation/scale 补丁。"
+     "返回 planId、每件的 before/after 变换供核对；用 transaction 提交或撤销。可选 check=true 附带 layout_check 摘要。",
+     "properties": dict(CAMERA_TARGET, updates={"type": "array", "items": {"type": "object"}},
+                        position={"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+                        rotation={"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+                        scale={"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+                        check={"type": "boolean", "description": "可选。preview 结果附带 layout_check 摘要，默认 false"}),
+     "handler": editing.transform, "annotations": READ_ONLY},
+    {"name": "transaction", "description": "提交排列/变换预览，或撤销当前场景最后一笔由该计划产生的编辑。",
      "properties": {"scene": SCENE_ARG, "expectedRevision": REVISION_ARG, "planId": {"type": "string"},
                     "action": {"type": "string", "enum": ["commit", "undo"]}},
      "handler": editing.transaction, "annotations": {"readOnlyHint": False, "destructiveHint": True},

@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { commandBus } from '../core/commands'
 import { engine } from '../core/engine'
-import { createScene, deleteScene } from '../core/io'
+import { createScene, deleteScene, duplicateScene, renameScene } from '../core/io'
 import { useSceneStore } from '../core/store'
 import { exportWorkspace } from '../core/edit'
 import { flushWorkspace, reloadWorkspaceFromFile, usePersistence } from '../core/persistence'
@@ -9,7 +9,7 @@ import type { SceneIndexEntry } from '../core/types'
 import { ThemeSwitch } from './ThemeSwitch'
 import { BrandMark } from './icons'
 
-type Dialog = { kind: 'create' } | { kind: 'delete' } | null
+type Dialog = { kind: 'create' } | { kind: 'copy' } | { kind: 'delete' } | null
 
 /** 顶栏：品牌 / 场景字段板 / 场景增删 / 仪表读数 / 配色切换 / 截图 */
 export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
@@ -54,6 +54,26 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
   const [dialog, setDialog] = useState<Dialog>(null)
   const [name, setName] = useState('')
   const [msg, setMsg] = useState('')
+  /** 双击场景名进入内联重命名时的草稿；null = 不在编辑 */
+  const [renameDraft, setRenameDraft] = useState<string | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const fieldRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onDown = (e: PointerEvent) => {
+      if (!fieldRef.current?.contains(e.target as Node)) setMenuOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('pointerdown', onDown, true)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('pointerdown', onDown, true)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
 
   const shot = () => {
     const url = engine.captureScreenshot()
@@ -79,6 +99,51 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
     setMsg('')
     setDialog({ kind: 'delete' })
   }
+
+  const openCopy = () => {
+    if (!sceneId) return
+    setName(`${sceneName ?? sceneId} 副本`)
+    setMsg('')
+    setDialog({ kind: 'copy' })
+  }
+
+  /** 复制：服务端复制场景 + 登记索引 → 切到新场景 */
+  const doCopy = async () => {
+    if (!sceneId) return
+    const trimmed = name.trim()
+    if (!trimmed) return
+    try {
+      const { id } = await duplicateScene(sceneId, trimmed)
+      setDialog(null)
+      commandBus.dispatch({ type: 'load_scene', sceneId: id })
+    } catch (e) {
+      setMsg(`复制失败：${e instanceof Error ? e.message : e}`)
+      setTimeout(() => setMsg(''), 6000)
+    }
+  }
+
+  /** 双击场景名开始内联重命名 */
+  const beginRename = () => {
+    if (!sceneId || locked || loading) return
+    setMenuOpen(false)
+    setRenameDraft(sceneName ?? sceneId ?? '')
+    setMsg('')
+  }
+
+  const commitRename = async () => {
+    if (!sceneId || renameDraft === null) return
+    const next = renameDraft.trim()
+    setRenameDraft(null)
+    if (!next || next === sceneName) return
+    try {
+      await renameScene(sceneId, next)
+    } catch (e) {
+      setMsg(`重命名失败：${e instanceof Error ? e.message : e}`)
+      setTimeout(() => setMsg(''), 6000)
+    }
+  }
+
+  const cancelRename = () => setRenameDraft(null)
 
   /** 新建：服务端建目录 + 登记索引 → 切到新场景 */
   const doCreate = async () => {
@@ -118,24 +183,76 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
       </span>
       <span className="vrule" />
 
-      <label className={`field${locked ? ' is-disabled' : ''}`}>
+      <div
+        ref={fieldRef}
+        className={`field scene-field${locked ? ' is-disabled' : ''}${renameDraft !== null ? ' is-renaming' : ''}`}
+      >
         <span className="field-tag">SCENE</span>
-        <select
-          value={sceneId ?? ''}
-          disabled={locked || loading}
-          title={locked ? 'CoAgent 运行中：场景切换已锁定' : '切换场景'}
-          onChange={e => commandBus.dispatch({ type: 'load_scene', sceneId: e.target.value })}
-        >
-          {scenes.map(s => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </select>
-      </label>
+        {renameDraft !== null ? (
+          <input
+            className="scene-rename-input"
+            autoFocus
+            value={renameDraft}
+            maxLength={80}
+            title="回车保存，Esc 取消"
+            onFocus={e => e.currentTarget.select()}
+            onChange={e => setRenameDraft(e.target.value)}
+            onBlur={() => void commitRename()}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                void commitRename()
+              } else if (e.key === 'Escape') {
+                e.preventDefault()
+                cancelRename()
+              }
+            }}
+          />
+        ) : (
+          <>
+            <button
+              type="button"
+              className="scene-btn"
+              disabled={locked || loading}
+              title={locked ? 'CoAgent 运行中：场景切换已锁定' : '点击切换场景；双击重命名'}
+              onClick={() => setMenuOpen(v => !v)}
+              onDoubleClick={e => {
+                e.preventDefault()
+                e.stopPropagation()
+                beginRename()
+              }}
+            >
+              <span className="scene-btn-label">{sceneName ?? sceneId ?? '未选择'}</span>
+            </button>
+            {menuOpen && (
+              <div className="scene-menu" role="listbox" aria-label="选择场景">
+                {scenes.map(item => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    role="option"
+                    aria-selected={item.id === sceneId}
+                    className={`scene-menu-item${item.id === sceneId ? ' is-current' : ''}`}
+                    title={item.id}
+                    onClick={() => {
+                      setMenuOpen(false)
+                      if (item.id !== sceneId) commandBus.dispatch({ type: 'load_scene', sceneId: item.id })
+                    }}
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
 
       <button className="btn" onClick={openCreate} disabled={locked} title="新建空场景">
         <span className="glyph">+</span>新建
+      </button>
+      <button className="btn" onClick={openCopy} disabled={locked || !sceneId} title="复制当前场景">
+        <span className="glyph">⧉</span>复制
       </button>
       <button className="btn" onClick={openDelete} disabled={locked || !sceneId} title="删除当前场景">
         <span className="glyph">−</span>删除
@@ -190,11 +307,13 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
       {dialog && (
         <div className="modal-mask" onClick={() => setDialog(null)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
-            <div className="modal-title">{dialog.kind === 'create' ? '新建场景' : '删除场景'}</div>
-            {dialog.kind === 'create' ? (
+            <div className="modal-title">{dialog.kind === 'create' ? '新建场景' : dialog.kind === 'copy' ? '复制场景' : '删除场景'}</div>
+            {dialog.kind === 'create' || dialog.kind === 'copy' ? (
               <>
                 <div className="modal-text">
-                  将创建一个空场景（无资产），场景 id 自动生成，名称用于下拉栏显示。
+                  {dialog.kind === 'create'
+                    ? '将创建一个空场景（无资产），场景 id 自动生成，名称用于下拉栏显示。'
+                    : `将复制场景「${sceneName ?? sceneId}」的资产与渲染配置；新场景 id 自动生成，不含编辑历史。`}
                 </div>
                 <input
                   className="llm-input"
@@ -204,13 +323,13 @@ export function TopBar(props: { scenes: SceneIndexEntry[]; locked?: boolean }) {
                   placeholder="场景名称"
                   onChange={e => setName(e.target.value)}
                   onKeyDown={e => {
-                    if (e.key === 'Enter') void doCreate()
+                    if (e.key === 'Enter') void (dialog.kind === 'create' ? doCreate() : doCopy())
                   }}
                 />
                 <div className="modal-actions" style={{ marginTop: 14 }}>
                   <button onClick={() => setDialog(null)}>取消</button>
-                  <button className="primary" onClick={() => void doCreate()}>
-                    创建
+                  <button className="primary" onClick={() => void (dialog.kind === 'create' ? doCreate() : doCopy())}>
+                    {dialog.kind === 'create' ? '创建' : '复制'}
                   </button>
                 </div>
               </>

@@ -1,6 +1,6 @@
 {
   "name": "scene-tree",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "description": "按层级检索 3D-Layout 场景树：列场景、概况、骨架、展开、节点、反查，加跨层级搜索、聚合统计、批量读取和结果集，外加受限的自定义 Python 查询。只读，不改场景。",
   "description_i18n": {
     "en": "Browse a 3D-Layout scene tree level by level: scene listing, summary, skeleton, expand, node detail and reverse lookup, plus cross-level search, aggregation, batch reads and saved selections, and a restricted custom Python query. Read-only.",
@@ -16,6 +16,7 @@
       "env": {
         "SCENE_TREE_ROOT": "${user_config.scenes_root}",
         "SCENE_TREE_DEFAULT_SCENE": "${user_config.default_scene}",
+        "SCENE_TREE_MODEL_ROOT": "${user_config.models_root}",
         "LAYOUT_URL": "${user_config.layout_url}"
       }
     }
@@ -25,6 +26,11 @@
       "type": "string",
       "default": "G:\\GraduateDesign\\Softwares\\3D-Layout\\scenes",
       "description": "场景根目录，下面每个子目录是一个场景。"
+    },
+    "models_root": {
+      "type": "string",
+      "default": "",
+      "description": "模型库根目录（models/<id>/meta.json 与 model.glb）。留空时按 LAYOUT_ROOT 或场景根目录上一级的 assets/models 推断。"
     },
     "layout_url": {
       "type": "string",

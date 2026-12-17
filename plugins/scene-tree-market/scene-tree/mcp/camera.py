@@ -89,13 +89,43 @@ def target(store, args):
 
 
 TARGET_ARGS = ("scene", "expectedRevision", "node", "leaf", "selection")
-VIEW_ARGS = TARGET_ARGS + ("preset", "highlight")
+VIEW_ARGS = TARGET_ARGS + ("preset", "highlight", "azimuth", "elevation", "zoom")
 PRESETS = ("top", "perspective")
+# 与 layout-map 服务端 captureNode 的范围一致（只透传，不在插件里改渲染）
+AZIMUTH_DEFAULT = 45
+ELEVATION_DEFAULT = 50
+ELEVATION_MIN = -80
+ELEVATION_MAX = 89
+ZOOM_DEFAULT = 1
+ZOOM_MIN = 0.25
+ZOOM_MAX = 4
+CONTROLS = {
+    "azimuth": {"min": 0, "max": 360, "default": AZIMUTH_DEFAULT,
+                "description": "绕 Y 轴的水平方位角（度），默认 45；360 等价于 0"},
+    "elevation": {"min": ELEVATION_MIN, "max": ELEVATION_MAX, "default": ELEVATION_DEFAULT,
+                  "description": "俯仰角（度），-80 到 89，默认 50"},
+    "zoom": {"min": ZOOM_MIN, "max": ZOOM_MAX, "default": ZOOM_DEFAULT,
+             "description": "缩放倍率，0.25 到 4，默认 1；越大越近"},
+}
+
+
+def _camera_number(args, name, low, high, default):
+    value = args.get(name)
+    if value is None:
+        return default
+    if isinstance(value, bool) or type(value) not in (int, float) or not math.isfinite(value):
+        raise ToolError("INVALID_ARGUMENT", "%s 必须是有限数字" % name, argument=name)
+    if value < low or value > high:
+        raise ToolError("INVALID_ARGUMENT", "%s 必须在 %s 到 %s 之间" % (name, low, high), argument=name)
+    return float(value)
 
 
 def list_cameras(store, args):
     scene, scope, ids, default = target(store, check_args(args, TARGET_ARGS))
-    return Result({"presets": list(PRESETS), "default": default, "targetCount": len(ids)}, scene, scope)
+    return Result({"presets": list(PRESETS), "default": default, "targetCount": len(ids),
+                   "controls": CONTROLS,
+                   "note": "目标中心固定为所选物件包围盒中心；图片会被服务端缩到不超过 40K 字符"},
+                  scene, scope)
 
 
 def render(store, scene, scope, payload):
@@ -116,8 +146,13 @@ def render(store, scene, scope, payload):
 def view(store, args):
     args = check_args(args, VIEW_ARGS)
     scene, scope, ids, default = target(store, args)
-    return render(store, scene, scope, {"ids": ids, "preset": opt_choice(args, "preset", PRESETS, default),
-                                        "default": default, "highlight": opt_bool(args, "highlight", True)})
+    payload = {"ids": ids, "preset": opt_choice(args, "preset", PRESETS, default),
+               "default": default, "highlight": opt_bool(args, "highlight", True)}
+    for name, control in (("azimuth", CONTROLS["azimuth"]), ("elevation", CONTROLS["elevation"]),
+                          ("zoom", CONTROLS["zoom"])):
+        if args.get(name) is not None:
+            payload[name] = _camera_number(args, name, control["min"], control["max"], control["default"])
+    return render(store, scene, scope, payload)
 
 
 def camera_state(store, args):

@@ -423,16 +423,44 @@ export class MapService {
     const hash = createHash('sha256').update(readFileSync(join(this.root, 'scenes', args.sceneId, 'scene.json'))).digest('hex')
     assert(hash === scene.fileHash && args.revision === 'sha256:' + hash.slice(0, 16),
       'SCENE_CHANGED', '请等待场景保存并重新读取', 409)
-    const { action, ids, axis, spacing, planId } = args
+    const { action, mode = 'line', ids, axis, spacing, planId, radius, center, startAngle, sweep, updates } = args
+    const vec3 = value => Array.isArray(value) && value.length === 3 && value.every(n => typeof n === 'number' && Number.isFinite(n))
+    const idList = list => Array.isArray(list) && list.length >= 2 && list.length <= 64 && new Set(list).size === list.length &&
+      list.every(id => typeof id === 'string' && id.length > 0)
+    let edit
     if (action === 'preview') {
-      assert(Array.isArray(ids) && ids.length >= 2 && ids.length <= 64 && new Set(ids).size === ids.length &&
-        ids.every(id => typeof id === 'string') && ['x', 'z'].includes(axis) &&
-        Number.isFinite(spacing) && spacing > 0 && spacing <= 10000, 'INVALID_ARGUMENT', '排列参数无效')
+      assert(['line', 'ring', 'transform'].includes(mode), 'INVALID_ARGUMENT', '未知的排列模式')
+      if (mode === 'transform') {
+        assert(Array.isArray(updates) && updates.length >= 1 && updates.length <= 256 &&
+          new Set(updates.map(update => update?.id)).size === updates.length, 'INVALID_ARGUMENT', '变换参数无效')
+        for (const update of updates) {
+          assert(update && typeof update.id === 'string' && update.id.length > 0, 'INVALID_ARGUMENT', '缺少物件 ID')
+          assert(update.position !== undefined || update.rotation !== undefined || update.scale !== undefined,
+            'INVALID_ARGUMENT', '至少给出 position、rotation、scale 中的一项')
+          assert(update.position === undefined || vec3(update.position), 'INVALID_ARGUMENT', 'position 必须是三个有限数字')
+          assert(update.rotation === undefined || vec3(update.rotation), 'INVALID_ARGUMENT', 'rotation 必须是三个有限数字')
+          assert(update.scale === undefined || (vec3(update.scale) && update.scale.every(n => n !== 0)),
+            'INVALID_ARGUMENT', 'scale 必须是三个非零有限数字')
+        }
+        edit = { action, mode, updates }
+      } else if (mode === 'ring') {
+        assert(idList(ids), 'INVALID_ARGUMENT', '排列参数无效')
+        assert(typeof radius === 'number' && Number.isFinite(radius) && radius > 0 && radius <= 10000, 'INVALID_ARGUMENT', 'radius 必须是 0 到 10000 之间的正数')
+        assert(center === undefined || (Array.isArray(center) && center.length === 2 && center.every(n => typeof n === 'number' && Number.isFinite(n))), 'INVALID_ARGUMENT', 'center 必须是两个有限数字')
+        assert(startAngle === undefined || (typeof startAngle === 'number' && Number.isFinite(startAngle)), 'INVALID_ARGUMENT', 'startAngle 必须是有限数字')
+        assert(sweep === undefined || (typeof sweep === 'number' && Number.isFinite(sweep) && sweep !== 0 && Math.abs(sweep) <= 360), 'INVALID_ARGUMENT', 'sweep 必须在 -360 到 360 之间且不为 0')
+        edit = { action, mode, ids, radius, ...(center !== undefined ? { center } : {}), ...(startAngle !== undefined ? { startAngle } : {}), ...(sweep !== undefined ? { sweep } : {}) }
+      } else {
+        assert(idList(ids) && ['x', 'z'].includes(axis) &&
+          Number.isFinite(spacing) && spacing > 0 && spacing <= 10000, 'INVALID_ARGUMENT', '排列参数无效')
+        edit = { action, mode: 'line', ids, axis, spacing }
+      }
     } else {
       assert(['commit', 'undo'].includes(action) && typeof planId === 'string' && /^[a-f0-9-]{36}$/.test(planId),
         'INVALID_ARGUMENT', '编辑动作或预览 ID 无效')
+      edit = { action, planId }
     }
-    return this.enqueue(null, { kind: 'edit', edit: { action, ids, axis, spacing, planId } })
+    return this.enqueue(null, { kind: 'edit', edit })
   }
 
   async captureNode(args) {

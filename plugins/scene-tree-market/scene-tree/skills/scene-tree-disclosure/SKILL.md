@@ -20,6 +20,9 @@ description: 使用 scene-tree MCP 渐进式读取大型三维场景树。用户
 | 统计数量、分布、排名 | `aggregate` | 只在需要解释异常分组时抽取实例 |
 | 列出某分支下的物件 | `expand` | 依据用户是否要求完整清单决定是否翻页 |
 | 多次分析同一批匹配对象 | `select` | 将 selectionId 作为 selection 传给 search 或 aggregate |
+| 查看模型尺寸、朝向或物件占地范围 | `geometry` | `detail=footprint` 看栅格摘要，`node`/`leaf`/`selection` 看世界包围盒 |
+| 查重叠、间距或最近邻 | `overlaps` / `nearest` | 先 `scope=within` 定位内部问题，再 `cross` 查外部；`shape` 按精度选 aabb/obb/footprint |
+| 摆放或对齐物件 | `place` / `align` / `arrange` | 预览后先 `layout_check` 复核重叠/越界/接地，再 `transaction` commit |
 | 规则无法用结构化接口表达 | `query` | 在受限环境内计算，只打印统计、异常 ID 和少量证据 |
 
 具体调用参数、示例和预期判断见 [查询示例](references/examples.md)。只在需要对应示例时读取。
@@ -45,11 +48,17 @@ description: 使用 scene-tree MCP 渐进式读取大型三维场景树。用户
 - 即使 hasMore 为 false，也检查字段裁剪、部分失败和 stdout 截断。对缺失字段定向重读；对截断的 query 改写为聚合或分段计算。分页的 total 可能是分组数或包含祖先的行数，统计物件优先使用 aggregate。
 - `NODE_AMBIGUOUS` 用候选路径消歧，`KLASS_MISSING` 改查实际存在的 ref、名称或标签并说明匹配口径，`BUDGET_EXCEEDED` 减少字段或请求更小的子树。不能恢复时说明未覆盖的范围。
 
+## 几何分析与摆放
+
+`geometry`、`overlaps`、`nearest`、`layout_check` 离线可用，读模型库 GLB/meta 尺寸；模型缺失或 GLB 解析失败时看 `warnings`（`GEOMETRY_FALLBACK` 表示回退到 meta 盒子尺寸）。栅格默认 1 米一格，结论要说明口径（`shape`、`cell`、`tol`）和近似误差；重叠/越界结果只是筛点，不宣称无穿模。
+
+摆放流程：`place` / `align` / `arrange` / `transform` 只返回 `planId` 预览；用 `layout_check` 检查候选 `updates`（或带 `check=true` 拿摘要），确认 `passed` 和 `summary` 后再 `transaction` commit。预览可能过期，场景版本变了要重新预览；不把预览当已完成。
+
 ## 诊断和编辑前交接
 
 场景树反映磁盘文档。需要判断当前画面时，先核实运行时与文档是否对应。将标注事实、程序计算和设计推测分开；保留待复核、候选路网等来源限定。
 
-原点距离、语义归属和近似范围只能筛出空间疑点。确认碰撞、接地、净距和连通性时调用可用的几何 Harness，并检查跨街区邻居。视觉判断交给可用的观察工具。缺少验证条件时明确哪些结论尚未证实。
+原点距离、语义归属和近似范围只能筛出空间疑点。确认碰撞、接地、净距和连通性时调用几何工具（`geometry`/`overlaps`/`nearest`/`layout_check`），并检查跨街区邻居。视觉判断交给可用的观察工具。缺少验证条件时明确哪些结论尚未证实。
 
 本技能只读。编辑前向执行工具提供场景版本、目标 ID 或有效集合、用户约束、需保持不变的对象和待验证事项。不要将查询成功表述成编辑完成。
 
